@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veredicto LaLiga</title>
+<meta name="claude:search" content="Libro de pronósticos de fútbol sellados antes del partido y puntuados después. Muestra las probabilidades 1X2 de varios modelos estadísticos (Elo, Dixon-Coles, regresión logística) y de una referencia externa para la próxima jornada de LaLiga, el hash que demuestra que no se han tocado, y un backtest contra las casas de apuestas con curva de calibración. Página oscura y cinematográfica con un paisaje 3D de puntos que representa la probabilidad de cada marcador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080a;--panel:#0e1013;--ink:#f2f2ee;--mute:#9a9c9f;--line:#24272c;--red:#ff3b30;--s1:#338ced;--s2:#e76624;--grid:#303030;--axis:#474747;--g1:#efefef;--g2:#a3a3a3;--g3:#5c5f63}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.wide{font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:800;line-height:1.02;text-transform:uppercase;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.6vw,44px);margin:0 0 10px;max-width:22ch;text-wrap:balance}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding-block:clamp(36px,5vw,76px);padding-inline:max(5vw,16px);border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lede{color:var(--mute);max-width:66ch;margin:0 0 26px}
+.scroll{overflow-x:auto}
+select,button{font:inherit;font-size:16px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 16px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+a{color:inherit}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#16181c;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;max-width:260px;opacity:0;transition:opacity .12s}
+#tip b{display:block;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="tip" role="status"></div>
+
+<style>
+.hero{position:relative;padding:0 max(5vw,16px) clamp(28px,4vw,52px);overflow:hidden;background:radial-gradient(52% 46% at 58% 24%,rgba(255,59,48,.13),transparent 72%),radial-gradient(70% 60% at 50% 0%,#15181d,transparent 75%)}
+.stage{position:relative;margin-inline:calc(-1*max(5vw,16px));height:clamp(300px,43vh,470px)}
+#land{position:absolute;inset:0;width:100%;height:100%}
+.stage::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,transparent,var(--bg));pointer-events:none}
+.top{position:absolute;inset:clamp(16px,3vw,30px) max(5vw,16px) auto;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;z-index:1}
+.brand{font-stretch:125%;font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:15px}
+.brand i{display:inline-block;width:9px;height:9px;background:var(--red);border-radius:50%;margin-right:8px}
+.seal{width:clamp(92px,11vw,136px);aspect-ratio:1;position:relative;flex:none}
+.seal svg{width:100%;height:100%;animation:spin 48s linear infinite}
+.seal text{font:600 8.2px "JetBrains Mono",monospace;fill:var(--ink)}
+.seal b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 clamp(10px,1.1vw,13px)/1.1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;color:var(--red)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cap{position:absolute;left:max(5vw,16px);bottom:10px;z-index:1;font-size:13px;color:var(--mute)}
+.cap b{display:block;color:var(--ink);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(15px,1.5vw,19px);letter-spacing:.01em}
+.cap i{font-style:normal;color:var(--red);font-weight:700;margin-right:8px}
+.now{font-size:14px;color:var(--mute);margin:14px 0 10px;max-width:70ch}
+.now b{color:var(--ink);font-weight:600}
+h1{font-size:clamp(34px,6vw,88px);font-stretch:112%;margin:0 0 14px}
+.sub{font-size:clamp(17px,1.4vw,19px);max-width:74ch;margin:0 0 clamp(20px,2.6vw,30px);color:#d5d6d2}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.figs div{padding:14px 16px 0 0}
+.figs .n{font-stretch:125%;font-weight:800;font-size:clamp(28px,4.4vw,62px);line-height:1}
+.figs small{display:block;color:var(--mute);font-size:14px;margin-top:6px;max-width:24ch}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.stage{height:320px}}
+</style>
+<header class="hero">
+ <div class="top">
+  <div class="brand"><i></i>Veredicto</div>
+  <div class="seal" aria-hidden="true">
+   <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><text><textPath href="#circ" id="sealText" textLength="249" lengthAdjust="spacing"></textPath></text></svg>
+   <b id="sealMid"></b>
+  </div>
+ </div>
+ <div class="stage">
+  <canvas id="land" aria-label="Paisaje de puntos en 3D: la altura es la probabilidad de cada marcador según el modelo de goles; va pasando por los partidos sellados"></canvas>
+  <div class="cap" id="cap"></div>
+ </div>
+ <p class="now" id="now"></p>
+ <h1 id="h1"></h1>
+ <p class="sub" id="sub"></p>
+ <div class="figs" id="figs"></div>
+</header>
+
+<style>
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-left:auto}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+.m{display:grid;grid-template-columns:minmax(84px,120px) minmax(0,1.1fr) minmax(0,1.5fr) minmax(70px,auto);gap:6px 20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.m:last-child{border-bottom:1px solid var(--line)}
+.m .when{font-size:13px;color:var(--mute)}
+.m .teams{font-stretch:112%;font-weight:700;font-size:clamp(17px,1.7vw,22px);line-height:1.15}
+.m .teams span{color:var(--mute);font-weight:400;font-stretch:100%}
+.m .xg{font-size:13px;color:var(--mute);margin-top:3px}
+.seg{display:flex;gap:2px;height:28px}
+.seg span{display:flex;align-items:center;padding-left:7px;border-radius:4px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;min-width:3px;position:relative}
+.seg .o1{background:var(--g1);color:#0b0b0b}.seg .ox{background:var(--g2);color:#0b0b0b}.seg .o2{background:var(--g3);color:#fff}
+.seg .hit{box-shadow:inset 0 -5px 0 var(--red)}
+.m .res{text-align:right;font-stretch:125%;font-weight:800;font-size:22px}
+.m .res small{display:block;font:400 12px Archivo,sans-serif;color:var(--mute)}
+.alt{font-size:13px;color:var(--mute);margin-top:6px}
+.alt b{color:var(--ink);font-weight:600}
+@media(max-width:760px){.m{grid-template-columns:minmax(0,1fr) auto}.m .when{grid-column:1/-1}.m .col3{grid-column:1/-1}.key{margin-left:0}}
+</style>
+<section class="band" id="ronda">
+ <div class="wrap">
+  <h2 id="rTitle"></h2>
+  <p class="lede">Cada barra reparte el 100 % entre victoria local, empate y victoria visitante. Nadie puede cambiar estos números: quedaron sellados con un hash antes del primer partido. Elige qué pronosticador ver.</p>
+  <div class="bar">
+   <label for="selF" hidden>Pronosticador</label>
+   <select id="selF"></select>
+   <div class="key"><span><i style="background:var(--g1)"></i>Local</span><span><i style="background:var(--g2)"></i>Empate</span><span><i style="background:var(--g3)"></i>Visitante</span></div>
+  </div>
+  <div id="matches"></div>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.rng{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) minmax(84px,auto);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.trk{position:relative;height:22px}
+.trk::before{content:"";position:absolute;left:0;right:0;top:10px;height:1px;background:var(--grid)}
+.trk .r{position:absolute;top:7px;height:8px;border-radius:4px;background:var(--s1)}
+.trk .md{position:absolute;top:3px;width:2px;height:16px;background:var(--ink)}
+.trk .act{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
+.rng .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.rng .v b{color:var(--ink)}
+.lb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lb th{font-size:13px;font-weight:500;color:var(--mute);text-align:right;padding:8px 8px;border-bottom:2px solid var(--ink)}
+.lb td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.lb th:nth-child(2),.lb td:nth-child(2){text-align:left}
+.lb .pos{font-stretch:125%;font-weight:800}
+.pend{border:1px dashed var(--axis);border-radius:14px;padding:22px;color:var(--mute)}
+@media(max-width:600px){.rng{grid-template-columns:minmax(0,1fr) auto}.rng .trk{grid-column:1/-1;grid-row:2}}
+.pend b{color:var(--ink)}
+</style>
+<section class="band" id="veredicto">
+ <div class="wrap two">
+  <div>
+   <h2>La clasificación de pronosticadores</h2>
+   <p class="lede">Se ordenan por log-loss: castiga más cuanto más seguro estabas de algo que no pasó. Menos es mejor.</p>
+   <div id="board"></div>
+  </div>
+  <div>
+   <h2>Bandas del 90 %</h2>
+   <p class="lede">El modelo de goles jugó la jornada 20.000 veces. Si está bien calibrado, las cifras reales deben caer dentro de estas bandas casi siempre.</p>
+   <div id="bands"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.dot{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:14px;align-items:center;padding:9px 0;font-size:15px}
+.dtrk{position:relative;height:24px;background:linear-gradient(var(--grid),var(--grid)) 0 50%/100% 1px no-repeat}
+.dtrk i{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--mute);box-shadow:0 0 0 2px var(--bg)}
+.dtrk em{position:absolute;top:1px;font-style:normal;font-size:14px;font-variant-numeric:tabular-nums;padding-left:14px;white-space:nowrap}
+.dtrk em.l{transform:translateX(-100%);padding:0 14px 0 0}
+.ax{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:14px;font-size:12px;color:var(--mute)}
+.ax div{display:flex;justify-content:space-between}
+.facts{display:grid;gap:14px;margin:26px 0 0;padding:0;list-style:none}
+.facts li{border-left:2px solid var(--red);padding-left:14px;max-width:60ch}
+.facts b{font-weight:600}
+#cal{width:100%;height:auto;display:block;touch-action:none}
+.lg{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 6px}
+.lg i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+details{margin-top:12px;color:var(--mute);font-size:14px}
+details table{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+details td,details th{padding:4px 12px 4px 0;text-align:right;font-weight:400}
+.imp{display:grid;grid-template-columns:minmax(130px,260px) minmax(0,1fr);gap:8px 14px;align-items:center;font-size:15px}
+.imp .b{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.imp .b i{height:14px;border-radius:0 4px 4px 0;background:var(--s1);min-width:2px}
+h3{font-size:18px;font-weight:700;font-stretch:112%;margin:0 0 6px}
+</style>
+<section class="band" id="backtest">
+ <div class="wrap">
+  <h2 id="btTitle"></h2>
+  <p class="lede" id="btLede"></p>
+  <div class="two">
+   <div>
+    <h3>Log-loss medio por pronosticador</h3>
+    <p class="lede" style="margin-bottom:10px">Más a la izquierda, mejor.</p>
+    <div id="dots"></div>
+    <ul class="facts" id="facts"></ul>
+    <h3 style="margin-top:34px">Qué variable importa</h3>
+    <p class="lede" style="margin-bottom:12px">Importancia por permutación en el logit de forma: cuánto empeora el log-loss si desordenas esa variable.</p>
+    <div class="imp" id="imp"></div>
+   </div>
+   <div>
+    <h3>¿Cuando dice 70 %, pasa el 70 %?</h3>
+    <div class="lg" id="calLg"></div>
+    <svg id="cal" viewBox="0 0 520 440" role="img" aria-label="Curva de calibración: probabilidad anunciada frente a frecuencia real"></svg>
+    <details><summary>Ver los datos de la curva</summary><div class="scroll" id="calTbl"></div></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:640px}
+.st th{font-size:13px;font-weight:500;color:var(--mute);text-align:right;padding:8px;border-bottom:2px solid var(--ink)}
+.st td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.st th:first-child,.st td:first-child{text-align:left;font-weight:600}
+.st .pb{position:relative;height:18px;min-width:180px}
+.st .pb::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--grid)}
+.st .pb i{position:absolute;top:5px;height:8px;border-radius:4px;background:var(--s1)}
+.st .pb u{position:absolute;top:2px;width:2px;height:14px;background:var(--ink)}
+.st .pb s{position:absolute;top:4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--mute);box-shadow:0 0 0 2px var(--bg)}
+.cut td{border-bottom:1px solid var(--axis)}
+</style>
+<section class="band" id="temporada">
+ <div class="wrap">
+  <h2>También sellado: cómo acaba la Liga</h2>
+  <p class="lede">Simulación de lo que queda de temporada con el modelo de goles. Esto no se comprueba en una semana sino en mayo: la banda azul es el intervalo del 90 % de puntos finales; el punto gris, los puntos de hoy.</p>
+  <div class="scroll"><table class="st" id="season"></table></div>
+ </div>
+</section>
+
+<style>
+.hash{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:13px;overflow-wrap:anywhere}
+.hash .big{font-size:clamp(14px,1.6vw,18px);color:var(--ink);margin:4px 0 12px;font-weight:600}
+.hash table{border-collapse:collapse;width:100%}
+.hash td{padding:4px 12px 4px 0;vertical-align:top;color:var(--mute)}
+.ok{color:var(--ink);font-weight:600}
+.ok::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#0aac23;margin-right:8px}
+.bad::before{background:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{border-top:2px solid var(--ink);padding-top:12px;color:var(--mute)}
+.steps b{display:block;color:var(--ink);font-stretch:112%;font-size:18px;margin-bottom:4px}
+footer{color:var(--mute);font-size:14px;max-width:80ch;margin-top:34px}
+</style>
+<section class="band" id="sello">
+ <div class="wrap two">
+  <div>
+   <h2>El sello</h2>
+   <p class="lede">Cada fichero de pronósticos tiene su huella SHA-256. Si alguien cambia un solo decimal después del partido, la huella ya no coincide. La fecha del commit en GitHub, anterior al primer partido, hace de notario.</p>
+   <div class="hash mono" id="hash"></div>
+  </div>
+  <div>
+   <h2>Cómo funciona</h2>
+   <ul class="steps">
+    <li><b>Sellar</b>Antes de la jornada, cada pronosticador entrega tres probabilidades por partido. Se guardan con su hash.</li>
+    <li><b>Esperar</b>Una vez empieza el primer partido, la ronda se cierra: ya no admite pronósticos nuevos.</li>
+    <li><b>Puntuar</b>Con los resultados, cada uno recibe su log-loss, Brier y RPS, y se actualiza la clasificación acumulada.</li>
+    <li><b>Repetir</b>Una jornada es casi todo azar. La respuesta de verdad sale de sumar muchas.</li>
+   </ul>
+   <footer id="foot"></footer>
+  </div>
+ </div>
+</section>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=t=>D.names[t]||t;
+const num=(x,d=0)=>Number(x).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=p=>num(p*100,0)+' %';
+const sg=(x,d)=>(x<0?'−':'+')+num(Math.abs(x),d);
+const FL={base:'Frecuencias históricas',elo:'Elo',forma:'Logit de forma',dixon_coles:'Dixon-Coles',media:'Media de los tres',mercado:'Casas de apuestas',sportradar:'SportRadar (referencia)'};
+const fl=k=>FL[k]||k;
+const R=D.rounds[D.rounds.length-1];
+const V=R.verdict,DC=R.forecasts.dixon_coles,PM=(DC&&DC.extras&&DC.extras.per_match)||{};
+const when=(iso,o)=>new Date(iso).toLocaleString('es-ES',o||{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const tip=$('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+14))+'px';tip.style.top=Math.max(8,e.clientY-h-12)+'px'}
+function hideTip(){tip.style.opacity=0}
+function bindTips(root){root.querySelectorAll('[data-tip]').forEach(el=>{el.addEventListener('pointermove',e=>showTip(e,el.dataset.tip));el.addEventListener('pointerleave',hideTip);el.addEventListener('focus',()=>{const r=el.getBoundingClientRect();showTip({clientX:r.left,clientY:r.top},el.dataset.tip)});el.addEventListener('blur',hideTip)})}
+
+// ---------- cabecera
+const first=R.matches[0].kickoff_utc,last=R.matches[R.matches.length-1].kickoff_utc,nF=Object.keys(R.forecasts).length;
+const sealedAt=R.seal?R.seal.sealed_at:first;
+$('sealText').textContent='SELLADO · '+when(sealedAt,{day:'2-digit',month:'short',year:'numeric'}).toUpperCase().replace(/\./g,'')+' · SHA-256 · '+R.seal.chain_hash.slice(0,10).toUpperCase()+' · ';
+$('sealMid').innerHTML=V&&V.complete?'Veredicto<br>emitido':'Sellado';
+$('now').innerHTML=`<b>${esc(R.title)}</b> · sellado el ${when(sealedAt)} · primer partido el ${when(first)}`;
+const BT=D.backtest;
+if(V&&V.complete){const w=V.leaderboard[0];$('h1').textContent='Veredicto: gana '+fl(w.forecaster);
+  $('sub').textContent=`Con los ${V.scored_matches} partidos jugados, ${fl(w.forecaster)} logra el mejor log-loss (${num(w.log_loss,3)}) y acierta el signo en ${w.hits}. Una jornada es poca muestra: lo que cuenta es la clasificación acumulada.`}
+else{$('h1').textContent=`${R.matches.length} pronósticos sellados`;
+  $('sub').textContent=`${nF} pronosticadores han dicho, antes del pitido inicial, qué probabilidad le dan a cada resultado. El veredicto llega cuando acabe el último partido: ${when(last,{weekday:'long',day:'numeric',month:'long'})}.`}
+const figs=[[R.matches.length,'partidos en la ronda'],[nF,'pronosticadores compitiendo']];
+if(BT){figs.push([num(BT.n_matches),'partidos de prueba en el backtest, 5 ligas'],[num(BT.overall.media.log_loss,3),`log-loss de nuestra media; las casas de apuestas, ${num(BT.overall.mercado.log_loss,3)}`])}
+$('figs').innerHTML=figs.map(([n,l])=>`<div><div class="n">${n}</div><small>${l}</small></div>`).join('');
+
+// ---------- ronda
+$('rTitle').textContent=R.title+': lo que dice cada uno';
+const order=['media','dixon_coles','forma','elo','base'].filter(k=>R.forecasts[k]).concat(Object.keys(R.forecasts).filter(k=>!['media','dixon_coles','forma','elo','base'].includes(k)));
+$('selF').innerHTML=order.map(k=>`<option value="${esc(k)}">${esc(fl(k))}</option>`).join('');
+const resBy={};if(V)V.results.forEach(r=>resBy[r.id]=r);
+function drawMatches(){const k=$('selF').value,F=R.forecasts[k],other=k==='sportradar'?'media':(R.forecasts.sportradar?'sportradar':'dixon_coles');
+  $('matches').innerHTML=R.matches.map(m=>{const p=F.probs[m.id],q=R.forecasts[other].probs[m.id],pm=PM[m.id],r=resBy[m.id];
+   const seg=p.map((v,i)=>`<span class="${['o1','ox','o2'][i]}${r&&'1X2'[i]===r.outcome?' hit':''}" style="flex:${v}" tabindex="0" data-tip="<b>${pc(v)}</b>${['Gana '+esc(nm(m.home)),'Empate','Gana '+esc(nm(m.away))][i]} · ${esc(fl(k))}">${v>=.13?pc(v):''}</span>`).join('');
+   return `<div class="m"><div class="when">${when(m.kickoff_utc)}</div>
+    <div><div class="teams">${esc(nm(m.home))} <span>–</span> ${esc(nm(m.away))}</div>${pm?`<div class="xg">Goles esperados ${num(pm.xg_home,1)} – ${num(pm.xg_away,1)} · marcador más probable ${pm.top_scores[0].score}</div>`:''}</div>
+    <div class="col3"><div class="seg">${seg}</div><div class="alt">${esc(fl(other))}: <b>${q.map(v=>num(v*100,0)).join(' · ')}</b></div></div>
+    <div class="res">${r?`${r.hg}-${r.ag}<small>resultado</small>`:'<small>por jugar</small>'}</div></div>`}).join('');bindTips($('matches'))}
+$('selF').addEventListener('change',drawMatches);drawMatches();
+
+// ---------- clasificación y bandas
+function boardTable(rows,withRounds){return `<div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Pronosticador</th><th>Log-loss</th><th>Brier</th><th>RPS</th><th>Aciertos</th>${withRounds?'<th>Partidos</th>':''}</tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="pos">${i+1}</td><td>${esc(fl(r.forecaster))}</td><td>${num(r.log_loss,3)}</td><td>${num(r.brier,3)}</td><td>${num(r.rps,3)}</td><td>${r.hits}/${r.n}</td>${withRounds?`<td>${r.n}</td>`:''}</tr>`).join('')}</tbody></table></div>`}
+if(V){$('board').innerHTML=boardTable(V.leaderboard)+(V.complete?'':`<p class="lede" style="margin-top:12px">Parcial: ${V.scored_matches} de ${V.total_matches} partidos.</p>`)+(D.leaderboard.length&&D.rounds.length>1?'<h3 style="margin-top:28px">Acumulada</h3>'+boardTable(D.leaderboard,true):'')}
+else{$('board').innerHTML=`<div class="pend"><b>Aún no hay veredicto.</b> Los ${R.matches.length} partidos se juegan entre el ${when(first,{weekday:'long',day:'numeric',month:'long'})} y el ${when(last,{weekday:'long',day:'numeric',month:'long'})}. Después, <span class="mono">veredicto score</span> rellena esta tabla con ${order.map(fl).map(esc).join(', ')}.</div>`}
+const B=DC&&DC.extras&&DC.extras.bands,BL={total_goals:'Goles totales',home_wins:'Victorias locales',draws:'Empates',away_wins:'Victorias visitantes',over_2_5:'Partidos con 3+ goles'};
+if(B){const act={};if(V&&V.bands&&V.bands.dixon_coles)V.bands.dixon_coles.forEach(r=>act[r.quantity]=r);
+ $('bands').innerHTML=Object.keys(BL).map(k=>{const b=B[k],mx=k==='total_goals'?Math.max(50,b.p95+6):R.matches.length,a=act[k],x=v=>(v/mx*100).toFixed(1);
+  return `<div class="rng"><span>${BL[k]}</span><div class="trk" tabindex="0" data-tip="<b>${num(b.p05)} – ${num(b.p95)}</b>${BL[k]}: banda del 90 %, mediana ${num(b.p50)}${a?' · real '+a.actual:''}"><span class="r" style="left:${x(b.p05)}%;width:${Math.max(1,x(b.p95)-x(b.p05))}%"></span><span class="md" style="left:${x(b.p50)}%"></span>${a?`<span class="act" style="left:${x(a.actual)}%"></span>`:''}</div><span class="v"><b>${num(b.p05)} – ${num(b.p95)}</b>${a?`<br>real ${a.actual} · ${a.inside?'dentro':'fuera'}`:''}</span></div>`}).join('');bindTips($('bands'))}
+
+// ---------- backtest
+if(BT){const O=BT.overall,gap=O.media.log_loss-O.mercado.log_loss,closed=(O.base.log_loss-O.media.log_loss)/(O.base.log_loss-O.mercado.log_loss);
+ $('btTitle').textContent='Antes de fiarte: el mercado gana por '+num(gap,3);
+ $('btLede').textContent=`Prueba histórica en ${num(BT.n_matches)} partidos de ${Object.keys(BT.leagues).length} ligas (temporadas ${BT.seasons[0]}-${String(BT.seasons[0]+1).slice(2)} a ${BT.seasons[BT.seasons.length-1]}-${String(BT.seasons[BT.seasons.length-1]+1).slice(2)}). Cada pronóstico usa solo lo que se sabía antes del partido, y los parámetros se eligieron con temporadas anteriores.`;
+ const ks=Object.keys(O).sort((a,b)=>O[a].log_loss-O[b].log_loss),lo=Math.floor(O[ks[0]].log_loss*50-.5)/50,hi=Math.ceil(O[ks[ks.length-1]].log_loss*50+.5)/50,x=v=>((v-lo)/(hi-lo)*100).toFixed(2);
+ const col=k=>k==='media'?'var(--s1)':k==='mercado'?'var(--s2)':'var(--mute)';
+ $('dots').innerHTML=ks.map(k=>`<div class="dot"><span>${esc(fl(k))}</span><div class="dtrk" tabindex="0" data-tip="<b>${num(O[k].log_loss,4)}</b>${esc(fl(k))} · acierta el signo en el ${num(O[k].accuracy*100,1)} % · Brier ${num(O[k].brier,3)}"><i style="left:${x(O[k].log_loss)}%;background:${col(k)}"></i><em class="${x(O[k].log_loss)>70?'l':''}" style="left:${x(O[k].log_loss)}%">${num(O[k].log_loss,3)}</em></div></div>`).join('')+`<div class="ax"><span></span><div><span>${num(lo,2)}</span><span>${num((lo+hi)/2,2)}</span><span>${num(hi,2)}</span></div></div>`;bindTips($('dots'));
+ const vm=BT.vs_market.media,mc=BT.media_vs_component;
+ $('facts').innerHTML=[`<b>El mercado es mejor, y no por azar.</b> La diferencia con nuestra media es de ${num(vm.diff,3)} (intervalo del 95 %: ${num(vm.lo,3)} a ${num(vm.hi,3)}).`,
+  `<b>Aun así, cerramos el ${num(closed*100,0)} % del camino</b> entre repetir frecuencias históricas y las casas de apuestas, solo con resultados pasados.`,
+  `<b>Promediar ayuda.</b> La media mejora a Elo (${sg(mc.elo.diff,4)}) y al logit de forma (${sg(mc.forma.diff,4)}); frente a Dixon-Coles (${sg(mc.dixon_coles.diff,4)}) ${mc.dixon_coles.hi<0?'también':'la mejora no es concluyente'}.`].map(t=>`<li>${t}</li>`).join('');
+ // calibración
+ const S=[['media','var(--s1)'],['mercado','var(--s2)']],W=520,H=440,L=50,T=30,Rr=26,Bm=44,pw=W-L-Rr,ph=H-T-Bm,X=v=>L+v*pw,Y=v=>T+(1-v)*ph;
+ $('calLg').innerHTML=S.map(([k,c])=>`<span><i style="background:${c}"></i>${esc(fl(k))} · error medio ${num(BT.ece[k]*100,1)} pt</span>`).join('')+'<span><i style="background:repeating-linear-gradient(90deg,var(--mute) 0 5px,transparent 5px 8px)"></i>calibración perfecta</span>';
+ let g='';[0,.25,.5,.75,1].forEach(v=>{g+=`<line x1="${X(0)}" x2="${X(1)}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v*100} %</text><text x="${X(v)}" y="${H-22}" text-anchor="middle" font-size="12" fill="var(--mute)">${v*100} %</text>`});
+ g+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+ g+=`<text x="${X(.5)}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mute)">probabilidad anunciada</text><text x="${L}" y="14" font-size="12" fill="var(--mute)">↑ frecuencia real</text>`;
+ S.forEach(([k,c])=>{const pts=BT.calibration[k].filter(r=>r.n>=30);g+=`<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" points="${pts.map(r=>X(r.predicted).toFixed(1)+','+Y(r.observed).toFixed(1)).join(' ')}"/>`;
+  pts.forEach(r=>{g+=`<circle cx="${X(r.predicted).toFixed(1)}" cy="${Y(r.observed).toFixed(1)}" r="4.5" fill="${c}" stroke="var(--bg)" stroke-width="2"/><circle cx="${X(r.predicted).toFixed(1)}" cy="${Y(r.observed).toFixed(1)}" r="13" fill="transparent" tabindex="0" data-tip="<b>${num(r.observed*100,1)} % real</b>${esc(fl(k))} dijo ${num(r.predicted*100,1)} % en ${num(r.n)} pronósticos"/>`})});
+ $('cal').innerHTML=g;bindTips($('cal'));
+ $('calTbl').innerHTML='<table><tr><th>Tramo</th>'+S.map(([k])=>`<th>${esc(fl(k))}: dijo</th><th>pasó</th><th>n</th>`).join('')+'</tr>'+BT.calibration.media.map((r,i)=>`<tr><td>${num(r.lo*100)}–${num(r.hi*100)} %</td>`+S.map(([k])=>{const c=BT.calibration[k][i];return c?`<td>${num(c.predicted*100,1)} %</td><td>${num(c.observed*100,1)} %</td><td>${num(c.n)}</td>`:'<td></td><td></td><td></td>'}).join('')+'</tr>').join('')+'</table>';
+ const I=BT.permutation_importance||[],mx=Math.max(...I.map(r=>r.log_loss_increase),1e-9);
+ $('imp').innerHTML=I.map(r=>`<span>${esc(r.label)}</span><div class="b" tabindex="0" data-tip="<b>+${num(r.log_loss_increase,4)}</b>log-loss al desordenar: ${esc(r.label)}"><i style="width:${(r.log_loss_increase/mx*78).toFixed(1)}%"></i>+${num(r.log_loss_increase,3)}</div>`).join('');bindTips($('imp'))}
+else $('backtest').hidden=true;
+
+// ---------- temporada
+const SE=DC&&DC.extras&&DC.extras.season;
+if(SE){const mx=Math.ceil(Math.max(...SE.map(r=>r.points_p95))/10)*10+4,x=v=>(v/mx*100).toFixed(1),p=v=>v<.0005?'–':v>.9995?'>99,9 %':v<.1?num(v*100,1)+' %':num(v*100,0)+' %';
+ $('season').innerHTML='<thead><tr><th>Equipo</th><th>Pts hoy</th><th>Puntos finales (banda 90 %)</th><th>Media</th><th>Liga</th><th>Top 4</th><th>Descenso</th></tr></thead><tbody>'+SE.map((r,i)=>`<tr class="${i===3||i===SE.length-4?'cut':''}"><td>${esc(nm(r.team))}</td><td>${r.points_now}</td><td><div class="pb" tabindex="0" data-tip="<b>${num(r.points_p05)} – ${num(r.points_p95)} puntos</b>${esc(nm(r.team))}: hoy ${r.points_now}, media simulada ${num(r.exp_points,1)}"><i style="left:${x(r.points_p05)}%;width:${(x(r.points_p95)-x(r.points_p05)).toFixed(1)}%"></i><u style="left:${x(r.exp_points)}%"></u><s style="left:${x(r.points_now)}%"></s></div></td><td>${num(r.exp_points,0)}</td><td>${p(r.p_title)}</td><td>${p(r.p_top4)}</td><td>${p(r.p_relegation)}</td></tr>`).join('')+'</tbody>';bindTips($('season'))}
+else $('temporada').hidden=true;
+
+// ---------- sello
+const vr=(D.verify||[]).find(r=>r.round===R.id);
+if(R.seal){$('hash').innerHTML=`<div class="${vr&&!vr.ok?'ok bad':'ok'}">${vr&&!vr.ok?'El sello NO coincide: '+esc(vr.problems.join('; ')):'Comprobado: los ficheros coinciden con su sello'}</div><div style="margin-top:14px;color:var(--mute)">hash de la ronda</div><div class="big">${esc(R.seal.chain_hash)}</div><table>${Object.entries(R.seal.files).map(([f,h])=>`<tr><td>${esc(f)}</td><td>${esc(h.slice(0,16))}…</td></tr>`).join('')}</table>`}
+$('foot').innerHTML=`Datos: resultados y cuotas históricas de football-data.co.uk a través del dataset abierto de xgabora; LaLiga 2026-27 recopilada de laliga.com y openfootball y contrastada con la clasificación oficial. Referencia externa: probabilidades publicadas por SportRadar. Informe generado el ${when(D.generated_at)}. Es un ejercicio de estadística, no una recomendación de apuestas.`;
+
+// ---------- paisaje de probabilidad (cabecera)
+// Un suelo de puntos del que se levanta una montaña: su altura en (i, j) es la probabilidad del marcador i-j.
+const cv=$('land'),cx=cv.getContext('2d'),ms=R.matches.filter(m=>PM[m.id]);
+if(ms.length){const N=44,G=5.6,EXT=1.25,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const lg=z=>{const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.001208650973866179,-.000005395239384953];let x=z,y=z,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(let j=0;j<6;j++)s+=c[j]/++y;return -t+Math.log(2.5066282746310005*s/x)};
+ const po=(l,k)=>Math.exp(-l+k*Math.log(l)-lg(k+1));
+ let cur={a:PM[ms[0].id].xg_home,b:PM[ms[0].id].xg_away},idx=-1,t0=performance.now(),W=0,Hh=0,dpr=1,vis=true;
+ const size=()=>{const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;Hh=r.height;cv.width=W*dpr;cv.height=Hh*dpr};
+ const caption=k=>{const m=ms[k],pm=PM[m.id];$('cap').innerHTML=`<b><i>${k+1}/${ms.length}</i>${esc(nm(m.home))} – ${esc(nm(m.away))}</b>Altura = probabilidad de cada marcador · goles esperados ${num(pm.xg_home,1)} – ${num(pm.xg_away,1)}`};
+ const ro=new ResizeObserver(()=>{size();if(reduce)frame(performance.now())});ro.observe(cv);
+ const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(cv);
+ function frame(now){const t=Math.max(0,(now-t0)/1000),k=reduce?0:Math.floor(t/5.5)%ms.length;if(k!==idx){idx=k;caption(k)}
+  const tg=PM[ms[idx].id],ease=reduce?1:.04;cur.a+=(tg.xg_home-cur.a)*ease;cur.b+=(tg.xg_away-cur.b)*ease;
+  const pk=po(cur.a,Math.max(0,Math.floor(cur.a)))*po(cur.b,Math.max(0,Math.floor(cur.b)));
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,Hh);
+  const wide=W>760,sc=wide?Math.min(W*.5,Hh*1.3):Math.min(W*.66,Hh*1.2),ox=W*(wide?.58:.5),oy=Hh*(wide?.63:.6),yaw=-.78+(reduce?0:.34*Math.sin(t*.2)),pit=1.12,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
+  const P=(u,v,h)=>{const x=(u-.5)*sc,y=(v-.5)*sc,z=h*sc*.5,xr=x*cy-y*sy,yr=x*sy+y*cy,yy=yr*cp-z*sp,d=yr*sp+z*cp,f=2.2*sc/(2.2*sc+d);return[ox+xr*f,oy+yy*f,f]};
+  const hgt=(u,v)=>u<0||v<0?0:Math.min(1,po(cur.a,u*G)*po(cur.b,v*G)/pk);
+  // suelo: puntos tenues que se pierden a lo lejos
+  const st=2/(N-1);for(let u=-EXT;u<=1+EXT;u+=st)for(let v=-EXT;v<=1+EXT;v+=st){if(u>=0&&u<=1&&v>=0&&v<=1)continue;const r=Math.hypot(u-.5,v-.5),al=.2*(1-r/(.5+EXT*1.15));if(al<=.01)continue;const q=P(u,1-v,hgt(u,v));cx.fillStyle=`rgba(242,242,238,${al.toFixed(3)})`;cx.fillRect(q[0]-.6,q[1]-.6,1.3*q[2],1.3*q[2])}
+  // malla de la montaña
+  cx.lineWidth=1;for(let i=0;i<N;i+=2){cx.beginPath();for(let j=0;j<N;j++){const q=P(i/(N-1),1-j/(N-1),hgt(i/(N-1),j/(N-1)));j?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])}cx.strokeStyle='rgba(242,242,238,.07)';cx.stroke()}
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){const u=i/(N-1),v=j/(N-1),h=hgt(u,v),q=P(u,1-v,h+(reduce?0:.01*Math.sin(t*1.2+i*.45+j*.38))),s=(1.1+2*h)*q[2];
+   cx.fillStyle=`rgba(${242+13*h|0},${242-40*h|0},${238-60*h|0},${(.16+.84*h).toFixed(3)})`;cx.fillRect(q[0]-s/2,q[1]-s/2,s,s)}
+  // marcadores enteros: un mástil rojo por cada resultado posible
+  const sco=[];for(let a=0;a<=5;a++)for(let b=0;b<=5;b++){const pr=po(cur.a,a)*po(cur.b,b);if(pr>=.01)sco.push({pr,a,b})}sco.sort((x,y)=>y.pr-x.pr);
+  sco.forEach((o,r)=>{const h=Math.min(1,o.pr/pk),q0=P(o.a/G,1-o.b/G,0),q=P(o.a/G,1-o.b/G,h);cx.beginPath();cx.moveTo(q0[0],q0[1]);cx.lineTo(q[0],q[1]);cx.strokeStyle=`rgba(255,59,48,${(.25+.6*h).toFixed(2)})`;cx.lineWidth=1.2;cx.stroke();
+   cx.beginPath();cx.arc(q[0],q[1],(2+4.2*h)*q[2],0,6.2832);cx.fillStyle=`rgba(255,59,48,${(.45+.55*h).toFixed(2)})`;cx.fill();
+   if(r===0){cx.font='800 22px Archivo,system-ui,sans-serif';cx.fillStyle='#f2f2ee';cx.fillText(o.a+'-'+o.b,q[0]+12,q[1]-8);cx.font='500 13px Archivo,system-ui,sans-serif';cx.fillStyle='rgba(242,242,238,.8)';cx.fillText(num(o.pr*100,0)+' %',q[0]+12,q[1]+9)}
+   else if(r<4&&wide){cx.font='600 12px Archivo,system-ui,sans-serif';cx.fillStyle='rgba(242,242,238,.6)';cx.fillText(o.a+'-'+o.b,q[0]+8,q[1]-6)}});
+  // ejes
+  cx.font='500 11px Archivo,system-ui,sans-serif';cx.fillStyle='rgba(242,242,238,.45)';
+  const stp=wide?1:5;for(let a=0;a<=5;a+=stp){const q=P(a/G,1.07,0);cx.fillText(a,q[0]-3,q[1]+4)}for(let b=stp;b<=5;b+=stp){const q=P(-.07,1-b/G,0);cx.fillText(b,q[0]-3,q[1]+4)}
+  if(wide){const qa=P(.45,1.2,0),qb=P(-.2,.55,0);cx.fillText('goles '+nm(ms[idx].home)+' →',qa[0]-30,qa[1]+4);cx.textAlign='right';cx.fillText('← goles '+nm(ms[idx].away),qb[0]+10,qb[1]+4);cx.textAlign='left'}
+  if(!reduce)requestAnimationFrame(n=>vis?frame(n):setTimeout(()=>requestAnimationFrame(frame),300))}
+ size();requestAnimationFrame(frame)}
+}
+</script>
+</body>
+</html>

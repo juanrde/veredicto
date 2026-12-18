@@ -1,0 +1,58 @@
+{
+ "forecaster": "media",
+ "kind": "modelo",
+ "note": "Media simple de elo, forma y dixon_coles",
+ "probs": {
+  "Alaves__Elche": [
+   0.472102,
+   0.273948,
+   0.253951
+  ],
+  "Ath Bilbao__Betis": [
+   0.396285,
+   0.266178,
+   0.337537
+  ],
+  "Barcelona__Sociedad": [
+   0.821965,
+   0.122205,
+   0.05583
+  ],
+  "Celta__Ath Madrid": [
+   0.258906,
+   0.265559,
+   0.475534
+  ],
+  "Getafe__Levante": [
+   0.390046,
+   0.299763,
+   0.310191
+  ],
+  "La Coruna__Real Madrid": [
+   0.106859,
+   0.198659,
+   0.694482
+  ],
+  "Osasuna__Villarreal": [
+   0.253373,
+   0.266697,
+   0.47993
+  ],
+  "Sevilla__Santander": [
+   0.565413,
+   0.232785,
+   0.201801
+  ],
+  "Valencia__Espanol": [
+   0.462203,
+   0.285414,
+   0.252383
+  ],
+  "Vallecano__Malaga": [
+   0.62772,
+   0.232205,
+   0.140075
+  ]
+ },
+ "sealed_at": "2026-12-18T16:00:09Z"
+}

@@ -1,0 +1,163 @@
+league,date,round,home,away,hg,ag,source
+SP1,2026-08-15,1,Alaves,Getafe,3,0,openfootball
+SP1,2026-08-15,1,Sevilla,Vallecano,2,1,openfootball
+SP1,2026-08-16,1,Espanol,Levante,3,0,openfootball
+SP1,2026-08-16,1,Santander,Villarreal,2,2,openfootball
+SP1,2026-08-17,1,La Coruna,Elche,1,1,openfootball
+SP1,2026-08-19,1,Ath Madrid,Malaga,2,0,openfootball
+SP1,2026-08-20,2,Vallecano,Alaves,1,1,openfootball
+SP1,2026-08-21,2,Betis,Sociedad,1,0,openfootball
+SP1,2026-08-22,2,Ath Bilbao,Sevilla,1,3,openfootball
+SP1,2026-08-22,2,Espanol,Real Madrid,1,2,openfootball
+SP1,2026-08-22,2,Valencia,Celta,0,0,openfootball
+SP1,2026-08-23,2,Ath Madrid,Villarreal,2,2,openfootball
+SP1,2026-08-23,2,Elche,Barcelona,0,5,openfootball
+SP1,2026-08-23,2,Getafe,Santander,1,0,openfootball
+SP1,2026-08-24,2,Malaga,La Coruna,1,1,openfootball
+SP1,2026-08-24,2,Osasuna,Levante,0,0,openfootball
+SP1,2026-08-25,1,Valencia,Betis,0,1,openfootball
+SP1,2026-08-26,1,Real Madrid,Sociedad,4,1,openfootball
+SP1,2026-08-27,1,Barcelona,Ath Bilbao,2,0,openfootball
+SP1,2026-08-27,1,Celta,Osasuna,1,2,openfootball
+SP1,2026-08-28,3,Alaves,Villarreal,1,0,openfootball
+SP1,2026-08-28,3,Santander,Elche,3,2,openfootball
+SP1,2026-08-29,3,Levante,Betis,5,2,openfootball
+SP1,2026-08-29,3,Sevilla,Ath Madrid,1,3,openfootball
+SP1,2026-08-29,3,Sociedad,Espanol,2,1,openfootball
+SP1,2026-08-30,3,Celta,Ath Bilbao,0,2,openfootball
+SP1,2026-08-30,3,La Coruna,Valencia,3,1,openfootball
+SP1,2026-08-30,3,Real Madrid,Malaga,4,0,openfootball
+SP1,2026-08-31,3,Barcelona,Vallecano,5,2,openfootball
+SP1,2026-08-31,3,Osasuna,Getafe,1,0,openfootball
+SP1,2026-09-03,6,Sociedad,Celta,0,0,laliga.com
+SP1,2026-09-04,4,Betis,Real Madrid,1,0,openfootball
+SP1,2026-09-05,4,Ath Bilbao,Ath Madrid,3,0,openfootball
+SP1,2026-09-05,4,Vallecano,Santander,3,2,openfootball
+SP1,2026-09-05,4,Villarreal,La Coruna,2,3,openfootball
+SP1,2026-09-06,4,Alaves,Osasuna,5,2,openfootball
+SP1,2026-09-06,4,Espanol,Sevilla,1,1,openfootball
+SP1,2026-09-06,4,Malaga,Levante,0,0,openfootball
+SP1,2026-09-06,4,Valencia,Barcelona,0,5,openfootball
+SP1,2026-09-07,4,Elche,Sociedad,2,3,openfootball
+SP1,2026-09-07,4,Getafe,Celta,1,1,openfootball
+SP1,2026-09-11,5,Sevilla,Valencia,1,0,openfootball
+SP1,2026-09-12,5,Ath Bilbao,Elche,1,1,openfootball
+SP1,2026-09-12,5,Osasuna,Espanol,0,2,openfootball
+SP1,2026-09-12,5,Real Madrid,Vallecano,4,1,openfootball
+SP1,2026-09-12,5,Santander,Alaves,2,1,openfootball
+SP1,2026-09-13,5,Celta,Malaga,1,1,openfootball
+SP1,2026-09-13,5,Getafe,La Coruna,1,1,openfootball
+SP1,2026-09-13,5,Levante,Barcelona,2,4,openfootball
+SP1,2026-09-13,5,Sociedad,Ath Madrid,0,3,openfootball
+SP1,2026-09-14,5,Villarreal,Betis,1,2,openfootball
+SP1,2026-09-15,6,Alaves,Valencia,0,1,laliga.com
+SP1,2026-09-15,6,Elche,Real Madrid,2,3,laliga.com
+SP1,2026-09-15,6,Vallecano,Espanol,2,1,laliga.com
+SP1,2026-09-16,6,Ath Madrid,Osasuna,4,0,laliga.com
+SP1,2026-09-16,6,Barcelona,Santander,7,2,laliga.com
+SP1,2026-09-16,6,La Coruna,Sevilla,0,1,laliga.com
+SP1,2026-09-17,6,Betis,Getafe,1,0,laliga.com
+SP1,2026-09-17,6,Malaga,Villarreal,1,3,laliga.com
+SP1,2026-09-18,7,Espanol,Elche,1,3,openfootball
+SP1,2026-09-19,7,Ath Bilbao,Alaves,0,0,openfootball
+SP1,2026-09-19,7,Celta,Santander,5,0,openfootball
+SP1,2026-09-19,7,Osasuna,Vallecano,1,1,openfootball
+SP1,2026-09-19,7,Sevilla,Barcelona,1,3,openfootball
+SP1,2026-09-20,7,Ath Madrid,Real Madrid,2,1,openfootball
+SP1,2026-09-20,7,Getafe,Malaga,1,0,openfootball
+SP1,2026-09-20,7,La Coruna,Betis,1,1,openfootball
+SP1,2026-09-20,7,Valencia,Sociedad,2,3,openfootball
+SP1,2026-09-20,7,Villarreal,Levante,3,1,openfootball
+SP1,2026-10-09,8,Malaga,Espanol,1,1,laliga.com
+SP1,2026-10-10,8,Alaves,Ath Madrid,1,2,laliga.com
+SP1,2026-10-10,8,Barcelona,Getafe,3,0,laliga.com
+SP1,2026-10-10,8,Real Madrid,Villarreal,1,0,laliga.com
+SP1,2026-10-11,8,Betis,Osasuna,5,2,laliga.com
+SP1,2026-10-11,8,Elche,Celta,0,0,laliga.com
+SP1,2026-10-11,8,Santander,Valencia,2,2,laliga.com
+SP1,2026-10-11,8,Sociedad,La Coruna,3,2,laliga.com
+SP1,2026-10-12,8,Levante,Sevilla,3,3,laliga.com
+SP1,2026-10-16,9,La Coruna,Levante,1,1,laliga.com
+SP1,2026-10-17,9,Betis,Barcelona,2,5,laliga.com
+SP1,2026-10-17,9,Espanol,Ath Madrid,0,1,laliga.com
+SP1,2026-10-17,9,Valencia,Ath Bilbao,0,0,laliga.com
+SP1,2026-10-17,9,Villarreal,Elche,0,0,laliga.com
+SP1,2026-10-18,9,Celta,Alaves,2,1,laliga.com
+SP1,2026-10-18,9,Malaga,Sociedad,2,5,laliga.com
+SP1,2026-10-18,9,Osasuna,Santander,2,0,laliga.com
+SP1,2026-10-18,9,Real Madrid,Sevilla,4,1,laliga.com
+SP1,2026-10-19,9,Getafe,Vallecano,1,1,laliga.com
+SP1,2026-10-21,6,Levante,Ath Bilbao,3,1,laliga.com
+SP1,2026-10-23,10,Alaves,Malaga,1,1,laliga.com
+SP1,2026-10-24,10,Ath Madrid,La Coruna,1,0,laliga.com
+SP1,2026-10-24,10,Santander,Espanol,2,1,laliga.com
+SP1,2026-10-24,10,Valencia,Villarreal,1,2,laliga.com
+SP1,2026-10-24,10,Vallecano,Elche,0,3,laliga.com
+SP1,2026-10-25,10,Ath Bilbao,Getafe,4,0,laliga.com
+SP1,2026-10-25,10,Barcelona,Real Madrid,1,2,laliga.com
+SP1,2026-10-25,10,Celta,Betis,0,0,laliga.com
+SP1,2026-10-25,10,Sociedad,Levante,2,1,laliga.com
+SP1,2026-10-26,10,Sevilla,Osasuna,2,0,laliga.com
+SP1,2026-10-30,11,Villarreal,Espanol,0,1,laliga.com
+SP1,2026-10-31,11,Barcelona,Alaves,6,1,laliga.com
+SP1,2026-10-31,11,Betis,Malaga,2,1,laliga.com
+SP1,2026-10-31,11,Levante,Ath Madrid,0,2,laliga.com
+SP1,2026-10-31,11,Vallecano,Celta,3,0,laliga.com
+SP1,2026-11-01,11,Ath Bilbao,Sociedad,2,1,laliga.com
+SP1,2026-11-01,11,Elche,Valencia,0,1,laliga.com
+SP1,2026-11-01,11,Getafe,Sevilla,3,1,laliga.com
+SP1,2026-11-01,11,Santander,Real Madrid,0,3,laliga.com
+SP1,2026-11-02,11,La Coruna,Osasuna,2,1,laliga.com
+SP1,2026-11-06,12,Sevilla,Alaves,0,0,laliga.com
+SP1,2026-11-07,12,Espanol,La Coruna,0,0,laliga.com
+SP1,2026-11-07,12,Malaga,Santander,1,2,laliga.com
+SP1,2026-11-07,12,Osasuna,Ath Bilbao,1,1,laliga.com
+SP1,2026-11-07,12,Valencia,Real Madrid,0,3,laliga.com
+SP1,2026-11-08,12,Ath Madrid,Barcelona,1,2,laliga.com
+SP1,2026-11-08,12,Celta,Levante,0,0,laliga.com
+SP1,2026-11-08,12,Elche,Betis,0,2,laliga.com
+SP1,2026-11-08,12,Sociedad,Vallecano,1,0,laliga.com
+SP1,2026-11-08,12,Villarreal,Getafe,2,0,laliga.com
+SP1,2026-11-20,13,Ath Bilbao,Espanol,0,1,laliga.com
+SP1,2026-11-21,13,Alaves,La Coruna,3,1,laliga.com
+SP1,2026-11-21,13,Real Madrid,Celta,2,1,laliga.com
+SP1,2026-11-21,13,Sevilla,Betis,1,1,laliga.com
+SP1,2026-11-21,13,Vallecano,Valencia,0,1,laliga.com
+SP1,2026-11-22,13,Barcelona,Villarreal,3,2,laliga.com
+SP1,2026-11-22,13,Getafe,Ath Madrid,0,3,laliga.com
+SP1,2026-11-22,13,Osasuna,Malaga,1,0,laliga.com
+SP1,2026-11-22,13,Santander,Sociedad,3,2,laliga.com
+SP1,2026-11-23,13,Levante,Elche,1,1,laliga.com
+SP1,2026-11-27,14,Levante,Santander,1,3,laliga.com
+SP1,2026-11-28,14,Betis,Vallecano,0,1,laliga.com
+SP1,2026-11-28,14,Elche,Ath Madrid,2,3,laliga.com
+SP1,2026-11-28,14,Malaga,Ath Bilbao,3,4,laliga.com
+SP1,2026-11-28,14,Real Madrid,Alaves,1,2,laliga.com
+SP1,2026-11-29,14,Celta,Villarreal,1,2,laliga.com
+SP1,2026-11-29,14,La Coruna,Barcelona,1,5,laliga.com
+SP1,2026-11-29,14,Sociedad,Sevilla,2,4,laliga.com
+SP1,2026-11-29,14,Valencia,Osasuna,1,1,laliga.com
+SP1,2026-11-30,14,Espanol,Getafe,0,0,laliga.com
+SP1,2026-12-02,23,Barcelona,Ath Madrid,2,1,laliga.com
+SP1,2026-12-02,23,Sociedad,Real Madrid,0,4,laliga.com
+SP1,2026-12-04,15,Alaves,Espanol,2,2,laliga.com
+SP1,2026-12-05,15,Barcelona,Celta,4,1,laliga.com
+SP1,2026-12-05,15,Santander,La Coruna,1,2,laliga.com
+SP1,2026-12-05,15,Vallecano,Levante,2,1,laliga.com
+SP1,2026-12-05,15,Villarreal,Sociedad,3,1,laliga.com
+SP1,2026-12-06,15,Ath Bilbao,Real Madrid,1,1,laliga.com
+SP1,2026-12-06,15,Ath Madrid,Betis,5,6,laliga.com
+SP1,2026-12-06,15,Getafe,Valencia,0,3,laliga.com
+SP1,2026-12-06,15,Osasuna,Elche,2,0,laliga.com
+SP1,2026-12-07,15,Sevilla,Malaga,6,1,laliga.com
+SP1,2026-12-09,8,Vallecano,Ath Bilbao,0,5,laliga.com
+SP1,2026-12-11,16,Elche,Sevilla,0,0,laliga.com
+SP1,2026-12-12,16,Betis,Santander,1,1,laliga.com
+SP1,2026-12-12,16,Levante,Alaves,3,3,laliga.com
+SP1,2026-12-12,16,Malaga,Barcelona,0,6,laliga.com
+SP1,2026-12-12,16,Villarreal,Vallecano,2,0,laliga.com
+SP1,2026-12-13,16,Ath Madrid,Valencia,2,2,laliga.com
+SP1,2026-12-13,16,La Coruna,Ath Bilbao,1,1,laliga.com
+SP1,2026-12-13,16,Real Madrid,Osasuna,5,0,laliga.com
+SP1,2026-12-13,16,Sociedad,Getafe,2,0,laliga.com
+SP1,2026-12-14,16,Espanol,Celta,1,1,laliga.com

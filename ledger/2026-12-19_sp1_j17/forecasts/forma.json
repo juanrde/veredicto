@@ -1,0 +1,58 @@
+{
+ "forecaster": "forma",
+ "kind": "modelo",
+ "note": "Regresión logística: Elo + rachas de puntos y goles",
+ "probs": {
+  "Alaves__Elche": [
+   0.457609,
+   0.284326,
+   0.258065
+  ],
+  "Ath Bilbao__Betis": [
+   0.397869,
+   0.248758,
+   0.353373
+  ],
+  "Barcelona__Sociedad": [
+   0.831575,
+   0.112946,
+   0.055479
+  ],
+  "Celta__Ath Madrid": [
+   0.249171,
+   0.260066,
+   0.490763
+  ],
+  "Getafe__Levante": [
+   0.383113,
+   0.306764,
+   0.310123
+  ],
+  "La Coruna__Real Madrid": [
+   0.090327,
+   0.184653,
+   0.72502
+  ],
+  "Osasuna__Villarreal": [
+   0.242644,
+   0.27516,
+   0.482195
+  ],
+  "Sevilla__Santander": [
+   0.560774,
+   0.241651,
+   0.197575
+  ],
+  "Valencia__Espanol": [
+   0.476819,
+   0.284019,
+   0.239162
+  ],
+  "Vallecano__Malaga": [
+   0.59881,
+   0.252853,
+   0.148337
+  ]
+ },
+ "sealed_at": "2026-12-18T16:00:09Z"
+}

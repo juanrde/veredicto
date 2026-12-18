@@ -1,0 +1,14 @@
+{
+ "chain_hash": "d0efad1020a7d9c659d65bb116e2d9b592ad712a87525f0e37751c4822fdc973",
+ "files": {
+  "forecasts/base.json": "3495e0c8bea0696791ea59a51c39c7729ca6cb16c3428ce0488c32d10856dc6e",
+  "forecasts/dixon_coles.json": "70247f24da48bd7bc603d4e642e82772a248d7cb390f6b8f7db262851e7ed5d9",
+  "forecasts/elo.json": "40a116fd3e235d35feb91ea2497a0671b29b19c89fc169379f09185c94160053",
+  "forecasts/forma.json": "23af05e5ffba4f0aba0c8d82f75e6bce6126b7e3ccace82cf48c44ca898cddf5",
+  "forecasts/media.json": "aaf84fdc03f780eac6dc4fcca58b5387d25d76e497f2a10d09098cbd0ecd8544",
+  "forecasts/sportradar.json": "b9fe575f802e001f8ed2c7405e9a1068b4a833659599b265ef5d9c7867bf0a8f",
+  "round.json": "fec1fee2000e9a2920a54d3880403d2f2607304c1e5d5160d2105be28fe45973"
+ },
+ "previous_chain_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+ "sealed_at": "2026-12-18T16:00:12Z"
+}

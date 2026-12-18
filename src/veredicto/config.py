@@ -1,0 +1,63 @@
+"""Rutas, ligas e hiperparámetros del proyecto.
+
+Los hiperparámetros se eligieron con `veredicto tune` sobre las temporadas de
+validación (2015-16 a 2018-19) y quedaron congelados ANTES de mirar el periodo de
+prueba (2019-20 a 2025-26). Ver `reports/tuning.json`.
+"""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(os.environ.get("VEREDICTO_HOME", Path(__file__).resolve().parents[2]))
+DATA = ROOT / "data"
+LEDGER = ROOT / "ledger"
+REPORTS = ROOT / "reports"
+DOCS = ROOT / "docs"
+
+LEAGUES = {
+    "SP1": "LaLiga",
+    "E0": "Premier League",
+    "D1": "Bundesliga",
+    "I1": "Serie A",
+    "F1": "Ligue 1",
+}
+
+# Periodos (por año de inicio de temporada). La temporada 2019 es la 2019-20.
+VALIDATION_SEASONS = (2015, 2016, 2017, 2018)
+TEST_SEASONS = (2019, 2020, 2021, 2022, 2023, 2024, 2025)
+TRAIN_LOOKBACK_SEASONS = 8  # temporadas previas con las que se entrenan los modelos logísticos
+
+OUTCOMES = ("1", "X", "2")  # gana local, empate, gana visitante
+
+
+@dataclass(frozen=True)
+class Hyper:
+    # Elo
+    elo_k: float = 15.0          # cuánto se mueve el rating tras cada partido
+    elo_home: float = 40.0       # ventaja de campo en puntos Elo
+    elo_promoted_gap: float = 100.0  # un recién ascendido entra con 1500 - gap
+    # Dixon-Coles
+    dc_xi: float = 0.002         # olvido por día: un partido de hace 1 año pesa exp(-0.002*365) = 0,48
+    dc_ridge: float = 2.0        # penalización que encoge ataque/defensa hacia su valor a priori
+    dc_promoted: float = 0.2     # los recién ascendidos parten con ataque y defensa -0,2 (en log)
+    dc_window_days: int = 1280   # ~3,5 años de historia por ajuste
+    # Forma (logit)
+    form_short: int = 5          # partidos para los puntos recientes
+    form_long: int = 10          # partidos para goles a favor / en contra
+
+
+HYPER = Hyper()
+
+# Nombres para mostrar (los datos usan los nombres de football-data.co.uk)
+DISPLAY = {
+    "Ath Bilbao": "Athletic", "Ath Madrid": "Atlético", "Alaves": "Alavés", "Malaga": "Málaga",
+    "La Coruna": "Deportivo", "Espanol": "Espanyol", "Vallecano": "Rayo", "Santander": "Racing",
+    "Sociedad": "Real Sociedad", "Sp Gijon": "Sporting", "Cadiz": "Cádiz", "Almeria": "Almería",
+    "Leganes": "Leganés", "Cordoba": "Córdoba",
+}
+
+
+def display(team: str) -> str:
+    return DISPLAY.get(team, team)

@@ -1,0 +1,58 @@
+{
+ "forecaster": "sportradar",
+ "kind": "referencia",
+ "note": "Probabilidades de victoria publicadas por SportRadar, consultadas el 18-dic-2026 a las 16:50 (hora de Madrid)",
+ "probs": {
+  "Alaves__Elche": [
+   0.536,
+   0.254,
+   0.21
+  ],
+  "Ath Bilbao__Betis": [
+   0.496,
+   0.25,
+   0.254
+  ],
+  "Barcelona__Sociedad": [
+   0.86,
+   0.084,
+   0.056
+  ],
+  "Celta__Ath Madrid": [
+   0.23,
+   0.264,
+   0.506
+  ],
+  "Getafe__Levante": [
+   0.39,
+   0.297,
+   0.313
+  ],
+  "La Coruna__Real Madrid": [
+   0.083,
+   0.126,
+   0.791
+  ],
+  "Osasuna__Villarreal": [
+   0.303,
+   0.269,
+   0.428
+  ],
+  "Sevilla__Santander": [
+   0.624,
+   0.2,
+   0.176
+  ],
+  "Valencia__Espanol": [
+   0.434,
+   0.288,
+   0.278
+  ],
+  "Vallecano__Malaga": [
+   0.606,
+   0.219,
+   0.175
+  ]
+ },
+ "sealed_at": "2026-12-18T16:00:12Z"
+}

@@ -1,0 +1,58 @@
+{
+ "forecaster": "base",
+ "kind": "modelo",
+ "note": "Frecuencias históricas de 1, X y 2 en la liga",
+ "probs": {
+  "Alaves__Elche": [
+   0.448157,
+   0.269831,
+   0.282011
+  ],
+  "Ath Bilbao__Betis": [
+   0.448157,
+   0.269831,
+   0.282011
+  ],
+  "Barcelona__Sociedad": [
+   0.448157,
+   0.269831,
+   0.282011
+  ],
+  "Celta__Ath Madrid": [
+   0.448157,
+   0.269831,
+   0.282011
+  ],
+  "Getafe__Levante": [
+   0.448157,
+   0.269831,
+   0.282011
+  ],
+  "La Coruna__Real Madrid": [
+   0.448157,
+   0.269831,
+   0.282011
+  ],
+  "Osasuna__Villarreal": [
+   0.448157,
+   0.269831,
+   0.282011
+  ],
+  "Sevilla__Santander": [
+   0.448157,
+   0.269831,
+   0.282011
+  ],
+  "Valencia__Espanol": [
+   0.448157,
+   0.269831,
+   0.282011
+  ],
+  "Vallecano__Malaga": [
+   0.448157,
+   0.269831,
+   0.282011
+  ]
+ },
+ "sealed_at": "2026-12-18T16:00:09Z"
+}
