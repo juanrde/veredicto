@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veredicto LaLiga</title>
+<meta name="claude:search" content="Libro de pronósticos de fútbol sellados antes del partido y puntuados después. Muestra las probabilidades 1X2 de varios modelos estadísticos (Elo, Dixon-Coles, regresión logística) y de una referencia externa para la próxima jornada de LaLiga, el hash que demuestra que no se han tocado, y un backtest contra las casas de apuestas con curva de calibración. Página oscura y cinematográfica con un paisaje 3D de puntos que representa la probabilidad de cada marcador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080a;--panel:#0e1013;--ink:#f2f2ee;--mute:#9a9c9f;--line:#24272c;--red:#ff3b30;--s1:#338ced;--s2:#e76624;--grid:#303030;--axis:#474747;--g1:#efefef;--g2:#a3a3a3;--g3:#5c5f63}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.wide{font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:800;line-height:1.02;text-transform:uppercase;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.6vw,44px);margin:0 0 10px;max-width:22ch;text-wrap:balance}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.band{padding-block:clamp(36px,5vw,76px);padding-inline:max(5vw,16px);border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lede{color:var(--mute);max-width:66ch;margin:0 0 26px}
+.scroll{overflow-x:auto}
+select,button{font:inherit;font-size:16px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 16px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+a{color:inherit}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#16181c;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;max-width:260px;opacity:0;transition:opacity .12s}
+#tip b{display:block;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="tip" role="status"></div>
+
+<style>
+.hero{position:relative;padding:0 max(5vw,16px) clamp(28px,4vw,52px);overflow:hidden;background:radial-gradient(52% 46% at 58% 24%,rgba(255,59,48,.13),transparent 72%),radial-gradient(70% 60% at 50% 0%,#15181d,transparent 75%)}
+.stage{position:relative;margin-inline:calc(-1*max(5vw,16px));height:clamp(300px,43vh,470px)}
+#land{position:absolute;inset:0;width:100%;height:100%}
+.stage::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,transparent,var(--bg));pointer-events:none}
+.top{position:absolute;inset:clamp(16px,3vw,30px) max(5vw,16px) auto;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;z-index:1}
+.brand{font-stretch:125%;font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:15px}
+.brand i{display:inline-block;width:9px;height:9px;background:var(--red);border-radius:50%;margin-right:8px}
+.seal{width:clamp(92px,11vw,136px);aspect-ratio:1;position:relative;flex:none}
+.seal svg{width:100%;height:100%;animation:spin 48s linear infinite}
+.seal text{font:600 8.2px "JetBrains Mono",monospace;fill:var(--ink)}
+.seal b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 clamp(10px,1.1vw,13px)/1.1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;color:var(--red)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cap{position:absolute;left:max(5vw,16px);bottom:10px;z-index:1;font-size:13px;color:var(--mute)}
+.cap b{display:block;color:var(--ink);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(15px,1.5vw,19px);letter-spacing:.01em}
+.cap i{font-style:normal;color:var(--red);font-weight:700;margin-right:8px}
+.now{font-size:14px;color:var(--mute);margin:14px 0 10px;max-width:70ch}
+.now b{color:var(--ink);font-weight:600}
+h1{font-size:clamp(34px,6vw,88px);font-stretch:112%;margin:0 0 14px}
+.sub{font-size:clamp(17px,1.4vw,19px);max-width:74ch;margin:0 0 clamp(20px,2.6vw,30px);color:#d5d6d2}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.figs div{padding:14px 16px 0 0}
+.figs .n{font-stretch:125%;font-weight:800;font-size:clamp(28px,4.4vw,62px);line-height:1}
+.figs small{display:block;color:var(--mute);font-size:14px;margin-top:6px;max-width:24ch}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.stage{height:320px}}
+</style>
+<header class="hero">
+ <div class="top">
+  <div class="brand"><i></i>Veredicto</div>
+  <div class="seal" aria-hidden="true">
+   <svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><text><textPath href="#circ" id="sealText" textLength="249" lengthAdjust="spacing"></textPath></text></svg>
+   <b id="sealMid"></b>
+  </div>
+ </div>
+ <div class="stage">
+  <canvas id="land" aria-label="Paisaje de puntos en 3D: la altura es la probabilidad de cada marcador según el modelo de goles; va pasando por los partidos sellados"></canvas>
+  <div class="cap" id="cap"></div>
+ </div>
+ <p class="now" id="now"></p>
+ <h1 id="h1"></h1>
+ <p class="sub" id="sub"></p>
+ <div class="figs" id="figs"></div>
+</header>
+
+<style>
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-left:auto}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+.m{display:grid;grid-template-columns:minmax(84px,120px) minmax(0,1.1fr) minmax(0,1.5fr) minmax(70px,auto);gap:6px 20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.m:last-child{border-bottom:1px solid var(--line)}
+.m .when{font-size:13px;color:var(--mute)}
+.m .teams{font-stretch:112%;font-weight:700;font-size:clamp(17px,1.7vw,22px);line-height:1.15}
+.m .teams span{color:var(--mute);font-weight:400;font-stretch:100%}
+.m .xg{font-size:13px;color:var(--mute);margin-top:3px}
+.seg{display:flex;gap:2px;height:28px}
+.seg span{display:flex;align-items:center;padding-left:7px;border-radius:4px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;min-width:3px;position:relative}
+.seg .o1{background:var(--g1);color:#0b0b0b}.seg .ox{background:var(--g2);color:#0b0b0b}.seg .o2{background:var(--g3);color:#fff}
+.seg .hit{box-shadow:inset 0 -5px 0 var(--red)}
+.m .res{text-align:right;font-stretch:125%;font-weight:800;font-size:22px}
+.m .res small{display:block;font:400 12px Archivo,sans-serif;color:var(--mute)}
+.alt{font-size:13px;color:var(--mute);margin-top:6px}
+.alt b{color:var(--ink);font-weight:600}
+@media(max-width:760px){.m{grid-template-columns:minmax(0,1fr) auto}.m .when{grid-column:1/-1}.m .col3{grid-column:1/-1}.key{margin-left:0}}
+</style>
+<section class="band" id="ronda">
+ <div class="wrap">
+  <h2 id="rTitle"></h2>
+  <p class="lede">Cada barra reparte el 100 % entre victoria local, empate y victoria visitante. Nadie puede cambiar estos números: quedaron sellados con un hash antes del primer partido. Elige qué pronosticador ver.</p>
+  <div class="bar">
+   <label for="selF" hidden>Pronosticador</label>
+   <select id="selF"></select>
+   <div class="key"><span><i style="background:var(--g1)"></i>Local</span><span><i style="background:var(--g2)"></i>Empate</span><span><i style="background:var(--g3)"></i>Visitante</span></div>
+  </div>
+  <div id="matches"></div>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.rng{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) minmax(84px,auto);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.trk{position:relative;height:22px}
+.trk::before{content:"";position:absolute;left:0;right:0;top:10px;height:1px;background:var(--grid)}
+.trk .r{position:absolute;top:7px;height:8px;border-radius:4px;background:var(--s1)}
+.trk .md{position:absolute;top:3px;width:2px;height:16px;background:var(--ink)}
+.trk .act{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
+.rng .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.rng .v b{color:var(--ink)}
+.lb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lb th{font-size:13px;font-weight:500;color:var(--mute);text-align:right;padding:8px 8px;border-bottom:2px solid var(--ink)}
+.lb td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.lb th:nth-child(2),.lb td:nth-child(2){text-align:left}
+.lb .pos{font-stretch:125%;font-weight:800}
+.pend{border:1px dashed var(--axis);border-radius:14px;padding:22px;color:var(--mute)}
+@media(max-width:600px){.rng{grid-template-columns:minmax(0,1fr) auto}.rng .trk{grid-column:1/-1;grid-row:2}}
+.pend b{color:var(--ink)}
+</style>
+<section class="band" id="veredicto">
+ <div class="wrap two">
+  <div>
+   <h2>La clasificación de pronosticadores</h2>
+   <p class="lede">Se ordenan por log-loss: castiga más cuanto más seguro estabas de algo que no pasó. Menos es mejor.</p>
+   <div id="board"></div>
+  </div>
+  <div>
+   <h2>Bandas del 90 %</h2>
+   <p class="lede">El modelo de goles jugó la jornada 20.000 veces. Si está bien calibrado, las cifras reales deben caer dentro de estas bandas casi siempre.</p>
+   <div id="bands"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.dot{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:14px;align-items:center;padding:9px 0;font-size:15px}
+.dtrk{position:relative;height:24px;background:linear-gradient(var(--grid),var(--grid)) 0 50%/100% 1px no-repeat}
+.dtrk i{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--mute);box-shadow:0 0 0 2px var(--bg)}
+.dtrk em{position:absolute;top:1px;font-style:normal;font-size:14px;font-variant-numeric:tabular-nums;padding-left:14px;white-space:nowrap}
+.dtrk em.l{transform:translateX(-100%);padding:0 14px 0 0}
+.ax{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:14px;font-size:12px;color:var(--mute)}
+.ax div{display:flex;justify-content:space-between}
+.facts{display:grid;gap:14px;margin:26px 0 0;padding:0;list-style:none}
+.facts li{border-left:2px solid var(--red);padding-left:14px;max-width:60ch}
+.facts b{font-weight:600}
+#cal{width:100%;height:auto;display:block;touch-action:none}
+.lg{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 6px}
+.lg i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+details{margin-top:12px;color:var(--mute);font-size:14px}
+details table{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+details td,details th{padding:4px 12px 4px 0;text-align:right;font-weight:400}
+.imp{display:grid;grid-template-columns:minmax(130px,260px) minmax(0,1fr);gap:8px 14px;align-items:center;font-size:15px}
+.imp .b{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.imp .b i{height:14px;border-radius:0 4px 4px 0;background:var(--s1);min-width:2px}
+h3{font-size:18px;font-weight:700;font-stretch:112%;margin:0 0 6px}
+</style>
+<section class="band" id="backtest">
+ <div class="wrap">
+  <h2 id="btTitle"></h2>
+  <p class="lede" id="btLede"></p>
+  <div class="two">
+   <div>
+    <h3>Log-loss medio por pronosticador</h3>
+    <p class="lede" style="margin-bottom:10px">Más a la izquierda, mejor.</p>
+    <div id="dots"></div>
+    <ul class="facts" id="facts"></ul>
+    <h3 style="margin-top:34px">Qué variable importa</h3>
+    <p class="lede" style="margin-bottom:12px">Importancia por permutación en el logit de forma: cuánto empeora el log-loss si desordenas esa variable.</p>
+    <div class="imp" id="imp"></div>
+   </div>
+   <div>
+    <h3>¿Cuando dice 70 %, pasa el 70 %?</h3>
+    <div class="lg" id="calLg"></div>
+    <svg id="cal" viewBox="0 0 520 440" role="img" aria-label="Curva de calibración: probabilidad anunciada frente a frecuencia real"></svg>
+    <details><summary>Ver los datos de la curva</summary><div class="scroll" id="calTbl"></div></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:640px}
+.st th{font-size:13px;font-weight:500;color:var(--mute);text-align:right;padding:8px;border-bottom:2px solid var(--ink)}
+.st td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.st th:first-child,.st td:first-child{text-align:left;font-weight:600}
+.st .pb{position:relative;height:18px;min-width:180px}
+.st .pb::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--grid)}
+.st .pb i{position:absolute;top:5px;height:8px;border-radius:4px;background:var(--s1)}
+.st .pb u{position:absolute;top:2px;width:2px;height:14px;background:var(--ink)}
+.st .pb s{position:absolute;top:4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--mute);box-shadow:0 0 0 2px var(--bg)}
+.cut td{border-bottom:1px solid var(--axis)}
+</style>
+<section class="band" id="temporada">
+ <div class="wrap">
+  <h2>También sellado: cómo acaba la Liga</h2>
+  <p class="lede">Simulación de lo que queda de temporada con el modelo de goles. Esto no se comprueba en una semana sino en mayo: la banda azul es el intervalo del 90 % de puntos finales; el punto gris, los puntos de hoy.</p>
+  <div class="scroll"><table class="st" id="season"></table></div>
+ </div>
+</section>
+
+<style>
+.hash{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:13px;overflow-wrap:anywhere}
+.hash .big{font-size:clamp(14px,1.6vw,18px);color:var(--ink);margin:4px 0 12px;font-weight:600}
+.hash table{border-collapse:collapse;width:100%}
+.hash td{padding:4px 12px 4px 0;vertical-align:top;color:var(--mute)}
+.ok{color:var(--ink);font-weight:600}
+.ok::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#0aac23;margin-right:8px}
+.bad::before{background:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{border-top:2px solid var(--ink);padding-top:12px;color:var(--mute)}
+.steps b{display:block;color:var(--ink);font-stretch:112%;font-size:18px;margin-bottom:4px}
+footer{color:var(--mute);font-size:14px;max-width:80ch;margin-top:34px}
+</style>
+<section class="band" id="sello">
+ <div class="wrap two">
+  <div>
+   <h2>El sello</h2>
+   <p class="lede">Cada fichero de pronósticos tiene su huella SHA-256. Si alguien cambia un solo decimal después del partido, la huella ya no coincide. La fecha del commit en GitHub, anterior al primer partido, hace de notario.</p>
+   <div class="hash mono" id="hash"></div>
+  </div>
+  <div>
+   <h2>Cómo funciona</h2>
+   <ul class="steps">
+    <li><b>Sellar</b>Antes de la jornada, cada pronosticador entrega tres probabilidades por partido. Se guardan con su hash.</li>
+    <li><b>Esperar</b>Una vez empieza el primer partido, la ronda se cierra: ya no admite pronósticos nuevos.</li>
+    <li><b>Puntuar</b>Con los resultados, cada uno recibe su log-loss, Brier y RPS, y se actualiza la clasificación acumulada.</li>
+    <li><b>Repetir</b>Una jornada es casi todo azar. La respuesta de verdad sale de sumar muchas.</li>
+   </ul>
+   <footer id="foot"></footer>
+  </div>
+ </div>
+</section>
+
+<script id="data" type="application/json">{"generated_at":"2026-12-18T16:13:18Z","rounds":[{"created_at":"2026-12-18T16:00:09Z","id":"2026-12-19_sp1_j17","league":"SP1","matches":[{"away":"Santander","home":"Sevilla","id":"Sevilla__Santander","kickoff_utc":"2026-12-19T13:00:00Z"},{"away":"Espanol","home":"Valencia","id":"Valencia__Espanol","kickoff_utc":"2026-12-19T15:15:00Z"},{"away":"Villarreal","home":"Osasuna","id":"Osasuna__Villarreal","kickoff_utc":"2026-12-19T17:30:00Z"},{"away":"Sociedad","home":"Barcelona","id":"Barcelona__Sociedad","kickoff_utc":"2026-12-19T20:00:00Z"},{"away":"Malaga","home":"Vallecano","id":"Vallecano__Malaga","kickoff_utc":"2026-12-20T13:00:00Z"},{"away":"Ath Madrid","home":"Celta","id":"Celta__Ath Madrid","kickoff_utc":"2026-12-20T15:15:00Z"},{"away":"Elche","home":"Alaves","id":"Alaves__Elche","kickoff_utc":"2026-12-20T17:30:00Z"},{"away":"Levante","home":"Getafe","id":"Getafe__Levante","kickoff_utc":"2026-12-20T17:30:00Z"},{"away":"Real Madrid","home":"La Coruna","id":"La Coruna__Real Madrid","kickoff_utc":"2026-12-20T20:00:00Z"},{"away":"Betis","home":"Ath Bilbao","id":"Ath Bilbao__Betis","kickoff_utc":"2026-12-21T20:00:00Z"}],"title":"LaLiga · jornada 17","forecasts":{"base":{"forecaster":"base","kind":"modelo","note":"Frecuencias históricas de 1, X y 2 en la liga","probs":{"Alaves__Elche":[0.448157,0.269831,0.282011],"Ath Bilbao__Betis":[0.448157,0.269831,0.282011],"Barcelona__Sociedad":[0.448157,0.269831,0.282011],"Celta__Ath Madrid":[0.448157,0.269831,0.282011],"Getafe__Levante":[0.448157,0.269831,0.282011],"La Coruna__Real Madrid":[0.448157,0.269831,0.282011],"Osasuna__Villarreal":[0.448157,0.269831,0.282011],"Sevilla__Santander":[0.448157,0.269831,0.282011],"Valencia__Espanol":[0.448157,0.269831,0.282011],"Vallecano__Malaga":[0.448157,0.269831,0.282011]},"sealed_at":"2026-12-18T16:00:09Z"},"dixon_coles":{"extras":{"bands":{"away_wins":{"mean":3.1604,"p05":1.0,"p50":3.0,"p95":5.0},"draws":{"mean":2.35125,"p05":0.0,"p50":2.0,"p95":5.0},"home_wins":{"mean":4.48835,"p05":2.0,"p50":4.0,"p95":7.0},"n_sims":20000,"over_2_5":{"mean":5.49755,"p05":3.0,"p50":6.0,"p95":8.0},"total_goals":{"mean":29.9369,"p05":21.0,"p50":30.0,"p95":39.0}},"params":{"home_advantage":1.269,"rho":-0.056,"strengths":{"Alaves":{"attack":0.982,"defence":0.983},"Almeria":{"attack":0.967,"defence":1.21},"Ath Bilbao":{"attack":1.092,"defence":0.848},"Ath Madrid":{"attack":1.439,"defence":0.814},"Barcelona":{"attack":2.241,"defence":0.754},"Betis":{"attack":1.227,"defence":0.933},"Cadiz":{"attack":0.744,"defence":1.007},"Celta":{"attack":0.993,"defence":0.911},"Elche":{"attack":0.954,"defence":1.049},"Espanol":{"attack":0.855,"defence":0.912},"Getafe":{"attack":0.631,"defence":0.852},"Girona":{"attack":0.982,"defence":0.989},"Granada":{"attack":0.875,"defence":1.285},"La Coruna":{"attack":0.901,"defence":1.076},"Las Palmas":{"attack":0.813,"defence":1.033},"Leganes":{"attack":0.884,"defence":1.019},"Levante":{"attack":1.018,"defence":1.175},"Malaga":{"attack":0.684,"defence":1.63},"Mallorca":{"attack":0.896,"defence":0.942},"Osasuna":{"attack":0.904,"defence":1.047},"Oviedo":{"attack":0.642,"defence":1.067},"Real Madrid":{"attack":1.686,"defence":0.647},"Santander":{"attack":1.128,"defence":1.514},"Sevilla":{"attack":1.065,"defence":1.037},"Sociedad":{"attack":1.147,"defence":1.134},"Valencia":{"attack":0.916,"defence":0.955},"Valladolid":{"attack":0.692,"defence":1.541},"Vallecano":{"attack":0.851,"defence":0.945},"Villarreal":{"attack":1.391,"defence":0.909}}},"per_match":{"Alaves__Elche":{"top_scores":[{"p":0.129,"score":"1-1"},{"p":0.1057,"score":"1-0"},{"p":0.0924,"score":"2-1"}],"xg_away":1.09,"xg_home":1.51},"Ath Bilbao__Betis":{"top_scores":[{"p":0.1279,"score":"1-1"},{"p":0.0938,"score":"1-0"},{"p":0.0905,"score":"2-1"}],"xg_away":1.2,"xg_home":1.5},"Barcelona__Sociedad":{"top_scores":[{"p":0.0765,"score":"3-1"},{"p":0.0764,"score":"3-0"},{"p":0.0713,"score":"4-1"}],"xg_away":1.0,"xg_home":3.73},"Celta__Ath Madrid":{"top_scores":[{"p":0.1273,"score":"1-1"},{"p":0.0948,"score":"0-1"},{"p":0.0914,"score":"1-2"}],"xg_away":1.52,"xg_home":1.19},"Getafe__Levante":{"top_scores":[{"p":0.1424,"score":"1-1"},{"p":0.1309,"score":"0-0"},{"p":0.1267,"score":"1-0"}],"xg_away":1.0,"xg_home":1.09},"La Coruna__Real Madrid":{"top_scores":[{"p":0.1148,"score":"0-2"},{"p":0.1041,"score":"0-1"},{"p":0.0988,"score":"1-1"}],"xg_away":2.1,"xg_home":0.86},"Osasuna__Villarreal":{"top_scores":[{"p":0.1191,"score":"1-1"},{"p":0.0951,"score":"1-2"},{"p":0.0872,"score":"0-1"}],"xg_away":1.69,"xg_home":1.21},"Sevilla__Santander":{"top_scores":[{"p":0.0918,"score":"2-1"},{"p":0.0819,"score":"1-1"},{"p":0.0725,"score":"3-1"}],"xg_away":1.35,"xg_home":2.37},"Valencia__Espanol":{"top_scores":[{"p":0.1395,"score":"1-1"},{"p":0.1325,"score":"1-0"},{"p":0.1214,"score":"0-0"}],"xg_away":0.94,"xg_home":1.23},"Vallecano__Malaga":{"top_scores":[{"p":0.128,"score":"2-0"},{"p":0.1204,"score":"1-0"},{"p":0.0994,"score":"1-1"}],"xg_away":0.75,"xg_home":2.04}},"season":[{"exp_points":97.8118,"p_relegation":0.0,"p_title":0.9171,"p_top4":1.0,"played":17,"points_now":48,"points_p05":89.0,"points_p95":106.0,"team":"Barcelona"},{"exp_points":86.1915,"p_relegation":0.0,"p_title":0.0814,"p_top4":0.999,"played":17,"points_now":40,"points_p05":76.0,"points_p95":95.0,"team":"Real Madrid"},{"exp_points":75.3373,"p_relegation":0.0,"p_title":0.0015,"p_top4":0.9404,"played":17,"points_now":35,"points_p05":65.0,"points_p95":85.0,"team":"Ath Madrid"},{"exp_points":65.4235,"p_relegation":0.0,"p_title":0.0,"p_top4":0.525,"played":16,"points_now":31,"points_p05":54.0,"points_p95":76.0,"team":"Betis"},{"exp_points":61.7181,"p_relegation":0.0,"p_title":0.0,"p_top4":0.2849,"played":16,"points_now":24,"points_p05":51.0,"points_p95":73.0,"team":"Villarreal"},{"exp_points":57.3131,"p_relegation":0.0011,"p_title":0.0,"p_top4":0.1184,"played":16,"points_now":24,"points_p05":46.0,"points_p95":68.0,"team":"Ath Bilbao"},{"exp_points":55.3083,"p_relegation":0.0024,"p_title":0.0,"p_top4":0.0717,"played":16,"points_now":26,"points_p05":44.0,"points_p95":67.0,"team":"Sevilla"},{"exp_points":52.7203,"p_relegation":0.0048,"p_title":0.0,"p_top4":0.0256,"played":17,"points_now":25,"points_p05":42.0,"points_p95":64.0,"team":"Sociedad"},{"exp_points":49.7699,"p_relegation":0.0205,"p_title":0.0,"p_top4":0.0151,"played":16,"points_now":21,"points_p05":39.0,"points_p95":61.0,"team":"Alaves"},{"exp_points":46.1049,"p_relegation":0.0598,"p_title":0.0,"p_top4":0.0027,"played":16,"points_now":17,"points_p05":36.0,"points_p95":57.0,"team":"Valencia"},{"exp_points":45.0167,"p_relegation":0.0882,"p_title":0.0,"p_top4":0.0022,"played":16,"points_now":18,"points_p05":34.0,"points_p95":56.0,"team":"Vallecano"},{"exp_points":44.5216,"p_relegation":0.0946,"p_title":0.0,"p_top4":0.0026,"played":16,"points_now":18,"points_p05":34.0,"points_p95":55.0,"team":"Espanol"},{"exp_points":44.0572,"p_relegation":0.1527,"p_title":0.0,"p_top4":0.0053,"played":16,"points_now":19,"points_p05":32.0,"points_p95":57.0,"team":"La Coruna"},{"exp_points":43.9567,"p_relegation":0.1251,"p_title":0.0,"p_top4":0.0013,"played":16,"points_now":14,"points_p05":33.0,"points_p95":55.0,"team":"Celta"},{"exp_points":43.7473,"p_relegation":0.121,"p_title":0.0,"p_top4":0.0013,"played":16,"points_now":19,"points_p05":33.0,"points_p95":55.0,"team":"Osasuna"},{"exp_points":43.2511,"p_relegation":0.1765,"p_title":0.0,"p_top4":0.0037,"played":16,"points_now":21,"points_p05":32.0,"points_p95":56.0,"team":"Santander"},{"exp_points":40.1053,"p_relegation":0.2735,"p_title":0.0,"p_top4":0.0007,"played":16,"points_now":12,"points_p05":29.0,"points_p95":51.0,"team":"Elche"},{"exp_points":38.7438,"p_relegation":0.3598,"p_title":0.0,"p_top4":0.0,"played":16,"points_now":13,"points_p05":28.0,"points_p95":50.0,"team":"Levante"},{"exp_points":35.9643,"p_relegation":0.5295,"p_title":0.0,"p_top4":0.0001,"played":16,"points_now":13,"points_p05":26.0,"points_p95":46.0,"team":"Getafe"},{"exp_points":18.7439,"p_relegation":0.9905,"p_title":0.0,"p_top4":0.0,"played":16,"points_now":5,"points_p05":10.0,"points_p95":30.0,"team":"Malaga"}]},"forecaster":"dixon_coles","kind":"modelo","note":"Modelo de goles Poisson con olvido","probs":{"Alaves__Elche":[0.464425,0.270505,0.26507],"Ath Bilbao__Betis":[0.432764,0.268635,0.298601],"Barcelona__Sociedad":[0.852312,0.092467,0.055222],"Celta__Ath Madrid":[0.290543,0.26738,0.442077],"Getafe__Levante":[0.364221,0.314954,0.320825],"La Coruna__Real Madrid":[0.136909,0.207528,0.655563],"Osasuna__Villarreal":[0.267197,0.252981,0.479822],"Sevilla__Santander":[0.595508,0.199804,0.204688],"Valencia__Espanol":[0.419255,0.304498,0.276248],"Vallecano__Malaga":[0.669386,0.208898,0.121716]},"sealed_at":"2026-12-18T16:00:09Z"},"elo":{"extras":{"elo":{"Alaves":1473.3,"Ath Bilbao":1537.3,"Ath Madrid":1663.0,"Barcelona":1845.3,"Betis":1598.4,"Celta":1487.4,"Elche":1418.7,"Espanol":1449.1,"Getafe":1427.8,"La Coruna":1397.9,"Levante":1433.5,"Malaga":1314.6,"Osasuna":1451.8,"Real Madrid":1775.8,"Santander":1393.5,"Sevilla":1487.5,"Sociedad":1492.3,"Valencia":1500.6,"Vallecano":1476.6,"Villarreal":1613.6}},"forecaster":"elo","kind":"modelo","note":"Regresión logística sobre la diferencia de Elo","probs":{"Alaves__Elche":[0.494272,0.267011,0.238717],"Ath Bilbao__Betis":[0.358223,0.28114,0.360637],"Barcelona__Sociedad":[0.782007,0.161202,0.056791],"Celta__Ath Madrid":[0.237005,0.269233,0.493763],"Getafe__Levante":[0.422803,0.277572,0.299625],"La Coruna__Real Madrid":[0.09334,0.203795,0.702864],"Osasuna__Villarreal":[0.250277,0.27195,0.477773],"Sevilla__Santander":[0.539959,0.2569,0.203141],"Valencia__Espanol":[0.490534,0.267725,0.24174],"Vallecano__Malaga":[0.614965,0.234863,0.150172]},"sealed_at":"2026-12-18T16:00:09Z"},"forma":{"forecaster":"forma","kind":"modelo","note":"Regresión logística: Elo + rachas de puntos y goles","probs":{"Alaves__Elche":[0.457609,0.284326,0.258065],"Ath Bilbao__Betis":[0.397869,0.248758,0.353373],"Barcelona__Sociedad":[0.831575,0.112946,0.055479],"Celta__Ath Madrid":[0.249171,0.260066,0.490763],"Getafe__Levante":[0.383113,0.306764,0.310123],"La Coruna__Real Madrid":[0.090327,0.184653,0.72502],"Osasuna__Villarreal":[0.242644,0.27516,0.482195],"Sevilla__Santander":[0.560774,0.241651,0.197575],"Valencia__Espanol":[0.476819,0.284019,0.239162],"Vallecano__Malaga":[0.59881,0.252853,0.148337]},"sealed_at":"2026-12-18T16:00:09Z"},"media":{"forecaster":"media","kind":"modelo","note":"Media simple de elo, forma y dixon_coles","probs":{"Alaves__Elche":[0.472102,0.273948,0.253951],"Ath Bilbao__Betis":[0.396285,0.266178,0.337537],"Barcelona__Sociedad":[0.821965,0.122205,0.05583],"Celta__Ath Madrid":[0.258906,0.265559,0.475534],"Getafe__Levante":[0.390046,0.299763,0.310191],"La Coruna__Real Madrid":[0.106859,0.198659,0.694482],"Osasuna__Villarreal":[0.253373,0.266697,0.47993],"Sevilla__Santander":[0.565413,0.232785,0.201801],"Valencia__Espanol":[0.462203,0.285414,0.252383],"Vallecano__Malaga":[0.62772,0.232205,0.140075]},"sealed_at":"2026-12-18T16:00:09Z"},"sportradar":{"forecaster":"sportradar","kind":"referencia","note":"Probabilidades de victoria publicadas por SportRadar, consultadas el 18-dic-2026 a las 16:50 (hora de Madrid)","probs":{"Alaves__Elche":[0.536,0.254,0.21],"Ath Bilbao__Betis":[0.496,0.25,0.254],"Barcelona__Sociedad":[0.86,0.084,0.056],"Celta__Ath Madrid":[0.23,0.264,0.506],"Getafe__Levante":[0.39,0.297,0.313],"La Coruna__Real Madrid":[0.083,0.126,0.791],"Osasuna__Villarreal":[0.303,0.269,0.428],"Sevilla__Santander":[0.624,0.2,0.176],"Valencia__Espanol":[0.434,0.288,0.278],"Vallecano__Malaga":[0.606,0.219,0.175]},"sealed_at":"2026-12-18T16:00:12Z"}},"seal":{"chain_hash":"d0efad1020a7d9c659d65bb116e2d9b592ad712a87525f0e37751c4822fdc973","files":{"forecasts/base.json":"3495e0c8bea0696791ea59a51c39c7729ca6cb16c3428ce0488c32d10856dc6e","forecasts/dixon_coles.json":"70247f24da48bd7bc603d4e642e82772a248d7cb390f6b8f7db262851e7ed5d9","forecasts/elo.json":"40a116fd3e235d35feb91ea2497a0671b29b19c89fc169379f09185c94160053","forecasts/forma.json":"23af05e5ffba4f0aba0c8d82f75e6bce6126b7e3ccace82cf48c44ca898cddf5","forecasts/media.json":"aaf84fdc03f780eac6dc4fcca58b5387d25d76e497f2a10d09098cbd0ecd8544","forecasts/sportradar.json":"b9fe575f802e001f8ed2c7405e9a1068b4a833659599b265ef5d9c7867bf0a8f","round.json":"fec1fee2000e9a2920a54d3880403d2f2607304c1e5d5160d2105be28fe45973"},"previous_chain_hash":"0000000000000000000000000000000000000000000000000000000000000000","sealed_at":"2026-12-18T16:00:12Z"},"verdict":null}],"names":{"Alaves":"Alavés","Ath Bilbao":"Athletic","Ath Madrid":"Atlético","Barcelona":"Barcelona","Betis":"Betis","Celta":"Celta","Elche":"Elche","Espanol":"Espanyol","Getafe":"Getafe","La Coruna":"Deportivo","Levante":"Levante","Malaga":"Málaga","Osasuna":"Osasuna","Real Madrid":"Real Madrid","Santander":"Racing","Sevilla":"Sevilla","Sociedad":"Real Sociedad","Valencia":"Valencia","Vallecano":"Rayo","Villarreal":"Villarreal"},"verify":[{"round":"2026-12-19_sp1_j17","ok":true,"problems":[],"chain_hash":"d0efad1020a7d9c659d65bb116e2d9b592ad712a87525f0e37751c4822fdc973","sealed_at":"2026-12-18T16:00:12Z"}],"leaderboard":[],"backtest":{"n_matches":12457,"seasons":[2019,2020,2021,2022,2023,2024,2025],"leagues":{"D1":"Bundesliga","E0":"Premier League","F1":"Ligue 1","I1":"Serie A","SP1":"LaLiga"},"labels":{"base":"Frecuencias históricas","elo":"Elo","forma":"Logit de forma","dixon_coles":"Dixon-Coles","media":"Media de los tres","mercado":"Casas de apuestas"},"outcome_freq":[0.430761820663081,0.252629043911054,0.316609135425865],"overall":{"base":{"n":12457,"log_loss":1.07531766322339,"brier":0.6509504762688322,"rps":0.23102462334724355,"accuracy":0.430761820663081},"elo":{"n":12457,"log_loss":0.9914015330207093,"brier":0.5907782705739926,"rps":0.20185749922271012,"accuracy":0.5233202215621738},"forma":{"n":12457,"log_loss":0.9906586524448316,"brier":0.5902940400600046,"rps":0.20166378139592112,"accuracy":0.5240427069117765},"dixon_coles":{"n":12457,"log_loss":0.9900727957895797,"brier":0.5902201204594966,"rps":0.20171435305095103,"accuracy":0.5236413261619973},"media":{"n":12457,"log_loss":0.9886602925680067,"brier":0.5891816268837112,"rps":0.20121761066700689,"accuracy":0.5251665730111584},"mercado":{"n":12457,"log_loss":0.9730214585789289,"brier":0.5784635366859846,"rps":0.19632862532444084,"accuracy":0.5357630248053303}},"by_league":{"D1":{"base":{"n":2142,"log_loss":1.0741442094141602,"brier":0.6502789773316734,"rps":0.23189965664915205,"accuracy":0.4323062558356676},"elo":{"n":2142,"log_loss":0.9926249047725942,"brier":0.5920813749731446,"rps":0.20350472262983724,"accuracy":0.5182072829131653},"forma":{"n":2142,"log_loss":0.9933264092969103,"brier":0.5924871468230997,"rps":0.2034820398730626,"accuracy":0.5182072829131653},"dixon_coles":{"n":2142,"log_loss":0.9954599718179372,"brier":0.5939164487123044,"rps":0.20409220902398195,"accuracy":0.5172735760971056},"media":{"n":2142,"log_loss":0.9921590233388173,"brier":0.5918376156635191,"rps":0.20329285036182984,"accuracy":0.5214752567693745},"mercado":{"n":2142,"log_loss":0.9755170726943714,"brier":0.5798427981545708,"rps":0.1979559576799765,"accuracy":0.5275443510737629}},"E0":{"base":{"n":2660,"log_loss":1.0706913897137778,"brier":0.6482506121388999,"rps":0.23378225322764148,"accuracy":0.4342105263157895},"elo":{"n":2660,"log_loss":0.9864513190723899,"brier":0.5867754144630808,"rps":0.203883311693337,"accuracy":0.5285714285714286},"forma":{"n":2660,"log_loss":0.9862720532493529,"brier":0.5866738977407563,"rps":0.20373259297370988,"accuracy":0.5285714285714286},"dixon_coles":{"n":2660,"log_loss":0.9831775354326784,"brier":0.5850100295537364,"rps":0.20310370026965305,"accuracy":0.5281954887218046},"media":{"n":2660,"log_loss":0.9827952953736048,"brier":0.5846640346290987,"rps":0.20293015776101872,"accuracy":0.5266917293233083},"mercado":{"n":2660,"log_loss":0.9681322224505183,"brier":0.5746775487993525,"rps":0.1981247381854144,"accuracy":0.543984962406015}},"F1":{"base":{"n":2336,"log_loss":1.0758174513139025,"brier":0.6513563803040858,"rps":0.23259402991706743,"accuracy":0.430222602739726},"elo":{"n":2336,"log_loss":1.0068995277173258,"brier":0.6011208904828124,"rps":0.20819010979435637,"accuracy":0.5124143835616438},"forma":{"n":2336,"log_loss":1.0064279743379823,"brier":0.600742491383267,"rps":0.2081324415915027,"accuracy":0.5124143835616438},"dixon_coles":{"n":2336,"log_loss":1.0054068395840348,"brier":0.6008236670444239,"rps":0.20807240202747015,"accuracy":0.5158390410958904},"media":{"n":2336,"log_loss":1.0042864146191246,"brier":0.5996756530358481,"rps":0.20761307866619458,"accuracy":0.5154109589041096},"mercado":{"n":2336,"log_loss":0.9870339254683475,"brier":0.588320690321934,"rps":0.20244687690346533,"accuracy":0.5244006849315068}},"I1":{"base":{"n":2659,"log_loss":1.0859581614766733,"brier":0.658320146263435,"rps":0.2321408262662921,"accuracy":0.4057916509966153},"elo":{"n":2659,"log_loss":0.9839503837249473,"brier":0.586382759411317,"rps":0.1970290147550016,"accuracy":0.5310267017675818},"forma":{"n":2659,"log_loss":0.9817477709972716,"brier":0.5848935612901246,"rps":0.19652232978258924,"accuracy":0.5298984580669425},"dixon_coles":{"n":2659,"log_loss":0.9809389872013545,"brier":0.5842422440255377,"rps":0.19638052344626764,"accuracy":0.536291839037232},"media":{"n":2659,"log_loss":0.9800302198193089,"brier":0.5838450104656916,"rps":0.19606242797373064,"accuracy":0.5332831891688605},"mercado":{"n":2659,"log_loss":0.9650099105096563,"brier":0.573308810271715,"rps":0.1912092247147366,"accuracy":0.5419330575404288}},"SP1":{"base":{"n":2660,"log_loss":1.0698134661406913,"brier":0.6464677112188366,"rps":0.22506833232340723,"accuracy":0.45150375939849624},"elo":{"n":2660,"log_loss":0.9892046898538398,"brier":0.5890428012907568,"rps":0.19777063764163388,"accuracy":0.5240601503759399},"forma":{"n":2660,"log_loss":0.9879559894784725,"brier":0.5883708200000881,"rps":0.19758956378991177,"accuracy":0.5285714285714286},"dixon_coles":{"n":2660,"log_loss":0.9882940485071963,"brier":0.5891173367404416,"rps":0.1981584204997198,"accuracy":0.5184210526315789},"media":{"n":2660,"log_loss":0.9866119292422211,"brier":0.5876792529720734,"rps":0.19737072301247205,"accuracy":0.5270676691729324},"mercado":{"n":2660,"log_loss":0.9716039196047962,"brier":0.5776351368193284,"rps":0.19296653675934866,"accuracy":0.5379699248120301}}},"by_season":{"2019":{"base":{"n":1725,"log_loss":1.0702427413714788,"brier":0.6474675611603687,"rps":0.23149458430935335,"accuracy":0.44115942028985505},"elo":{"n":1725,"log_loss":0.9953241043002427,"brier":0.5934094363800325,"rps":0.20528537350948445,"accuracy":0.527536231884058},"forma":{"n":1725,"log_loss":0.9939784469909385,"brier":0.5926879317477179,"rps":0.20495606465884092,"accuracy":0.527536231884058},"dixon_coles":{"n":1725,"log_loss":0.9869366190070548,"brier":0.5883869171187661,"rps":0.2032605850557956,"accuracy":0.5310144927536232},"media":{"n":1725,"log_loss":0.9897768413384413,"brier":0.5901791902509781,"rps":0.20392707724185305,"accuracy":0.5310144927536232},"mercado":{"n":1725,"log_loss":0.9750568209445264,"brier":0.579446038971641,"rps":0.1991963195037326,"accuracy":0.5339130434782609}},"2020":{"base":{"n":1826,"log_loss":1.0905883331526867,"brier":0.6621332540179814,"rps":0.23610620327258913,"accuracy":0.39868565169769987},"elo":{"n":1826,"log_loss":1.0081479000549187,"brier":0.599730282669424,"rps":0.20603288066893122,"accuracy":0.5082146768893757},"forma":{"n":1826,"log_loss":1.0086216982483591,"brier":0.5999848939166156,"rps":0.20605622431837303,"accuracy":0.5136911281489595},"dixon_coles":{"n":1826,"log_loss":1.0022602389750324,"brier":0.5972473813473245,"rps":0.2046495907659465,"accuracy":0.5125958378970427},"media":{"n":1826,"log_loss":1.0037986455214554,"brier":0.5976139787052838,"rps":0.204983295887176,"accuracy":0.5142387732749178},"mercado":{"n":1826,"log_loss":0.9816430129232612,"brier":0.5827532065061489,"rps":0.1982972018403862,"accuracy":0.5295728368017525}},"2021":{"base":{"n":1825,"log_loss":1.0763268293609325,"brier":0.6516918499373949,"rps":0.23003426461921503,"accuracy":0.4273972602739726},"elo":{"n":1825,"log_loss":0.9921328886193574,"brier":0.5912132953838506,"rps":0.2007672414764747,"accuracy":0.5216438356164383},"forma":{"n":1825,"log_loss":0.9914570860193643,"brier":0.5907504026112528,"rps":0.20074293067361065,"accuracy":0.5205479452054794},"dixon_coles":{"n":1825,"log_loss":0.9905601508357949,"brier":0.5905564768624831,"rps":0.20073764237524416,"accuracy":0.52},"media":{"n":1825,"log_loss":0.989320749749166,"brier":0.5895512576087919,"rps":0.20020352864538918,"accuracy":0.5210958904109589},"mercado":{"n":1825,"log_loss":0.9773103087669284,"brier":0.5812873831332358,"rps":0.19654361518497107,"accuracy":0.5271232876712328}},"2022":{"base":{"n":1826,"log_loss":1.0630294041076438,"brier":0.6421776682292307,"rps":0.2291616155408595,"accuracy":0.45728368017524645},"elo":{"n":1826,"log_loss":0.9884996863214659,"brier":0.588233762266964,"rps":0.20302058487642308,"accuracy":0.5383351588170865},"forma":{"n":1826,"log_loss":0.9863577089256454,"brier":0.5870346253970627,"rps":0.20262041807799944,"accuracy":0.5394304490690033},"dixon_coles":{"n":1826,"log_loss":0.9945005307812581,"brier":0.5930272732349146,"rps":0.205234944777139,"accuracy":0.524644030668127},"media":{"n":1826,"log_loss":0.9879166127708279,"brier":0.588262417843611,"rps":0.20311616395844953,"accuracy":0.531763417305586},"mercado":{"n":1826,"log_loss":0.9778990462167763,"brier":0.5820599121431832,"rps":0.2000193658678643,"accuracy":0.5410733844468785}},"2023":{"base":{"n":1752,"log_loss":1.0766225487701784,"brier":0.651602676200637,"rps":0.22858711765429773,"accuracy":0.4309360730593607},"elo":{"n":1752,"log_loss":0.9751034048931939,"brier":0.5818285712758193,"rps":0.19440765344988845,"accuracy":0.5273972602739726},"forma":{"n":1752,"log_loss":0.9730620563071367,"brier":0.5803684632496214,"rps":0.1939498835004261,"accuracy":0.5308219178082192},"dixon_coles":{"n":1752,"log_loss":0.9750787940065392,"brier":0.5811496006145073,"rps":0.1942609763604049,"accuracy":0.533675799086758},"media":{"n":1752,"log_loss":0.9727393190099216,"brier":0.5799495051075121,"rps":0.19373801307116617,"accuracy":0.5325342465753424},"mercado":{"n":1752,"log_loss":0.9555505904624111,"brier":0.5674140152503431,"rps":0.18787791791116726,"accuracy":0.5502283105022832}},"2024":{"base":{"n":1751,"log_loss":1.0786545701416277,"brier":0.6534914103103274,"rps":0.23284809712094962,"accuracy":0.42033123929183325},"elo":{"n":1751,"log_loss":0.9854718495542153,"brier":0.5876078946362111,"rps":0.20064493024410288,"accuracy":0.5288406624785836},"forma":{"n":1751,"log_loss":0.9873349881977247,"brier":0.5887669482706085,"rps":0.20079786161867685,"accuracy":0.526556253569389},"dixon_coles":{"n":1751,"log_loss":0.9848267562344573,"brier":0.5869127015829766,"rps":0.20079244875539706,"accuracy":0.5259851513420902},"media":{"n":1751,"log_loss":0.9837948116136142,"brier":0.586430191551436,"rps":0.20020042037465927,"accuracy":0.5305539691604797},"mercado":{"n":1751,"log_loss":0.9639310699560784,"brier":0.5731063464599624,"rps":0.19436107463106658,"accuracy":0.5356938892061679}},"2025":{"base":{"n":1752,"log_loss":1.0715148928787446,"brier":0.6479040077415242,"rps":0.22885408494888224,"accuracy":0.4400684931506849},"elo":{"n":1752,"log_loss":0.9945727331764525,"brier":0.5931746280091647,"rps":0.20271590926451308,"accuracy":0.5114155251141552},"forma":{"n":1752,"log_loss":0.9932375262422993,"brier":0.5922103731136872,"rps":0.20238576725475046,"accuracy":0.509703196347032},"dixon_coles":{"n":1752,"log_loss":0.9955730657804348,"brier":0.5938009579020936,"rps":0.20285560453414678,"accuracy":0.5182648401826484},"media":{"n":1752,"log_loss":0.9926539847237962,"brier":0.5919659128528545,"rps":0.20219896084706032,"accuracy":0.5154109589041096},"mercado":{"n":1752,"log_loss":0.9790366677601702,"brier":0.5827391912268256,"rps":0.19779996022569646,"accuracy":0.5331050228310502}}},"vs_market":{"base":{"diff":0.10229620464446117,"lo":0.0954207607786288,"hi":0.1088315107464903},"elo":{"diff":0.018380074441780525,"lo":0.01553677017336111,"hi":0.021275972174884642},"forma":{"diff":0.017637193865902918,"lo":0.014822724999405477,"hi":0.020470530891004667},"dixon_coles":{"diff":0.01705133721065089,"lo":0.014368181770663872,"hi":0.01970305020078008},"media":{"diff":0.015638833989078005,"lo":0.013099545208086528,"hi":0.01820876489684702}},"vs_base":{"elo":{"diff":-0.08391613020268063,"lo":-0.0912123453228925,"hi":-0.07685068597667712},"forma":{"diff":-0.08465901077855824,"lo":-0.09187526751934494,"hi":-0.07761033627335163},"dixon_coles":{"diff":-0.08524486743381027,"lo":-0.09187389266548168,"hi":-0.07867384230114806},"media":{"diff":-0.08665737065538315,"lo":-0.09349059470320369,"hi":-0.07999286168147313},"mercado":{"diff":-0.10229620464446117,"lo":-0.10888188421711013,"hi":-0.09569427629574544}},"media_vs_component":{"elo":{"diff":-0.0027412404527025224,"lo":-0.003644279621549952,"hi":-0.0018290862532059483},"forma":{"diff":-0.001998359876824915,"lo":-0.0028129308502240435,"hi":-0.0011481402499313959},"dixon_coles":{"diff":-0.0014125032215728814,"lo":-0.0029424030593375415,"hi":5.3445774033816345e-05}},"calibration":{"base":[{"lo":0.2,"hi":0.30000000000000004,"n":17222,"predicted":0.260087072605007,"observed":0.2674486122401579},{"lo":0.30000000000000004,"hi":0.4,"n":7692,"predicted":0.3132389575406815,"observed":0.32306292251690066},{"lo":0.4,"hi":0.5,"n":12457,"predicted":0.4470054085408724,"observed":0.430761820663081}],"elo":[{"lo":0.0,"hi":0.1,"n":1481,"predicted":0.0699518396100216,"observed":0.09453072248480757},{"lo":0.1,"hi":0.2,"n":5006,"predicted":0.15743659480078198,"observed":0.16500199760287654},{"lo":0.2,"hi":0.30000000000000004,"n":15643,"predicted":0.25569114193432874,"observed":0.2617145048903663},{"lo":0.30000000000000004,"hi":0.4,"n":4505,"predicted":0.3492065165262448,"observed":0.337180910099889},{"lo":0.4,"hi":0.5,"n":3962,"predicted":0.4478854106440916,"observed":0.44396769308430084},{"lo":0.5,"hi":0.6000000000000001,"n":3202,"predicted":0.5469791364376969,"observed":0.5293566520924422},{"lo":0.6000000000000001,"hi":0.7000000000000001,"n":2174,"predicted":0.6470012736189195,"observed":0.6375344986200552},{"lo":0.7000000000000001,"hi":0.8,"n":1148,"predicted":0.7433161952473073,"observed":0.7247386759581882},{"lo":0.8,"hi":0.9,"n":250,"predicted":0.82585955559428,"observed":0.824}],"forma":[{"lo":0.0,"hi":0.1,"n":1451,"predicted":0.07016149134170188,"observed":0.09303928325292901},{"lo":0.1,"hi":0.2,"n":5231,"predicted":0.1582202607522658,"observed":0.16631619193270886},{"lo":0.2,"hi":0.30000000000000004,"n":15198,"predicted":0.25587627257831275,"observed":0.26042900381629164},{"lo":0.30000000000000004,"hi":0.4,"n":4834,"predicted":0.3472137086826151,"observed":0.3396772858916012},{"lo":0.4,"hi":0.5,"n":3939,"predicted":0.44802791858693264,"observed":0.44275196750444273},{"lo":0.5,"hi":0.6000000000000001,"n":3116,"predicted":0.5463732981405436,"observed":0.5330551989730423},{"lo":0.6000000000000001,"hi":0.7000000000000001,"n":2141,"predicted":0.6461131331005782,"observed":0.6347501167678655},{"lo":0.7000000000000001,"hi":0.8,"n":1187,"predicted":0.7431536865707574,"observed":0.7245155855096883},{"lo":0.8,"hi":0.9,"n":272,"predicted":0.8300306060944254,"observed":0.8308823529411765},{"lo":0.9,"hi":1.0,"n":2,"predicted":0.9028482728790574,"observed":1.0}],"dixon_coles":[{"lo":0.0,"hi":0.1,"n":957,"predicted":0.07373641610722999,"observed":0.0877742946708464},{"lo":0.1,"hi":0.2,"n":4991,"predicted":0.15954439009246613,"observed":0.15227409336806252},{"lo":0.2,"hi":0.30000000000000004,"n":14606,"predicted":0.2536729798277726,"observed":0.25694919895933177},{"lo":0.30000000000000004,"hi":0.4,"n":6408,"predicted":0.3424969863217918,"observed":0.3316167290886392},{"lo":0.4,"hi":0.5,"n":4383,"predicted":0.4485978643909622,"observed":0.4508327629477527},{"lo":0.5,"hi":0.6000000000000001,"n":3070,"predicted":0.546411229869988,"observed":0.5472312703583062},{"lo":0.6000000000000001,"hi":0.7000000000000001,"n":1825,"predicted":0.6452773528321486,"observed":0.6723287671232877},{"lo":0.7000000000000001,"hi":0.8,"n":845,"predicted":0.7435142627900886,"observed":0.7266272189349112},{"lo":0.8,"hi":0.9,"n":266,"predicted":0.8357492915293625,"observed":0.8308270676691729},{"lo":0.9,"hi":1.0,"n":20,"predicted":0.9191509634918307,"observed":0.85}],"media":[{"lo":0.0,"hi":0.1,"n":1212,"predicted":0.07204536276697897,"observed":0.08663366336633663},{"lo":0.1,"hi":0.2,"n":5045,"predicted":0.15821155494913522,"observed":0.15738354806739346},{"lo":0.2,"hi":0.30000000000000004,"n":15597,"predicted":0.2559834315565319,"observed":0.2599858947233442},{"lo":0.30000000000000004,"hi":0.4,"n":4936,"predicted":0.34839314766247037,"observed":0.3395461912479741},{"lo":0.4,"hi":0.5,"n":4110,"predicted":0.44860538883484175,"observed":0.44793187347931873},{"lo":0.5,"hi":0.6000000000000001,"n":3130,"predicted":0.5468295619115315,"observed":0.5338658146964856},{"lo":0.6000000000000001,"hi":0.7000000000000001,"n":2054,"predicted":0.6457493715817229,"observed":0.6543330087633885},{"lo":0.7000000000000001,"hi":0.8,"n":1038,"predicted":0.7422854833776807,"observed":0.733140655105973},{"lo":0.8,"hi":0.9,"n":247,"predicted":0.8308924742222994,"observed":0.8421052631578947},{"lo":0.9,"hi":1.0,"n":2,"predicted":0.912453878380151,"observed":1.0}],"mercado":[{"lo":0.0,"hi":0.1,"n":1081,"predicted":0.0758465482101618,"observed":0.07585568917668825},{"lo":0.1,"hi":0.2,"n":5524,"predicted":0.15796469450623832,"observed":0.14717595944967415},{"lo":0.2,"hi":0.30000000000000004,"n":14258,"predicted":0.25660918677417177,"observed":0.2544536400617197},{"lo":0.30000000000000004,"hi":0.4,"n":6288,"predicted":0.34309365756024773,"observed":0.33524173027989823},{"lo":0.4,"hi":0.5,"n":4047,"predicted":0.4471107621213148,"observed":0.45638744749196936},{"lo":0.5,"hi":0.6000000000000001,"n":2877,"predicted":0.5481386699202857,"observed":0.5550921098366354},{"lo":0.6000000000000001,"hi":0.7000000000000001,"n":1896,"predicted":0.6480006822892026,"observed":0.6882911392405063},{"lo":0.7000000000000001,"hi":0.8,"n":1067,"predicted":0.742774757250079,"observed":0.7441424554826617},{"lo":0.8,"hi":0.9,"n":329,"predicted":0.8360753668083143,"observed":0.8480243161094225},{"lo":0.9,"hi":1.0,"n":4,"predicted":0.908810553913846,"observed":1.0}]},"ece":{"base":0.010829058585194248,"elo":0.009017537592579221,"forma":0.007768798267076055,"dixon_coles":0.006580965035766367,"media":0.0053882893270539335,"mercado":0.007476582174276267},"permutation_importance":[{"feature":"elo_diff","label":"Diferencia de Elo","log_loss_increase":0.16115854206095417},{"feature":"gf_home","label":"Goles a favor del local (últ. 10)","log_loss_increase":0.0012977186058073336},{"feature":"gf_away","label":"Goles a favor del visitante (últ. 10)","log_loss_increase":0.000994598892371585},{"feature":"ga_home","label":"Goles en contra del local (últ. 10)","log_loss_increase":0.000528856153490187},{"feature":"ga_away","label":"Goles en contra del visitante (últ. 10)","log_loss_increase":0.00037708532266212324},{"feature":"ppg_diff","label":"Puntos por partido (últ. 5), diferencia","log_loss_increase":0.0001954426598054726}],"hyper":{"elo_k":15.0,"elo_home":40.0,"elo_promoted_gap":100.0,"dc_xi":0.002,"dc_ridge":2.0,"dc_promoted":0.2,"dc_window_days":1280,"form_short":5,"form_long":10}}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=t=>D.names[t]||t;
+const num=(x,d=0)=>Number(x).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=p=>num(p*100,0)+' %';
+const sg=(x,d)=>(x<0?'−':'+')+num(Math.abs(x),d);
+const FL={base:'Frecuencias históricas',elo:'Elo',forma:'Logit de forma',dixon_coles:'Dixon-Coles',media:'Media de los tres',mercado:'Casas de apuestas',sportradar:'SportRadar (referencia)'};
+const fl=k=>FL[k]||k;
+const R=D.rounds[D.rounds.length-1];
+const V=R.verdict,DC=R.forecasts.dixon_coles,PM=(DC&&DC.extras&&DC.extras.per_match)||{};
+const when=(iso,o)=>new Date(iso).toLocaleString('es-ES',o||{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const tip=$('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+14))+'px';tip.style.top=Math.max(8,e.clientY-h-12)+'px'}
+function hideTip(){tip.style.opacity=0}
+function bindTips(root){root.querySelectorAll('[data-tip]').forEach(el=>{el.addEventListener('pointermove',e=>showTip(e,el.dataset.tip));el.addEventListener('pointerleave',hideTip);el.addEventListener('focus',()=>{const r=el.getBoundingClientRect();showTip({clientX:r.left,clientY:r.top},el.dataset.tip)});el.addEventListener('blur',hideTip)})}
+
+// ---------- cabecera
+const first=R.matches[0].kickoff_utc,last=R.matches[R.matches.length-1].kickoff_utc,nF=Object.keys(R.forecasts).length;
+const sealedAt=R.seal?R.seal.sealed_at:first;
+$('sealText').textContent='SELLADO · '+when(sealedAt,{day:'2-digit',month:'short',year:'numeric'}).toUpperCase().replace(/\./g,'')+' · SHA-256 · '+R.seal.chain_hash.slice(0,10).toUpperCase()+' · ';
+$('sealMid').innerHTML=V&&V.complete?'Veredicto<br>emitido':'Sellado';
+$('now').innerHTML=`<b>${esc(R.title)}</b> · sellado el ${when(sealedAt)} · primer partido el ${when(first)}`;
+const BT=D.backtest;
+if(V&&V.complete){const w=V.leaderboard[0];$('h1').textContent='Veredicto: gana '+fl(w.forecaster);
+  $('sub').textContent=`Con los ${V.scored_matches} partidos jugados, ${fl(w.forecaster)} logra el mejor log-loss (${num(w.log_loss,3)}) y acierta el signo en ${w.hits}. Una jornada es poca muestra: lo que cuenta es la clasificación acumulada.`}
+else{$('h1').textContent=`${R.matches.length} pronósticos sellados`;
+  $('sub').textContent=`${nF} pronosticadores han dicho, antes del pitido inicial, qué probabilidad le dan a cada resultado. El veredicto llega cuando acabe el último partido: ${when(last,{weekday:'long',day:'numeric',month:'long'})}.`}
+const figs=[[R.matches.length,'partidos en la ronda'],[nF,'pronosticadores compitiendo']];
+if(BT){figs.push([num(BT.n_matches),'partidos de prueba en el backtest, 5 ligas'],[num(BT.overall.media.log_loss,3),`log-loss de nuestra media; las casas de apuestas, ${num(BT.overall.mercado.log_loss,3)}`])}
+$('figs').innerHTML=figs.map(([n,l])=>`<div><div class="n">${n}</div><small>${l}</small></div>`).join('');
+
+// ---------- ronda
+$('rTitle').textContent=R.title+': lo que dice cada uno';
+const order=['media','dixon_coles','forma','elo','base'].filter(k=>R.forecasts[k]).concat(Object.keys(R.forecasts).filter(k=>!['media','dixon_coles','forma','elo','base'].includes(k)));
+$('selF').innerHTML=order.map(k=>`<option value="${esc(k)}">${esc(fl(k))}</option>`).join('');
+const resBy={};if(V)V.results.forEach(r=>resBy[r.id]=r);
+function drawMatches(){const k=$('selF').value,F=R.forecasts[k],other=k==='sportradar'?'media':(R.forecasts.sportradar?'sportradar':'dixon_coles');
+  $('matches').innerHTML=R.matches.map(m=>{const p=F.probs[m.id],q=R.forecasts[other].probs[m.id],pm=PM[m.id],r=resBy[m.id];
+   const seg=p.map((v,i)=>`<span class="${['o1','ox','o2'][i]}${r&&'1X2'[i]===r.outcome?' hit':''}" style="flex:${v}" tabindex="0" data-tip="<b>${pc(v)}</b>${['Gana '+esc(nm(m.home)),'Empate','Gana '+esc(nm(m.away))][i]} · ${esc(fl(k))}">${v>=.13?pc(v):''}</span>`).join('');
+   return `<div class="m"><div class="when">${when(m.kickoff_utc)}</div>
+    <div><div class="teams">${esc(nm(m.home))} <span>–</span> ${esc(nm(m.away))}</div>${pm?`<div class="xg">Goles esperados ${num(pm.xg_home,1)} – ${num(pm.xg_away,1)} · marcador más probable ${pm.top_scores[0].score}</div>`:''}</div>
+    <div class="col3"><div class="seg">${seg}</div><div class="alt">${esc(fl(other))}: <b>${q.map(v=>num(v*100,0)).join(' · ')}</b></div></div>
+    <div class="res">${r?`${r.hg}-${r.ag}<small>resultado</small>`:'<small>por jugar</small>'}</div></div>`}).join('');bindTips($('matches'))}
+$('selF').addEventListener('change',drawMatches);drawMatches();
+
+// ---------- clasificación y bandas
+function boardTable(rows,withRounds){return `<div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Pronosticador</th><th>Log-loss</th><th>Brier</th><th>RPS</th><th>Aciertos</th>${withRounds?'<th>Partidos</th>':''}</tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="pos">${i+1}</td><td>${esc(fl(r.forecaster))}</td><td>${num(r.log_loss,3)}</td><td>${num(r.brier,3)}</td><td>${num(r.rps,3)}</td><td>${r.hits}/${r.n}</td>${withRounds?`<td>${r.n}</td>`:''}</tr>`).join('')}</tbody></table></div>`}
+if(V){$('board').innerHTML=boardTable(V.leaderboard)+(V.complete?'':`<p class="lede" style="margin-top:12px">Parcial: ${V.scored_matches} de ${V.total_matches} partidos.</p>`)+(D.leaderboard.length&&D.rounds.length>1?'<h3 style="margin-top:28px">Acumulada</h3>'+boardTable(D.leaderboard,true):'')}
+else{$('board').innerHTML=`<div class="pend"><b>Aún no hay veredicto.</b> Los ${R.matches.length} partidos se juegan entre el ${when(first,{weekday:'long',day:'numeric',month:'long'})} y el ${when(last,{weekday:'long',day:'numeric',month:'long'})}. Después, <span class="mono">veredicto score</span> rellena esta tabla con ${order.map(fl).map(esc).join(', ')}.</div>`}
+const B=DC&&DC.extras&&DC.extras.bands,BL={total_goals:'Goles totales',home_wins:'Victorias locales',draws:'Empates',away_wins:'Victorias visitantes',over_2_5:'Partidos con 3+ goles'};
+if(B){const act={};if(V&&V.bands&&V.bands.dixon_coles)V.bands.dixon_coles.forEach(r=>act[r.quantity]=r);
+ $('bands').innerHTML=Object.keys(BL).map(k=>{const b=B[k],mx=k==='total_goals'?Math.max(50,b.p95+6):R.matches.length,a=act[k],x=v=>(v/mx*100).toFixed(1);
+  return `<div class="rng"><span>${BL[k]}</span><div class="trk" tabindex="0" data-tip="<b>${num(b.p05)} – ${num(b.p95)}</b>${BL[k]}: banda del 90 %, mediana ${num(b.p50)}${a?' · real '+a.actual:''}"><span class="r" style="left:${x(b.p05)}%;width:${Math.max(1,x(b.p95)-x(b.p05))}%"></span><span class="md" style="left:${x(b.p50)}%"></span>${a?`<span class="act" style="left:${x(a.actual)}%"></span>`:''}</div><span class="v"><b>${num(b.p05)} – ${num(b.p95)}</b>${a?`<br>real ${a.actual} · ${a.inside?'dentro':'fuera'}`:''}</span></div>`}).join('');bindTips($('bands'))}
+
+// ---------- backtest
+if(BT){const O=BT.overall,gap=O.media.log_loss-O.mercado.log_loss,closed=(O.base.log_loss-O.media.log_loss)/(O.base.log_loss-O.mercado.log_loss);
+ $('btTitle').textContent='Antes de fiarte: el mercado gana por '+num(gap,3);
+ $('btLede').textContent=`Prueba histórica en ${num(BT.n_matches)} partidos de ${Object.keys(BT.leagues).length} ligas (temporadas ${BT.seasons[0]}-${String(BT.seasons[0]+1).slice(2)} a ${BT.seasons[BT.seasons.length-1]}-${String(BT.seasons[BT.seasons.length-1]+1).slice(2)}). Cada pronóstico usa solo lo que se sabía antes del partido, y los parámetros se eligieron con temporadas anteriores.`;
+ const ks=Object.keys(O).sort((a,b)=>O[a].log_loss-O[b].log_loss),lo=Math.floor(O[ks[0]].log_loss*50-.5)/50,hi=Math.ceil(O[ks[ks.length-1]].log_loss*50+.5)/50,x=v=>((v-lo)/(hi-lo)*100).toFixed(2);
+ const col=k=>k==='media'?'var(--s1)':k==='mercado'?'var(--s2)':'var(--mute)';
+ $('dots').innerHTML=ks.map(k=>`<div class="dot"><span>${esc(fl(k))}</span><div class="dtrk" tabindex="0" data-tip="<b>${num(O[k].log_loss,4)}</b>${esc(fl(k))} · acierta el signo en el ${num(O[k].accuracy*100,1)} % · Brier ${num(O[k].brier,3)}"><i style="left:${x(O[k].log_loss)}%;background:${col(k)}"></i><em class="${x(O[k].log_loss)>70?'l':''}" style="left:${x(O[k].log_loss)}%">${num(O[k].log_loss,3)}</em></div></div>`).join('')+`<div class="ax"><span></span><div><span>${num(lo,2)}</span><span>${num((lo+hi)/2,2)}</span><span>${num(hi,2)}</span></div></div>`;bindTips($('dots'));
+ const vm=BT.vs_market.media,mc=BT.media_vs_component;
+ $('facts').innerHTML=[`<b>El mercado es mejor, y no por azar.</b> La diferencia con nuestra media es de ${num(vm.diff,3)} (intervalo del 95 %: ${num(vm.lo,3)} a ${num(vm.hi,3)}).`,
+  `<b>Aun así, cerramos el ${num(closed*100,0)} % del camino</b> entre repetir frecuencias históricas y las casas de apuestas, solo con resultados pasados.`,
+  `<b>Promediar ayuda.</b> La media mejora a Elo (${sg(mc.elo.diff,4)}) y al logit de forma (${sg(mc.forma.diff,4)}); frente a Dixon-Coles (${sg(mc.dixon_coles.diff,4)}) ${mc.dixon_coles.hi<0?'también':'la mejora no es concluyente'}.`].map(t=>`<li>${t}</li>`).join('');
+ // calibración
+ const S=[['media','var(--s1)'],['mercado','var(--s2)']],W=520,H=440,L=50,T=30,Rr=26,Bm=44,pw=W-L-Rr,ph=H-T-Bm,X=v=>L+v*pw,Y=v=>T+(1-v)*ph;
+ $('calLg').innerHTML=S.map(([k,c])=>`<span><i style="background:${c}"></i>${esc(fl(k))} · error medio ${num(BT.ece[k]*100,1)} pt</span>`).join('')+'<span><i style="background:repeating-linear-gradient(90deg,var(--mute) 0 5px,transparent 5px 8px)"></i>calibración perfecta</span>';
+ let g='';[0,.25,.5,.75,1].forEach(v=>{g+=`<line x1="${X(0)}" x2="${X(1)}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v*100} %</text><text x="${X(v)}" y="${H-22}" text-anchor="middle" font-size="12" fill="var(--mute)">${v*100} %</text>`});
+ g+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+ g+=`<text x="${X(.5)}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mute)">probabilidad anunciada</text><text x="${L}" y="14" font-size="12" fill="var(--mute)">↑ frecuencia real</text>`;
+ S.forEach(([k,c])=>{const pts=BT.calibration[k].filter(r=>r.n>=30);g+=`<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" points="${pts.map(r=>X(r.predicted).toFixed(1)+','+Y(r.observed).toFixed(1)).join(' ')}"/>`;
+  pts.forEach(r=>{g+=`<circle cx="${X(r.predicted).toFixed(1)}" cy="${Y(r.observed).toFixed(1)}" r="4.5" fill="${c}" stroke="var(--bg)" stroke-width="2"/><circle cx="${X(r.predicted).toFixed(1)}" cy="${Y(r.observed).toFixed(1)}" r="13" fill="transparent" tabindex="0" data-tip="<b>${num(r.observed*100,1)} % real</b>${esc(fl(k))} dijo ${num(r.predicted*100,1)} % en ${num(r.n)} pronósticos"/>`})});
+ $('cal').innerHTML=g;bindTips($('cal'));
+ $('calTbl').innerHTML='<table><tr><th>Tramo</th>'+S.map(([k])=>`<th>${esc(fl(k))}: dijo</th><th>pasó</th><th>n</th>`).join('')+'</tr>'+BT.calibration.media.map((r,i)=>`<tr><td>${num(r.lo*100)}–${num(r.hi*100)} %</td>`+S.map(([k])=>{const c=BT.calibration[k][i];return c?`<td>${num(c.predicted*100,1)} %</td><td>${num(c.observed*100,1)} %</td><td>${num(c.n)}</td>`:'<td></td><td></td><td></td>'}).join('')+'</tr>').join('')+'</table>';
+ const I=BT.permutation_importance||[],mx=Math.max(...I.map(r=>r.log_loss_increase),1e-9);
+ $('imp').innerHTML=I.map(r=>`<span>${esc(r.label)}</span><div class="b" tabindex="0" data-tip="<b>+${num(r.log_loss_increase,4)}</b>log-loss al desordenar: ${esc(r.label)}"><i style="width:${(r.log_loss_increase/mx*78).toFixed(1)}%"></i>+${num(r.log_loss_increase,3)}</div>`).join('');bindTips($('imp'))}
+else $('backtest').hidden=true;
+
+// ---------- temporada
+const SE=DC&&DC.extras&&DC.extras.season;
+if(SE){const mx=Math.ceil(Math.max(...SE.map(r=>r.points_p95))/10)*10+4,x=v=>(v/mx*100).toFixed(1),p=v=>v<.0005?'–':v>.9995?'>99,9 %':v<.1?num(v*100,1)+' %':num(v*100,0)+' %';
+ $('season').innerHTML='<thead><tr><th>Equipo</th><th>Pts hoy</th><th>Puntos finales (banda 90 %)</th><th>Media</th><th>Liga</th><th>Top 4</th><th>Descenso</th></tr></thead><tbody>'+SE.map((r,i)=>`<tr class="${i===3||i===SE.length-4?'cut':''}"><td>${esc(nm(r.team))}</td><td>${r.points_now}</td><td><div class="pb" tabindex="0" data-tip="<b>${num(r.points_p05)} – ${num(r.points_p95)} puntos</b>${esc(nm(r.team))}: hoy ${r.points_now}, media simulada ${num(r.exp_points,1)}"><i style="left:${x(r.points_p05)}%;width:${(x(r.points_p95)-x(r.points_p05)).toFixed(1)}%"></i><u style="left:${x(r.exp_points)}%"></u><s style="left:${x(r.points_now)}%"></s></div></td><td>${num(r.exp_points,0)}</td><td>${p(r.p_title)}</td><td>${p(r.p_top4)}</td><td>${p(r.p_relegation)}</td></tr>`).join('')+'</tbody>';bindTips($('season'))}
+else $('temporada').hidden=true;
+
+// ---------- sello
+const vr=(D.verify||[]).find(r=>r.round===R.id);
+if(R.seal){$('hash').innerHTML=`<div class="${vr&&!vr.ok?'ok bad':'ok'}">${vr&&!vr.ok?'El sello NO coincide: '+esc(vr.problems.join('; ')):'Comprobado: los ficheros coinciden con su sello'}</div><div style="margin-top:14px;color:var(--mute)">hash de la ronda</div><div class="big">${esc(R.seal.chain_hash)}</div><table>${Object.entries(R.seal.files).map(([f,h])=>`<tr><td>${esc(f)}</td><td>${esc(h.slice(0,16))}…</td></tr>`).join('')}</table>`}
+$('foot').innerHTML=`Datos: resultados y cuotas históricas de football-data.co.uk a través del dataset abierto de xgabora; LaLiga 2026-27 recopilada de laliga.com y openfootball y contrastada con la clasificación oficial. Referencia externa: probabilidades publicadas por SportRadar. Informe generado el ${when(D.generated_at)}. Es un ejercicio de estadística, no una recomendación de apuestas.`;
+
+// ---------- paisaje de probabilidad (cabecera)
+// Un suelo de puntos del que se levanta una montaña: su altura en (i, j) es la probabilidad del marcador i-j.
+const cv=$('land'),cx=cv.getContext('2d'),ms=R.matches.filter(m=>PM[m.id]);
+if(ms.length){const N=44,G=5.6,EXT=1.25,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const lg=z=>{const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.001208650973866179,-.000005395239384953];let x=z,y=z,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(let j=0;j<6;j++)s+=c[j]/++y;return -t+Math.log(2.5066282746310005*s/x)};
+ const po=(l,k)=>Math.exp(-l+k*Math.log(l)-lg(k+1));
+ let cur={a:PM[ms[0].id].xg_home,b:PM[ms[0].id].xg_away},idx=-1,t0=performance.now(),W=0,Hh=0,dpr=1,vis=true;
+ const size=()=>{const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;Hh=r.height;cv.width=W*dpr;cv.height=Hh*dpr};
+ const caption=k=>{const m=ms[k],pm=PM[m.id];$('cap').innerHTML=`<b><i>${k+1}/${ms.length}</i>${esc(nm(m.home))} – ${esc(nm(m.away))}</b>Altura = probabilidad de cada marcador · goles esperados ${num(pm.xg_home,1)} – ${num(pm.xg_away,1)}`};
+ const ro=new ResizeObserver(()=>{size();if(reduce)frame(performance.now())});ro.observe(cv);
+ const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(cv);
+ function frame(now){const t=Math.max(0,(now-t0)/1000),k=reduce?0:Math.floor(t/5.5)%ms.length;if(k!==idx){idx=k;caption(k)}
+  const tg=PM[ms[idx].id],ease=reduce?1:.04;cur.a+=(tg.xg_home-cur.a)*ease;cur.b+=(tg.xg_away-cur.b)*ease;
+  const pk=po(cur.a,Math.max(0,Math.floor(cur.a)))*po(cur.b,Math.max(0,Math.floor(cur.b)));
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,Hh);
+  const wide=W>760,sc=wide?Math.min(W*.5,Hh*1.3):Math.min(W*.66,Hh*1.2),ox=W*(wide?.58:.5),oy=Hh*(wide?.63:.6),yaw=-.78+(reduce?0:.34*Math.sin(t*.2)),pit=1.12,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
+  const P=(u,v,h)=>{const x=(u-.5)*sc,y=(v-.5)*sc,z=h*sc*.5,xr=x*cy-y*sy,yr=x*sy+y*cy,yy=yr*cp-z*sp,d=yr*sp+z*cp,f=2.2*sc/(2.2*sc+d);return[ox+xr*f,oy+yy*f,f]};
+  const hgt=(u,v)=>u<0||v<0?0:Math.min(1,po(cur.a,u*G)*po(cur.b,v*G)/pk);
+  // suelo: puntos tenues que se pierden a lo lejos
+  const st=2/(N-1);for(let u=-EXT;u<=1+EXT;u+=st)for(let v=-EXT;v<=1+EXT;v+=st){if(u>=0&&u<=1&&v>=0&&v<=1)continue;const r=Math.hypot(u-.5,v-.5),al=.2*(1-r/(.5+EXT*1.15));if(al<=.01)continue;const q=P(u,1-v,hgt(u,v));cx.fillStyle=`rgba(242,242,238,${al.toFixed(3)})`;cx.fillRect(q[0]-.6,q[1]-.6,1.3*q[2],1.3*q[2])}
+  // malla de la montaña
+  cx.lineWidth=1;for(let i=0;i<N;i+=2){cx.beginPath();for(let j=0;j<N;j++){const q=P(i/(N-1),1-j/(N-1),hgt(i/(N-1),j/(N-1)));j?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])}cx.strokeStyle='rgba(242,242,238,.07)';cx.stroke()}
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){const u=i/(N-1),v=j/(N-1),h=hgt(u,v),q=P(u,1-v,h+(reduce?0:.01*Math.sin(t*1.2+i*.45+j*.38))),s=(1.1+2*h)*q[2];
+   cx.fillStyle=`rgba(${242+13*h|0},${242-40*h|0},${238-60*h|0},${(.16+.84*h).toFixed(3)})`;cx.fillRect(q[0]-s/2,q[1]-s/2,s,s)}
+  // marcadores enteros: un mástil rojo por cada resultado posible
+  const sco=[];for(let a=0;a<=5;a++)for(let b=0;b<=5;b++){const pr=po(cur.a,a)*po(cur.b,b);if(pr>=.01)sco.push({pr,a,b})}sco.sort((x,y)=>y.pr-x.pr);
+  sco.forEach((o,r)=>{const h=Math.min(1,o.pr/pk),q0=P(o.a/G,1-o.b/G,0),q=P(o.a/G,1-o.b/G,h);cx.beginPath();cx.moveTo(q0[0],q0[1]);cx.lineTo(q[0],q[1]);cx.strokeStyle=`rgba(255,59,48,${(.25+.6*h).toFixed(2)})`;cx.lineWidth=1.2;cx.stroke();
+   cx.beginPath();cx.arc(q[0],q[1],(2+4.2*h)*q[2],0,6.2832);cx.fillStyle=`rgba(255,59,48,${(.45+.55*h).toFixed(2)})`;cx.fill();
+   if(r===0){cx.font='800 22px Archivo,system-ui,sans-serif';cx.fillStyle='#f2f2ee';cx.fillText(o.a+'-'+o.b,q[0]+12,q[1]-8);cx.font='500 13px Archivo,system-ui,sans-serif';cx.fillStyle='rgba(242,242,238,.8)';cx.fillText(num(o.pr*100,0)+' %',q[0]+12,q[1]+9)}
+   else if(r<4&&wide){cx.font='600 12px Archivo,system-ui,sans-serif';cx.fillStyle='rgba(242,242,238,.6)';cx.fillText(o.a+'-'+o.b,q[0]+8,q[1]-6)}});
+  // ejes
+  cx.font='500 11px Archivo,system-ui,sans-serif';cx.fillStyle='rgba(242,242,238,.45)';
+  const stp=wide?1:5;for(let a=0;a<=5;a+=stp){const q=P(a/G,1.07,0);cx.fillText(a,q[0]-3,q[1]+4)}for(let b=stp;b<=5;b+=stp){const q=P(-.07,1-b/G,0);cx.fillText(b,q[0]-3,q[1]+4)}
+  if(wide){const qa=P(.45,1.2,0),qb=P(-.2,.55,0);cx.fillText('goles '+nm(ms[idx].home)+' →',qa[0]-30,qa[1]+4);cx.textAlign='right';cx.fillText('← goles '+nm(ms[idx].away),qb[0]+10,qb[1]+4);cx.textAlign='left'}
+  if(!reduce)requestAnimationFrame(n=>vis?frame(n):setTimeout(()=>requestAnimationFrame(frame),300))}
+ size();requestAnimationFrame(frame)}
+}
+</script>
+</body>
+</html>

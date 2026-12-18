@@ -1,0 +1,150 @@
+{
+ "validation_seasons": [
+  2015,
+  2016,
+  2017,
+  2018
+ ],
+ "chosen": {
+  "elo_k": 15.0,
+  "elo_home": 40.0,
+  "elo_promoted_gap": 100.0,
+  "dc_xi": 0.002,
+  "dc_ridge": 2.0,
+  "dc_promoted": 0.2,
+  "dc_window_days": 1280,
+  "form_short": 5,
+  "form_long": 10
+ },
+ "trace": [
+  {
+   "param": "elo_k",
+   "tried": [
+    {
+     "value": 10.0,
+     "log_loss": 0.9748165470107207
+    },
+    {
+     "value": 15.0,
+     "log_loss": 0.9740011984262557
+    },
+    {
+     "value": 20.0,
+     "log_loss": 0.9743856074303873
+    },
+    {
+     "value": 25.0,
+     "log_loss": 0.9753151353243127
+    },
+    {
+     "value": 30.0,
+     "log_loss": 0.9765110162829252
+    }
+   ],
+   "chosen": 15.0
+  },
+  {
+   "param": "elo_home",
+   "tried": [
+    {
+     "value": 40.0,
+     "log_loss": 0.9739774656043755
+    },
+    {
+     "value": 60.0,
+     "log_loss": 0.9740011984262557
+    },
+    {
+     "value": 80.0,
+     "log_loss": 0.9740316224596353
+    }
+   ],
+   "chosen": 40.0
+  },
+  {
+   "param": "elo_promoted_gap",
+   "tried": [
+    {
+     "value": 50.0,
+     "log_loss": 0.9741172361551458
+    },
+    {
+     "value": 100.0,
+     "log_loss": 0.9739774656043755
+    },
+    {
+     "value": 150.0,
+     "log_loss": 0.9742194678198033
+    }
+   ],
+   "chosen": 100.0
+  },
+  {
+   "param": "dc_xi",
+   "tried": [
+    {
+     "value": 0.001,
+     "log_loss": 0.9738548206917185
+    },
+    {
+     "value": 0.0015,
+     "log_loss": 0.9734981861640927
+    },
+    {
+     "value": 0.002,
+     "log_loss": 0.9734830928678474
+    },
+    {
+     "value": 0.003,
+     "log_loss": 0.9742578438079509
+    }
+   ],
+   "chosen": 0.002
+  },
+  {
+   "param": "dc_ridge",
+   "tried": [
+    {
+     "value": 0.5,
+     "log_loss": 0.9749306272191127
+    },
+    {
+     "value": 1.0,
+     "log_loss": 0.9740913562395133
+    },
+    {
+     "value": 2.0,
+     "log_loss": 0.9734830928678474
+    },
+    {
+     "value": 4.0,
+     "log_loss": 0.9735999556619274
+    }
+   ],
+   "chosen": 2.0
+  },
+  {
+   "param": "dc_promoted",
+   "tried": [
+    {
+     "value": 0.0,
+     "log_loss": 0.9738077693158304
+    },
+    {
+     "value": 0.1,
+     "log_loss": 0.973521155180945
+    },
+    {
+     "value": 0.2,
+     "log_loss": 0.9735163522037121
+    },
+    {
+     "value": 0.3,
+     "log_loss": 0.9737911610208502
+    }
+   ],
+   "chosen": 0.2
+  }
+ ],
+ "seconds": 67.2
+}

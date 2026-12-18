@@ -1,0 +1,146 @@
+# Veredicto
+
+**Pronósticos de fútbol sellados antes del partido y puntuados después.**
+
+Cualquiera puede decir «mi modelo predice el fútbol». Este proyecto obliga a demostrarlo: cada jornada,
+varios pronosticadores (tres modelos estadísticos, su media, una referencia externa y, si quieres, un LLM
+como GPT-6.3 Astra o Claude) entregan sus probabilidades **antes** del primer partido. Se guardan con un
+hash SHA-256 y un commit en GitHub. Cuando hay resultados, se puntúan todos con la misma regla y se
+actualiza una clasificación. No hay forma de «arreglar» una predicción a posteriori sin que se note.
+
+Informe interactivo: [`docs/index.html`](docs/index.html) (se puede publicar tal cual con GitHub Pages).
+
+![Backtest](reports/figures/backtest.png)
+
+## Lo que ya sabemos: el backtest
+
+Antes de fiarse de un pronóstico hay que saber cuánto acierta quien lo hace. Prueba *walk-forward* sobre
+**12.457 partidos**: 5 ligas (LaLiga, Premier, Bundesliga, Serie A, Ligue 1), temporadas
+2019-20 a 2025-26. Cada pronóstico usa solo lo que se sabía
+antes del partido y los hiperparámetros se eligieron con las temporadas 2015-16 a 2018-19, que no entran en la prueba.
+
+| Pronosticador | Log-loss | Brier | RPS | Acierta el signo |
+|---|---|---|---|---|
+| Casas de apuestas | 0,9730 | 0,5785 | 0,1963 | 53,6 % |
+| **Media de los tres** | 0,9887 | 0,5892 | 0,2012 | 52,5 % |
+| Dixon-Coles | 0,9901 | 0,5902 | 0,2017 | 52,4 % |
+| Logit de forma | 0,9907 | 0,5903 | 0,2017 | 52,4 % |
+| Elo | 0,9914 | 0,5908 | 0,2019 | 52,3 % |
+| Frecuencias históricas | 1,0753 | 0,6510 | 0,2310 | 43,1 % |
+
+Menos es mejor en log-loss, Brier y RPS.
+
+- **Las casas de apuestas ganan, y no por azar.** La diferencia de log-loss con nuestra media es 0,016
+  (intervalo del 95 % por bootstrap: 0,013 a 0,018). Quien te diga que su modelo casero bate al
+  mercado debería enseñarte una tabla como esta.
+- **Aun así, la media cierra el 85 % del camino** entre repetir frecuencias históricas y el mercado, usando
+  solo resultados pasados.
+- **Promediar ayuda.** La media mejora a Elo (-0,0027) y al logit de forma (-0,0020); frente a
+  Dixon-Coles (-0,0014) la mejora no es concluyente (el intervalo toca el cero).
+- **Está bien calibrada.** Cuando la media dice 70 %, ocurre cerca del 70 %: error medio de calibración
+  de 0,5 puntos (mercado: 0,7).
+- **La forma reciente casi no añade nada.** Importancia por permutación en el logit de forma: desordenar la
+  diferencia de Elo empeora el log-loss en 0,161; la siguiente variable, en 0,001.
+
+![Calibración](reports/figures/calibracion.png)
+
+## La ronda sellada ahora mismo: LaLiga · jornada 17
+
+Sellada el 2026-12-18 a las 16:00 UTC, antes del primer partido (2026-12-19 13:00 UTC).
+Hash de la ronda: `d0efad1020a7d9c659d65bb116e2d9b592ad712a87525f0e37751c4822fdc973`
+
+| Inicio (UTC) | Partido | Media de los tres (1 · X · 2) | SportRadar (1 · X · 2) |
+|---|---|---|---|
+| 12-19 13:00 | Sevilla – Racing | 57 · 23 · 20 | 62 · 20 · 18 |
+| 12-19 15:15 | Valencia – Espanyol | 46 · 29 · 25 | 43 · 29 · 28 |
+| 12-19 17:30 | Osasuna – Villarreal | 25 · 27 · 48 | 30 · 27 · 43 |
+| 12-19 20:00 | Barcelona – Real Sociedad | 82 · 12 · 6 | 86 · 8 · 6 |
+| 12-20 13:00 | Rayo – Málaga | 63 · 23 · 14 | 61 · 22 · 18 |
+| 12-20 15:15 | Celta – Atlético | 26 · 27 · 48 | 23 · 26 · 51 |
+| 12-20 17:30 | Alavés – Elche | 47 · 27 · 25 | 54 · 25 · 21 |
+| 12-20 17:30 | Getafe – Levante | 39 · 30 · 31 | 39 · 30 · 31 |
+| 12-20 20:00 | Deportivo – Real Madrid | 11 · 20 · 69 | 8 · 13 · 79 |
+| 12-21 20:00 | Athletic – Betis | 40 · 27 · 34 | 50 · 25 · 25 |
+
+Bandas del 90 % del modelo de goles para la jornada: **21–39 goles** en total,
+2–7 victorias locales, 0–5 empates, 1–5 victorias visitantes.
+
+Diez partidos son muy poca muestra: en una sola jornada el orden entre pronosticadores es sobre todo azar.
+La respuesta sale de acumular jornadas, y por eso el libro encadena una ronda con la siguiente.
+
+## Cómo usarlo
+
+Con PyCharm: abre la carpeta, deja que cree el entorno virtual con `requirements.txt` y usa las
+configuraciones de ejecución que ya vienen (`veredicto verify`, `veredicto score`...). Desde el terminal:
+
+```bash
+pip install -r requirements.txt
+python run.py verify      # ¿siguen intactos los sellos?
+python run.py update      # baja resultados y próximos partidos de football-data.co.uk
+python run.py score       # puntúa las rondas que ya tienen resultados
+python run.py report      # regenera docs/index.html y las figuras
+python run.py seal --league SP1 --days 7   # sella la próxima jornada
+python run.py backtest    # repite la prueba histórica (unos 20 segundos)
+pytest                    # 32 tests
+```
+
+Si un resultado tarda en aparecer en football-data, se puede apuntar a mano:
+`python run.py result SP1 2026-12-19 Sevilla Santander 2 1` (nombres como en `data/README.md`).
+
+## Añadir un LLM (GPT-6.3 Astra, Claude...) como pronosticador
+
+1. `python run.py prompt 2026-12-19_sp1_j17` escribe el encargo (ya está en `prompts/`).
+2. Pégalo en el modelo y guarda su JSON en un fichero, por ejemplo `astra.json`.
+3. `python run.py add 2026-12-19_sp1_j17 astra.json --name astra-6.3 --kind llm`
+
+El paso 3 falla a propósito si el primer partido de la ronda ya ha empezado, si falta algún partido o si
+las probabilidades no suman 1. Nadie puede decir 0 %: el mínimo es 1 %.
+
+## Cómo se evita la trampa
+
+- `ledger/<ronda>/seal.json` guarda el SHA-256 de cada fichero de pronósticos y un hash encadenado con la
+  ronda anterior. `veredicto verify` lo recalcula todo.
+- Un pronóstico sellado no se puede reescribir ni añadir tarde: el código lo impide y los tests lo comprueban.
+- El commit y el push se hacen **antes** del primer partido. La fecha que muestra GitHub es el notario.
+
+## Los modelos
+
+| Nombre | Idea | Fichero |
+|---|---|---|
+| `elo` | Rating Elo con ventaja de campo y margen de goles; regresión logística sobre la diferencia | `models/features.py`, `models/logit.py` |
+| `forma` | Lo mismo más rachas de puntos y goles de los últimos partidos | `models/logit.py` |
+| `dixon_coles` | Goles como Poisson con ataque y defensa por equipo, olvido temporal y corrección de marcadores bajos | `models/dixon_coles.py` |
+| `media` | Media simple de los tres | `forecast.py` |
+| `base` | Frecuencias históricas de 1, X y 2 en la liga | `forecast.py` |
+| `mercado` | Probabilidades implícitas en las cuotas, sin el margen (solo en el backtest) | `scoring.py` |
+
+Con el modelo de goles se simula además la jornada (20.000 veces) y el resto de la temporada (10.000),
+sorteando en cada simulación las fuerzas de los equipos alrededor de su estimación.
+
+## Estructura
+
+```
+src/veredicto/     el paquete: datos, modelos, métricas, backtest, simulación, libro, informe, CLI
+tests/             32 tests (métricas, modelos sin fuga de información, sellos, datos)
+data/              foto de datos y su procedencia (data/README.md)
+ledger/            las rondas selladas y sus veredictos
+reports/           backtest.json, tuning.json, predicciones del backtest y figuras
+docs/index.html    informe interactivo autónomo
+.github/workflows  tests en cada push; automatización semanal (experimental)
+```
+
+## Límites, dichos claramente
+
+- Los modelos solo ven resultados pasados: no saben de lesiones, sanciones, fichajes ni alineaciones.
+- La foto de datos solo trae al día LaLiga 2026-27. Para otras ligas hay que ejecutar `update`.
+- La descarga de football-data.co.uk está probada con un fichero de ejemplo en su formato, no contra la web
+  real, y el workflow semanal de GitHub aún no se ha ejecutado. Si algo falla ahí, se arregla en `data.py`.
+- Es un ejercicio de estadística. No es una recomendación de apuestas: el propio backtest muestra que el
+  mercado pronostica mejor que estos modelos.
+
+## Datos, licencia e inspiración
+
+Datos: [football-data.co.uk](https://www.football-data.co.uk/) a través del dataset abierto de
+[xgabora](https://github.com/xgabora/Club-Football-Match-Data-2000-2025) (MIT), [openfootball](https://github.com/openfootball/football.json)
+y laliga.com. Código bajo licencia MIT. La idea de publicar la predicción antes y hacer la autopsia después
+viene de los vídeos de divulgación estadística de @jyts__ (calibración, Monte Carlo, importancia por permutación).

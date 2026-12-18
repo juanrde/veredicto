@@ -1,0 +1,18 @@
+Eres un pronosticador. Da tu probabilidad de victoria local, empate y victoria visitante para cada partido de: LaLiga · jornada 17.
+Puedes buscar información actual (lesiones, sanciones, estado de forma, cuotas). Sé honesto con tu incertidumbre: se te puntuará con log-loss, así que una seguridad excesiva se paga cara.
+Responde SOLO con un JSON como el siguiente, con las mismas claves, y tres números que sumen 1 [local, empate, visitante] (ninguno por debajo de 0.01):
+
+{
+  "Sevilla__Santander": [0.00, 0.00, 0.00],   // Sevilla - Racing, 2026-12-19T13:00:00Z
+  "Valencia__Espanol": [0.00, 0.00, 0.00],   // Valencia - Espanyol, 2026-12-19T15:15:00Z
+  "Osasuna__Villarreal": [0.00, 0.00, 0.00],   // Osasuna - Villarreal, 2026-12-19T17:30:00Z
+  "Barcelona__Sociedad": [0.00, 0.00, 0.00],   // Barcelona - Real Sociedad, 2026-12-19T20:00:00Z
+  "Vallecano__Malaga": [0.00, 0.00, 0.00],   // Rayo - Málaga, 2026-12-20T13:00:00Z
+  "Celta__Ath Madrid": [0.00, 0.00, 0.00],   // Celta - Atlético, 2026-12-20T15:15:00Z
+  "Alaves__Elche": [0.00, 0.00, 0.00],   // Alavés - Elche, 2026-12-20T17:30:00Z
+  "Getafe__Levante": [0.00, 0.00, 0.00],   // Getafe - Levante, 2026-12-20T17:30:00Z
+  "La Coruna__Real Madrid": [0.00, 0.00, 0.00],   // Deportivo - Real Madrid, 2026-12-20T20:00:00Z
+  "Ath Bilbao__Betis": [0.00, 0.00, 0.00]   // Athletic - Betis, 2026-12-21T20:00:00Z
+}
+
+Quita los comentarios // en tu respuesta.

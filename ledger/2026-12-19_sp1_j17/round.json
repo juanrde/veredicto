@@ -1,0 +1,68 @@
+{
+ "created_at": "2026-12-18T16:00:09Z",
+ "id": "2026-12-19_sp1_j17",
+ "league": "SP1",
+ "matches": [
+  {
+   "away": "Santander",
+   "home": "Sevilla",
+   "id": "Sevilla__Santander",
+   "kickoff_utc": "2026-12-19T13:00:00Z"
+  },
+  {
+   "away": "Espanol",
+   "home": "Valencia",
+   "id": "Valencia__Espanol",
+   "kickoff_utc": "2026-12-19T15:15:00Z"
+  },
+  {
+   "away": "Villarreal",
+   "home": "Osasuna",
+   "id": "Osasuna__Villarreal",
+   "kickoff_utc": "2026-12-19T17:30:00Z"
+  },
+  {
+   "away": "Sociedad",
+   "home": "Barcelona",
+   "id": "Barcelona__Sociedad",
+   "kickoff_utc": "2026-12-19T20:00:00Z"
+  },
+  {
+   "away": "Malaga",
+   "home": "Vallecano",
+   "id": "Vallecano__Malaga",
+   "kickoff_utc": "2026-12-20T13:00:00Z"
+  },
+  {
+   "away": "Ath Madrid",
+   "home": "Celta",
+   "id": "Celta__Ath Madrid",
+   "kickoff_utc": "2026-12-20T15:15:00Z"
+  },
+  {
+   "away": "Elche",
+   "home": "Alaves",
+   "id": "Alaves__Elche",
+   "kickoff_utc": "2026-12-20T17:30:00Z"
+  },
+  {
+   "away": "Levante",
+   "home": "Getafe",
+   "id": "Getafe__Levante",
+   "kickoff_utc": "2026-12-20T17:30:00Z"
+  },
+  {
+   "away": "Real Madrid",
+   "home": "La Coruna",
+   "id": "La Coruna__Real Madrid",
+   "kickoff_utc": "2026-12-20T20:00:00Z"
+  },
+  {
+   "away": "Betis",
+   "home": "Ath Bilbao",
+   "id": "Ath Bilbao__Betis",
+   "kickoff_utc": "2026-12-21T20:00:00Z"
+  }
+ ],
+ "title": "LaLiga · jornada 17"
+}

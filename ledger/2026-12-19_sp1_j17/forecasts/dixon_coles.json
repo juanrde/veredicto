@@ -1,0 +1,619 @@
+{
+ "extras": {
+  "bands": {
+   "away_wins": {
+    "mean": 3.1604,
+    "p05": 1.0,
+    "p50": 3.0,
+    "p95": 5.0
+   },
+   "draws": {
+    "mean": 2.35125,
+    "p05": 0.0,
+    "p50": 2.0,
+    "p95": 5.0
+   },
+   "home_wins": {
+    "mean": 4.48835,
+    "p05": 2.0,
+    "p50": 4.0,
+    "p95": 7.0
+   },
+   "n_sims": 20000,
+   "over_2_5": {
+    "mean": 5.49755,
+    "p05": 3.0,
+    "p50": 6.0,
+    "p95": 8.0
+   },
+   "total_goals": {
+    "mean": 29.9369,
+    "p05": 21.0,
+    "p50": 30.0,
+    "p95": 39.0
+   }
+  },
+  "params": {
+   "home_advantage": 1.269,
+   "rho": -0.056,
+   "strengths": {
+    "Alaves": {
+     "attack": 0.982,
+     "defence": 0.983
+    },
+    "Almeria": {
+     "attack": 0.967,
+     "defence": 1.21
+    },
+    "Ath Bilbao": {
+     "attack": 1.092,
+     "defence": 0.848
+    },
+    "Ath Madrid": {
+     "attack": 1.439,
+     "defence": 0.814
+    },
+    "Barcelona": {
+     "attack": 2.241,
+     "defence": 0.754
+    },
+    "Betis": {
+     "attack": 1.227,
+     "defence": 0.933
+    },
+    "Cadiz": {
+     "attack": 0.744,
+     "defence": 1.007
+    },
+    "Celta": {
+     "attack": 0.993,
+     "defence": 0.911
+    },
+    "Elche": {
+     "attack": 0.954,
+     "defence": 1.049
+    },
+    "Espanol": {
+     "attack": 0.855,
+     "defence": 0.912
+    },
+    "Getafe": {
+     "attack": 0.631,
+     "defence": 0.852
+    },
+    "Girona": {
+     "attack": 0.982,
+     "defence": 0.989
+    },
+    "Granada": {
+     "attack": 0.875,
+     "defence": 1.285
+    },
+    "La Coruna": {
+     "attack": 0.901,
+     "defence": 1.076
+    },
+    "Las Palmas": {
+     "attack": 0.813,
+     "defence": 1.033
+    },
+    "Leganes": {
+     "attack": 0.884,
+     "defence": 1.019
+    },
+    "Levante": {
+     "attack": 1.018,
+     "defence": 1.175
+    },
+    "Malaga": {
+     "attack": 0.684,
+     "defence": 1.63
+    },
+    "Mallorca": {
+     "attack": 0.896,
+     "defence": 0.942
+    },
+    "Osasuna": {
+     "attack": 0.904,
+     "defence": 1.047
+    },
+    "Oviedo": {
+     "attack": 0.642,
+     "defence": 1.067
+    },
+    "Real Madrid": {
+     "attack": 1.686,
+     "defence": 0.647
+    },
+    "Santander": {
+     "attack": 1.128,
+     "defence": 1.514
+    },
+    "Sevilla": {
+     "attack": 1.065,
+     "defence": 1.037
+    },
+    "Sociedad": {
+     "attack": 1.147,
+     "defence": 1.134
+    },
+    "Valencia": {
+     "attack": 0.916,
+     "defence": 0.955
+    },
+    "Valladolid": {
+     "attack": 0.692,
+     "defence": 1.541
+    },
+    "Vallecano": {
+     "attack": 0.851,
+     "defence": 0.945
+    },
+    "Villarreal": {
+     "attack": 1.391,
+     "defence": 0.909
+    }
+   }
+  },
+  "per_match": {
+   "Alaves__Elche": {
+    "top_scores": [
+     {
+      "p": 0.129,
+      "score": "1-1"
+     },
+     {
+      "p": 0.1057,
+      "score": "1-0"
+     },
+     {
+      "p": 0.0924,
+      "score": "2-1"
+     }
+    ],
+    "xg_away": 1.09,
+    "xg_home": 1.51
+   },
+   "Ath Bilbao__Betis": {
+    "top_scores": [
+     {
+      "p": 0.1279,
+      "score": "1-1"
+     },
+     {
+      "p": 0.0938,
+      "score": "1-0"
+     },
+     {
+      "p": 0.0905,
+      "score": "2-1"
+     }
+    ],
+    "xg_away": 1.2,
+    "xg_home": 1.5
+   },
+   "Barcelona__Sociedad": {
+    "top_scores": [
+     {
+      "p": 0.0765,
+      "score": "3-1"
+     },
+     {
+      "p": 0.0764,
+      "score": "3-0"
+     },
+     {
+      "p": 0.0713,
+      "score": "4-1"
+     }
+    ],
+    "xg_away": 1.0,
+    "xg_home": 3.73
+   },
+   "Celta__Ath Madrid": {
+    "top_scores": [
+     {
+      "p": 0.1273,
+      "score": "1-1"
+     },
+     {
+      "p": 0.0948,
+      "score": "0-1"
+     },
+     {
+      "p": 0.0914,
+      "score": "1-2"
+     }
+    ],
+    "xg_away": 1.52,
+    "xg_home": 1.19
+   },
+   "Getafe__Levante": {
+    "top_scores": [
+     {
+      "p": 0.1424,
+      "score": "1-1"
+     },
+     {
+      "p": 0.1309,
+      "score": "0-0"
+     },
+     {
+      "p": 0.1267,
+      "score": "1-0"
+     }
+    ],
+    "xg_away": 1.0,
+    "xg_home": 1.09
+   },
+   "La Coruna__Real Madrid": {
+    "top_scores": [
+     {
+      "p": 0.1148,
+      "score": "0-2"
+     },
+     {
+      "p": 0.1041,
+      "score": "0-1"
+     },
+     {
+      "p": 0.0988,
+      "score": "1-1"
+     }
+    ],
+    "xg_away": 2.1,
+    "xg_home": 0.86
+   },
+   "Osasuna__Villarreal": {
+    "top_scores": [
+     {
+      "p": 0.1191,
+      "score": "1-1"
+     },
+     {
+      "p": 0.0951,
+      "score": "1-2"
+     },
+     {
+      "p": 0.0872,
+      "score": "0-1"
+     }
+    ],
+    "xg_away": 1.69,
+    "xg_home": 1.21
+   },
+   "Sevilla__Santander": {
+    "top_scores": [
+     {
+      "p": 0.0918,
+      "score": "2-1"
+     },
+     {
+      "p": 0.0819,
+      "score": "1-1"
+     },
+     {
+      "p": 0.0725,
+      "score": "3-1"
+     }
+    ],
+    "xg_away": 1.35,
+    "xg_home": 2.37
+   },
+   "Valencia__Espanol": {
+    "top_scores": [
+     {
+      "p": 0.1395,
+      "score": "1-1"
+     },
+     {
+      "p": 0.1325,
+      "score": "1-0"
+     },
+     {
+      "p": 0.1214,
+      "score": "0-0"
+     }
+    ],
+    "xg_away": 0.94,
+    "xg_home": 1.23
+   },
+   "Vallecano__Malaga": {
+    "top_scores": [
+     {
+      "p": 0.128,
+      "score": "2-0"
+     },
+     {
+      "p": 0.1204,
+      "score": "1-0"
+     },
+     {
+      "p": 0.0994,
+      "score": "1-1"
+     }
+    ],
+    "xg_away": 0.75,
+    "xg_home": 2.04
+   }
+  },
+  "season": [
+   {
+    "exp_points": 97.8118,
+    "p_relegation": 0.0,
+    "p_title": 0.9171,
+    "p_top4": 1.0,
+    "played": 17,
+    "points_now": 48,
+    "points_p05": 89.0,
+    "points_p95": 106.0,
+    "team": "Barcelona"
+   },
+   {
+    "exp_points": 86.1915,
+    "p_relegation": 0.0,
+    "p_title": 0.0814,
+    "p_top4": 0.999,
+    "played": 17,
+    "points_now": 40,
+    "points_p05": 76.0,
+    "points_p95": 95.0,
+    "team": "Real Madrid"
+   },
+   {
+    "exp_points": 75.3373,
+    "p_relegation": 0.0,
+    "p_title": 0.0015,
+    "p_top4": 0.9404,
+    "played": 17,
+    "points_now": 35,
+    "points_p05": 65.0,
+    "points_p95": 85.0,
+    "team": "Ath Madrid"
+   },
+   {
+    "exp_points": 65.4235,
+    "p_relegation": 0.0,
+    "p_title": 0.0,
+    "p_top4": 0.525,
+    "played": 16,
+    "points_now": 31,
+    "points_p05": 54.0,
+    "points_p95": 76.0,
+    "team": "Betis"
+   },
+   {
+    "exp_points": 61.7181,
+    "p_relegation": 0.0,
+    "p_title": 0.0,
+    "p_top4": 0.2849,
+    "played": 16,
+    "points_now": 24,
+    "points_p05": 51.0,
+    "points_p95": 73.0,
+    "team": "Villarreal"
+   },
+   {
+    "exp_points": 57.3131,
+    "p_relegation": 0.0011,
+    "p_title": 0.0,
+    "p_top4": 0.1184,
+    "played": 16,
+    "points_now": 24,
+    "points_p05": 46.0,
+    "points_p95": 68.0,
+    "team": "Ath Bilbao"
+   },
+   {
+    "exp_points": 55.3083,
+    "p_relegation": 0.0024,
+    "p_title": 0.0,
+    "p_top4": 0.0717,
+    "played": 16,
+    "points_now": 26,
+    "points_p05": 44.0,
+    "points_p95": 67.0,
+    "team": "Sevilla"
+   },
+   {
+    "exp_points": 52.7203,
+    "p_relegation": 0.0048,
+    "p_title": 0.0,
+    "p_top4": 0.0256,
+    "played": 17,
+    "points_now": 25,
+    "points_p05": 42.0,
+    "points_p95": 64.0,
+    "team": "Sociedad"
+   },
+   {
+    "exp_points": 49.7699,
+    "p_relegation": 0.0205,
+    "p_title": 0.0,
+    "p_top4": 0.0151,
+    "played": 16,
+    "points_now": 21,
+    "points_p05": 39.0,
+    "points_p95": 61.0,
+    "team": "Alaves"
+   },
+   {
+    "exp_points": 46.1049,
+    "p_relegation": 0.0598,
+    "p_title": 0.0,
+    "p_top4": 0.0027,
+    "played": 16,
+    "points_now": 17,
+    "points_p05": 36.0,
+    "points_p95": 57.0,
+    "team": "Valencia"
+   },
+   {
+    "exp_points": 45.0167,
+    "p_relegation": 0.0882,
+    "p_title": 0.0,
+    "p_top4": 0.0022,
+    "played": 16,
+    "points_now": 18,
+    "points_p05": 34.0,
+    "points_p95": 56.0,
+    "team": "Vallecano"
+   },
+   {
+    "exp_points": 44.5216,
+    "p_relegation": 0.0946,
+    "p_title": 0.0,
+    "p_top4": 0.0026,
+    "played": 16,
+    "points_now": 18,
+    "points_p05": 34.0,
+    "points_p95": 55.0,
+    "team": "Espanol"
+   },
+   {
+    "exp_points": 44.0572,
+    "p_relegation": 0.1527,
+    "p_title": 0.0,
+    "p_top4": 0.0053,
+    "played": 16,
+    "points_now": 19,
+    "points_p05": 32.0,
+    "points_p95": 57.0,
+    "team": "La Coruna"
+   },
+   {
+    "exp_points": 43.9567,
+    "p_relegation": 0.1251,
+    "p_title": 0.0,
+    "p_top4": 0.0013,
+    "played": 16,
+    "points_now": 14,
+    "points_p05": 33.0,
+    "points_p95": 55.0,
+    "team": "Celta"
+   },
+   {
+    "exp_points": 43.7473,
+    "p_relegation": 0.121,
+    "p_title": 0.0,
+    "p_top4": 0.0013,
+    "played": 16,
+    "points_now": 19,
+    "points_p05": 33.0,
+    "points_p95": 55.0,
+    "team": "Osasuna"
+   },
+   {
+    "exp_points": 43.2511,
+    "p_relegation": 0.1765,
+    "p_title": 0.0,
+    "p_top4": 0.0037,
+    "played": 16,
+    "points_now": 21,
+    "points_p05": 32.0,
+    "points_p95": 56.0,
+    "team": "Santander"
+   },
+   {
+    "exp_points": 40.1053,
+    "p_relegation": 0.2735,
+    "p_title": 0.0,
+    "p_top4": 0.0007,
+    "played": 16,
+    "points_now": 12,
+    "points_p05": 29.0,
+    "points_p95": 51.0,
+    "team": "Elche"
+   },
+   {
+    "exp_points": 38.7438,
+    "p_relegation": 0.3598,
+    "p_title": 0.0,
+    "p_top4": 0.0,
+    "played": 16,
+    "points_now": 13,
+    "points_p05": 28.0,
+    "points_p95": 50.0,
+    "team": "Levante"
+   },
+   {
+    "exp_points": 35.9643,
+    "p_relegation": 0.5295,
+    "p_title": 0.0,
+    "p_top4": 0.0001,
+    "played": 16,
+    "points_now": 13,
+    "points_p05": 26.0,
+    "points_p95": 46.0,
+    "team": "Getafe"
+   },
+   {
+    "exp_points": 18.7439,
+    "p_relegation": 0.9905,
+    "p_title": 0.0,
+    "p_top4": 0.0,
+    "played": 16,
+    "points_now": 5,
+    "points_p05": 10.0,
+    "points_p95": 30.0,
+    "team": "Malaga"
+   }
+  ]
+ },
+ "forecaster": "dixon_coles",
+ "kind": "modelo",
+ "note": "Modelo de goles Poisson con olvido",
+ "probs": {
+  "Alaves__Elche": [
+   0.464425,
+   0.270505,
+   0.26507
+  ],
+  "Ath Bilbao__Betis": [
+   0.432764,
+   0.268635,
+   0.298601
+  ],
+  "Barcelona__Sociedad": [
+   0.852312,
+   0.092467,
+   0.055222
+  ],
+  "Celta__Ath Madrid": [
+   0.290543,
+   0.26738,
+   0.442077
+  ],
+  "Getafe__Levante": [
+   0.364221,
+   0.314954,
+   0.320825
+  ],
+  "La Coruna__Real Madrid": [
+   0.136909,
+   0.207528,
+   0.655563
+  ],
+  "Osasuna__Villarreal": [
+   0.267197,
+   0.252981,
+   0.479822
+  ],
+  "Sevilla__Santander": [
+   0.595508,
+   0.199804,
+   0.204688
+  ],
+  "Valencia__Espanol": [
+   0.419255,
+   0.304498,
+   0.276248
+  ],
+  "Vallecano__Malaga": [
+   0.669386,
+   0.208898,
+   0.121716
+  ]
+ },
+ "sealed_at": "2026-12-18T16:00:09Z"
+}

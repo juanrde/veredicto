@@ -1,0 +1,219 @@
+league,round,date,kickoff_utc,home,away
+SP1,17,2026-12-20,2026-12-20T17:30:00Z,Alaves,Elche
+SP1,17,2026-12-21,2026-12-21T20:00:00Z,Ath Bilbao,Betis
+SP1,17,2026-12-19,2026-12-19T20:00:00Z,Barcelona,Sociedad
+SP1,17,2026-12-20,2026-12-20T15:15:00Z,Celta,Ath Madrid
+SP1,17,2026-12-20,2026-12-20T17:30:00Z,Getafe,Levante
+SP1,17,2026-12-20,2026-12-20T20:00:00Z,La Coruna,Real Madrid
+SP1,17,2026-12-19,2026-12-19T17:30:00Z,Osasuna,Villarreal
+SP1,17,2026-12-19,2026-12-19T13:00:00Z,Sevilla,Santander
+SP1,17,2026-12-19,2026-12-19T15:15:00Z,Valencia,Espanol
+SP1,17,2026-12-20,2026-12-20T13:00:00Z,Vallecano,Malaga
+SP1,18,2027-01-03,,Betis,Alaves
+SP1,18,2027-01-03,,Celta,La Coruna
+SP1,18,2027-01-03,,Espanol,Barcelona
+SP1,18,2027-01-03,,Levante,Valencia
+SP1,18,2027-01-03,,Malaga,Elche
+SP1,18,2027-01-03,,Real Madrid,Getafe
+SP1,18,2027-01-03,,Santander,Ath Bilbao
+SP1,18,2027-01-03,,Sociedad,Osasuna
+SP1,18,2027-01-03,,Vallecano,Ath Madrid
+SP1,18,2027-01-03,,Villarreal,Sevilla
+SP1,19,2027-01-10,,Alaves,Sociedad
+SP1,19,2027-01-10,,Ath Bilbao,Villarreal
+SP1,19,2027-01-10,,Ath Madrid,Santander
+SP1,19,2027-01-10,,Elche,Getafe
+SP1,19,2027-01-10,,Espanol,Betis
+SP1,19,2027-01-10,,La Coruna,Vallecano
+SP1,19,2027-01-10,,Osasuna,Barcelona
+SP1,19,2027-01-10,,Real Madrid,Levante
+SP1,19,2027-01-10,,Sevilla,Celta
+SP1,19,2027-01-10,,Valencia,Malaga
+SP1,20,2027-01-17,,Ath Madrid,Sociedad
+SP1,20,2027-01-17,,Barcelona,Elche
+SP1,20,2027-01-17,,Betis,La Coruna
+SP1,20,2027-01-17,,Celta,Valencia
+SP1,20,2027-01-17,,Getafe,Ath Bilbao
+SP1,20,2027-01-17,,Levante,Espanol
+SP1,20,2027-01-17,,Malaga,Real Madrid
+SP1,20,2027-01-17,,Santander,Osasuna
+SP1,20,2027-01-17,,Vallecano,Sevilla
+SP1,20,2027-01-17,,Villarreal,Alaves
+SP1,21,2027-01-24,,Alaves,Barcelona
+SP1,21,2027-01-24,,Ath Bilbao,Levante
+SP1,21,2027-01-24,,Elche,Vallecano
+SP1,21,2027-01-24,,Espanol,Villarreal
+SP1,21,2027-01-24,,Getafe,Osasuna
+SP1,21,2027-01-24,,La Coruna,Ath Madrid
+SP1,21,2027-01-24,,Real Madrid,Betis
+SP1,21,2027-01-24,,Santander,Celta
+SP1,21,2027-01-24,,Sociedad,Malaga
+SP1,21,2027-01-24,,Valencia,Sevilla
+SP1,22,2027-01-31,,Ath Madrid,Espanol
+SP1,22,2027-01-31,,Barcelona,Valencia
+SP1,22,2027-01-31,,Betis,Elche
+SP1,22,2027-01-31,,Celta,Getafe
+SP1,22,2027-01-31,,Levante,Sociedad
+SP1,22,2027-01-31,,Malaga,Alaves
+SP1,22,2027-01-31,,Osasuna,La Coruna
+SP1,22,2027-01-31,,Sevilla,Ath Bilbao
+SP1,22,2027-01-31,,Vallecano,Real Madrid
+SP1,22,2027-01-31,,Villarreal,Santander
+SP1,23,2027-02-07,,Alaves,Celta
+SP1,23,2027-02-07,,Ath Bilbao,Osasuna
+SP1,23,2027-02-07,,Betis,Sevilla
+SP1,23,2027-02-07,,Elche,Levante
+SP1,23,2027-02-07,,Espanol,Vallecano
+SP1,23,2027-02-07,,Getafe,Villarreal
+SP1,23,2027-02-07,,La Coruna,Malaga
+SP1,23,2027-02-07,,Valencia,Santander
+SP1,24,2027-02-14,,Celta,Vallecano
+SP1,24,2027-02-14,,Elche,La Coruna
+SP1,24,2027-02-14,,Levante,Malaga
+SP1,24,2027-02-14,,Osasuna,Ath Madrid
+SP1,24,2027-02-14,,Real Madrid,Ath Bilbao
+SP1,24,2027-02-14,,Santander,Getafe
+SP1,24,2027-02-14,,Sevilla,Espanol
+SP1,24,2027-02-14,,Sociedad,Betis
+SP1,24,2027-02-14,,Valencia,Alaves
+SP1,24,2027-02-14,,Villarreal,Barcelona
+SP1,25,2027-02-21,,Alaves,Santander
+SP1,25,2027-02-21,,Ath Bilbao,Celta
+SP1,25,2027-02-21,,Ath Madrid,Elche
+SP1,25,2027-02-21,,Barcelona,Levante
+SP1,25,2027-02-21,,Espanol,Osasuna
+SP1,25,2027-02-21,,La Coruna,Sociedad
+SP1,25,2027-02-21,,Malaga,Betis
+SP1,25,2027-02-21,,Sevilla,Real Madrid
+SP1,25,2027-02-21,,Vallecano,Getafe
+SP1,25,2027-02-21,,Villarreal,Valencia
+SP1,26,2027-02-28,,Ath Bilbao,Barcelona
+SP1,26,2027-02-28,,Betis,Villarreal
+SP1,26,2027-02-28,,Celta,Espanol
+SP1,26,2027-02-28,,Getafe,Alaves
+SP1,26,2027-02-28,,Levante,La Coruna
+SP1,26,2027-02-28,,Malaga,Ath Madrid
+SP1,26,2027-02-28,,Osasuna,Sevilla
+SP1,26,2027-02-28,,Real Madrid,Valencia
+SP1,26,2027-02-28,,Santander,Vallecano
+SP1,26,2027-02-28,,Sociedad,Elche
+SP1,27,2027-03-07,,Alaves,Ath Bilbao
+SP1,27,2027-03-07,,Ath Madrid,Celta
+SP1,27,2027-03-07,,Barcelona,Betis
+SP1,27,2027-03-07,,Elche,Malaga
+SP1,27,2027-03-07,,Espanol,Santander
+SP1,27,2027-03-07,,La Coruna,Getafe
+SP1,27,2027-03-07,,Sevilla,Sociedad
+SP1,27,2027-03-07,,Valencia,Levante
+SP1,27,2027-03-07,,Vallecano,Osasuna
+SP1,27,2027-03-07,,Villarreal,Real Madrid
+SP1,28,2027-03-14,,Alaves,Sevilla
+SP1,28,2027-03-14,,Ath Bilbao,Valencia
+SP1,28,2027-03-14,,Barcelona,La Coruna
+SP1,28,2027-03-14,,Betis,Levante
+SP1,28,2027-03-14,,Elche,Villarreal
+SP1,28,2027-03-14,,Getafe,Sociedad
+SP1,28,2027-03-14,,Malaga,Vallecano
+SP1,28,2027-03-14,,Osasuna,Celta
+SP1,28,2027-03-14,,Real Madrid,Espanol
+SP1,28,2027-03-14,,Santander,Ath Madrid
+SP1,29,2027-03-21,,Ath Madrid,Getafe
+SP1,29,2027-03-21,,Celta,Real Madrid
+SP1,29,2027-03-21,,Espanol,Ath Bilbao
+SP1,29,2027-03-21,,Levante,Osasuna
+SP1,29,2027-03-21,,Santander,Betis
+SP1,29,2027-03-21,,Sevilla,Elche
+SP1,29,2027-03-21,,Sociedad,Alaves
+SP1,29,2027-03-21,,Valencia,La Coruna
+SP1,29,2027-03-21,,Vallecano,Barcelona
+SP1,29,2027-03-21,,Villarreal,Malaga
+SP1,30,2027-04-04,,Ath Bilbao,Santander
+SP1,30,2027-04-04,,Barcelona,Sevilla
+SP1,30,2027-04-04,,Betis,Celta
+SP1,30,2027-04-04,,Elche,Alaves
+SP1,30,2027-04-04,,Getafe,Espanol
+SP1,30,2027-04-04,,La Coruna,Villarreal
+SP1,30,2027-04-04,,Levante,Vallecano
+SP1,30,2027-04-04,,Malaga,Osasuna
+SP1,30,2027-04-04,,Real Madrid,Ath Madrid
+SP1,30,2027-04-04,,Sociedad,Valencia
+SP1,31,2027-04-11,,Alaves,Betis
+SP1,31,2027-04-11,,Ath Madrid,Levante
+SP1,31,2027-04-11,,Celta,Elche
+SP1,31,2027-04-11,,Espanol,Malaga
+SP1,31,2027-04-11,,Osasuna,Real Madrid
+SP1,31,2027-04-11,,Santander,Barcelona
+SP1,31,2027-04-11,,Sevilla,La Coruna
+SP1,31,2027-04-11,,Valencia,Getafe
+SP1,31,2027-04-11,,Vallecano,Sociedad
+SP1,31,2027-04-11,,Villarreal,Ath Bilbao
+SP1,32,2027-04-18,,Alaves,Vallecano
+SP1,32,2027-04-18,,Ath Madrid,Sevilla
+SP1,32,2027-04-18,,Barcelona,Espanol
+SP1,32,2027-04-18,,Betis,Ath Bilbao
+SP1,32,2027-04-18,,Elche,Osasuna
+SP1,32,2027-04-18,,Getafe,Real Madrid
+SP1,32,2027-04-18,,La Coruna,Celta
+SP1,32,2027-04-18,,Levante,Villarreal
+SP1,32,2027-04-18,,Malaga,Valencia
+SP1,32,2027-04-18,,Sociedad,Santander
+SP1,33,2027-04-21,,Ath Bilbao,La Coruna
+SP1,33,2027-04-21,,Celta,Barcelona
+SP1,33,2027-04-21,,Espanol,Sociedad
+SP1,33,2027-04-21,,Getafe,Betis
+SP1,33,2027-04-21,,Osasuna,Alaves
+SP1,33,2027-04-21,,Real Madrid,Elche
+SP1,33,2027-04-21,,Santander,Malaga
+SP1,33,2027-04-21,,Sevilla,Levante
+SP1,33,2027-04-21,,Valencia,Vallecano
+SP1,33,2027-04-21,,Villarreal,Ath Madrid
+SP1,34,2027-05-02,,Ath Madrid,Alaves
+SP1,34,2027-05-02,,Barcelona,Osasuna
+SP1,34,2027-05-02,,Betis,Valencia
+SP1,34,2027-05-02,,Celta,Sevilla
+SP1,34,2027-05-02,,Elche,Espanol
+SP1,34,2027-05-02,,La Coruna,Santander
+SP1,34,2027-05-02,,Levante,Real Madrid
+SP1,34,2027-05-02,,Malaga,Getafe
+SP1,34,2027-05-02,,Sociedad,Ath Bilbao
+SP1,34,2027-05-02,,Vallecano,Villarreal
+SP1,35,2027-05-09,,Alaves,Levante
+SP1,35,2027-05-09,,Ath Bilbao,Malaga
+SP1,35,2027-05-09,,Betis,Espanol
+SP1,35,2027-05-09,,Getafe,Elche
+SP1,35,2027-05-09,,Osasuna,Sociedad
+SP1,35,2027-05-09,,Real Madrid,Barcelona
+SP1,35,2027-05-09,,Santander,Sevilla
+SP1,35,2027-05-09,,Valencia,Ath Madrid
+SP1,35,2027-05-09,,Vallecano,La Coruna
+SP1,35,2027-05-09,,Villarreal,Celta
+SP1,36,2027-05-16,,Ath Madrid,Vallecano
+SP1,36,2027-05-16,,Elche,Ath Bilbao
+SP1,36,2027-05-16,,Espanol,Valencia
+SP1,36,2027-05-16,,La Coruna,Alaves
+SP1,36,2027-05-16,,Levante,Getafe
+SP1,36,2027-05-16,,Malaga,Celta
+SP1,36,2027-05-16,,Osasuna,Betis
+SP1,36,2027-05-16,,Real Madrid,Santander
+SP1,36,2027-05-16,,Sevilla,Villarreal
+SP1,36,2027-05-16,,Sociedad,Barcelona
+SP1,37,2027-05-23,,Alaves,Real Madrid
+SP1,37,2027-05-23,,Ath Madrid,Ath Bilbao
+SP1,37,2027-05-23,,Barcelona,Malaga
+SP1,37,2027-05-23,,Celta,Sociedad
+SP1,37,2027-05-23,,La Coruna,Espanol
+SP1,37,2027-05-23,,Santander,Levante
+SP1,37,2027-05-23,,Sevilla,Getafe
+SP1,37,2027-05-23,,Valencia,Elche
+SP1,37,2027-05-23,,Vallecano,Betis
+SP1,37,2027-05-23,,Villarreal,Osasuna
+SP1,38,2027-05-30,,Ath Bilbao,Vallecano
+SP1,38,2027-05-30,,Betis,Ath Madrid
+SP1,38,2027-05-30,,Elche,Santander
+SP1,38,2027-05-30,,Espanol,Alaves
+SP1,38,2027-05-30,,Getafe,Barcelona
+SP1,38,2027-05-30,,Levante,Celta
+SP1,38,2027-05-30,,Malaga,Sevilla
+SP1,38,2027-05-30,,Osasuna,Valencia
+SP1,38,2027-05-30,,Real Madrid,La Coruna
+SP1,38,2027-05-30,,Sociedad,Villarreal
