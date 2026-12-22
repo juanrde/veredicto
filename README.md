@@ -59,7 +59,7 @@ Sello verificado intacto (`veredicto verify`). Detalle completo en
 | 6 | Frecuencias históricas | 0,9879 | 0,5898 | 6/10 |
 
 - La media solo falló el Valencia 0-2 Espanyol (daba un 46 % al Valencia). Elo falló además el Athletic 2-1 Betis.
-- La referencia externa gana, como en el backtest: el mercado sigue por delante.
+- La referencia externa (SportRadar) queda por delante de todos los modelos en log-loss.
 - Las cinco bandas del 90 % del modelo de goles se cumplieron: 29 goles (21–39), 6 victorias locales,
   0 empates, 4 visitantes y 6 partidos con más de 2,5 goles.
 - Jornada fácil: ganaron casi todos los favoritos y no hubo empates. Con 10 partidos el orden es sobre todo
