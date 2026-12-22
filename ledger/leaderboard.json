@@ -1,0 +1,62 @@
+[
+ {
+  "forecaster": "sportradar",
+  "kind": "referencia",
+  "n": 10,
+  "rounds": 1,
+  "log_loss": 0.64341542728881,
+  "brier": 0.34562040000000005,
+  "rps": 0.14525424999999997,
+  "hits": 9
+ },
+ {
+  "forecaster": "dixon_coles",
+  "kind": "modelo",
+  "n": 10,
+  "rounds": 1,
+  "log_loss": 0.6953378285176924,
+  "brier": 0.38122256954499995,
+  "rps": 0.1602152389844,
+  "hits": 9
+ },
+ {
+  "forecaster": "media",
+  "kind": "modelo",
+  "n": 10,
+  "rounds": 1,
+  "log_loss": 0.7068418273856422,
+  "brier": 0.3887913196239,
+  "rps": 0.16332692251055,
+  "hits": 9
+ },
+ {
+  "forecaster": "forma",
+  "kind": "modelo",
+  "n": 10,
+  "rounds": 1,
+  "log_loss": 0.7131850767446022,
+  "brier": 0.3939737058823,
+  "rps": 0.16548562688130003,
+  "hits": 9
+ },
+ {
+  "forecaster": "elo",
+  "kind": "modelo",
+  "n": 10,
+  "rounds": 1,
+  "log_loss": 0.7157264957376264,
+  "brier": 0.39466369093270004,
+  "rps": 0.16562292050475,
+  "hits": 8
+ },
+ {
+  "forecaster": "base",
+  "kind": "modelo",
+  "n": 10,
+  "rounds": 1,
+  "log_loss": 0.9878906776033851,
+  "brier": 0.5897864693309999,
+  "rps": 0.2584887323965,
+  "hits": 6
+ }
+]

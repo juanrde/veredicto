@@ -1,0 +1,189 @@
+{
+ "bands": {
+  "dixon_coles": [
+   {
+    "actual": 29,
+    "inside": true,
+    "p05": 21.0,
+    "p95": 39.0,
+    "quantity": "total_goals"
+   },
+   {
+    "actual": 6,
+    "inside": true,
+    "p05": 2.0,
+    "p95": 7.0,
+    "quantity": "home_wins"
+   },
+   {
+    "actual": 0,
+    "inside": true,
+    "p05": 0.0,
+    "p95": 5.0,
+    "quantity": "draws"
+   },
+   {
+    "actual": 4,
+    "inside": true,
+    "p05": 1.0,
+    "p95": 5.0,
+    "quantity": "away_wins"
+   },
+   {
+    "actual": 6,
+    "inside": true,
+    "p05": 3.0,
+    "p95": 8.0,
+    "quantity": "over_2_5"
+   }
+  ]
+ },
+ "complete": true,
+ "leaderboard": [
+  {
+   "accuracy": 0.9,
+   "brier": 0.34562040000000005,
+   "forecaster": "sportradar",
+   "hits": 9,
+   "kind": "referencia",
+   "log_loss": 0.64341542728881,
+   "n": 10,
+   "rps": 0.14525424999999997
+  },
+  {
+   "accuracy": 0.9,
+   "brier": 0.38122256954499995,
+   "forecaster": "dixon_coles",
+   "hits": 9,
+   "kind": "modelo",
+   "log_loss": 0.6953378285176924,
+   "n": 10,
+   "rps": 0.1602152389844
+  },
+  {
+   "accuracy": 0.9,
+   "brier": 0.3887913196239,
+   "forecaster": "media",
+   "hits": 9,
+   "kind": "modelo",
+   "log_loss": 0.7068418273856422,
+   "n": 10,
+   "rps": 0.16332692251055
+  },
+  {
+   "accuracy": 0.9,
+   "brier": 0.3939737058823,
+   "forecaster": "forma",
+   "hits": 9,
+   "kind": "modelo",
+   "log_loss": 0.7131850767446022,
+   "n": 10,
+   "rps": 0.16548562688130003
+  },
+  {
+   "accuracy": 0.8,
+   "brier": 0.39466369093270004,
+   "forecaster": "elo",
+   "hits": 8,
+   "kind": "modelo",
+   "log_loss": 0.7157264957376264,
+   "n": 10,
+   "rps": 0.16562292050475
+  },
+  {
+   "accuracy": 0.6,
+   "brier": 0.5897864693309999,
+   "forecaster": "base",
+   "hits": 6,
+   "kind": "modelo",
+   "log_loss": 0.9878906776033851,
+   "n": 10,
+   "rps": 0.2584887323965
+  }
+ ],
+ "results": [
+  {
+   "ag": 0,
+   "away": "Santander",
+   "hg": 4,
+   "home": "Sevilla",
+   "id": "Sevilla__Santander",
+   "outcome": "1"
+  },
+  {
+   "ag": 2,
+   "away": "Espanol",
+   "hg": 0,
+   "home": "Valencia",
+   "id": "Valencia__Espanol",
+   "outcome": "2"
+  },
+  {
+   "ag": 3,
+   "away": "Villarreal",
+   "hg": 1,
+   "home": "Osasuna",
+   "id": "Osasuna__Villarreal",
+   "outcome": "2"
+  },
+  {
+   "ag": 0,
+   "away": "Sociedad",
+   "hg": 3,
+   "home": "Barcelona",
+   "id": "Barcelona__Sociedad",
+   "outcome": "1"
+  },
+  {
+   "ag": 2,
+   "away": "Malaga",
+   "hg": 3,
+   "home": "Vallecano",
+   "id": "Vallecano__Malaga",
+   "outcome": "1"
+  },
+  {
+   "ag": 2,
+   "away": "Ath Madrid",
+   "hg": 0,
+   "home": "Celta",
+   "id": "Celta__Ath Madrid",
+   "outcome": "2"
+  },
+  {
+   "ag": 0,
+   "away": "Elche",
+   "hg": 2,
+   "home": "Alaves",
+   "id": "Alaves__Elche",
+   "outcome": "1"
+  },
+  {
+   "ag": 0,
+   "away": "Levante",
+   "hg": 1,
+   "home": "Getafe",
+   "id": "Getafe__Levante",
+   "outcome": "1"
+  },
+  {
+   "ag": 3,
+   "away": "Real Madrid",
+   "hg": 0,
+   "home": "La Coruna",
+   "id": "La Coruna__Real Madrid",
+   "outcome": "2"
+  },
+  {
+   "ag": 1,
+   "away": "Betis",
+   "hg": 2,
+   "home": "Ath Bilbao",
+   "id": "Ath Bilbao__Betis",
+   "outcome": "1"
+  }
+ ],
+ "round": "2026-12-19_sp1_j17",
+ "scored_matches": 10,
+ "total_matches": 10
+}

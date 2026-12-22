@@ -44,7 +44,28 @@ Menos es mejor en log-loss, Brier y RPS.
 
 ![Calibración](reports/figures/calibracion.png)
 
-## La ronda sellada ahora mismo: LaLiga · jornada 17
+## Veredicto de la jornada 17 (LaLiga, 19-21 de diciembre de 2026)
+
+Sello verificado intacto (`veredicto verify`). Detalle completo en
+[`ledger/2026-12-19_sp1_j17/verdict.md`](ledger/2026-12-19_sp1_j17/verdict.md).
+
+| # | Pronosticador | Log-loss | Brier | Aciertos |
+|---|---|---|---|---|
+| 1 | SportRadar (referencia) | 0,6434 | 0,3456 | 9/10 |
+| 2 | Dixon-Coles | 0,6953 | 0,3812 | 9/10 |
+| 3 | **Media de los tres** | 0,7068 | 0,3888 | 9/10 |
+| 4 | Logit de forma | 0,7132 | 0,3940 | 9/10 |
+| 5 | Elo | 0,7157 | 0,3947 | 8/10 |
+| 6 | Frecuencias históricas | 0,9879 | 0,5898 | 6/10 |
+
+- La media solo falló el Valencia 0-2 Espanyol (daba un 46 % al Valencia). Elo falló además el Athletic 2-1 Betis.
+- La referencia externa gana, como en el backtest: el mercado sigue por delante.
+- Las cinco bandas del 90 % del modelo de goles se cumplieron: 29 goles (21–39), 6 victorias locales,
+  0 empates, 4 visitantes y 6 partidos con más de 2,5 goles.
+- Jornada fácil: ganaron casi todos los favoritos y no hubo empates. Con 10 partidos el orden es sobre todo
+  azar; lo que cuenta es la clasificación acumulada (`ledger/leaderboard.json`).
+
+## La ronda sellada: LaLiga · jornada 17
 
 Sellada el 2026-12-18 a las 16:00 UTC, antes del primer partido (2026-12-19 13:00 UTC).
 Hash de la ronda: `d0efad1020a7d9c659d65bb116e2d9b592ad712a87525f0e37751c4822fdc973`
