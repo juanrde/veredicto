@@ -8,6 +8,29 @@ como GPT-6.3 Astra o Claude) entregan sus probabilidades **antes** del primer pa
 hash SHA-256 y un commit en GitHub. Cuando hay resultados, se puntúan todos con la misma regla y se
 actualiza una clasificación. No hay forma de «arreglar» una predicción a posteriori sin que se note.
 
+<details>
+<summary><b>🇬🇧 English summary</b></summary>
+
+<br>
+
+**Football forecasts sealed before kick-off and scored afterwards.** Before each LaLiga matchday, three statistical
+models (Elo, Dixon-Coles and logistic regression on recent form), their average and an external reference publish
+their probabilities, locked with a SHA-256 hash and a commit. Once the results are in, all of them are scored by the
+same rule.
+
+- **Backtest:** 12,457 matches from 5 leagues, seasons 2019-20 to 2025-26, walk-forward. Each forecast only uses what
+  was known before the match.
+- **Result:** the bookmakers win, with a log-loss of 0.973 against 0.989 for the average of the three models. The
+  average still closes 85% of the gap between historical frequencies and the market, using past results only.
+- **Calibration:** when the average says 70%, it happens about 70% of the time (mean calibration error: 0.5 points).
+- **Matchday 17 (19-21 December 2026):** the average got 9 out of 10 results right. Ten matches are mostly chance, so
+  what counts is the running table.
+
+Run `pip install -r requirements.txt` and `python run.py verify` to check that the seals are intact. The rest of this
+page is in Spanish. This is a statistics exercise, not betting advice.
+
+</details>
+
 Informe interactivo: [`docs/index.html`](docs/index.html) (se puede publicar tal cual con GitHub Pages).
 
 ![Backtest](reports/figures/backtest.png)
