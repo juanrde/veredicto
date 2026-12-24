@@ -146,6 +146,9 @@ las probabilidades no suman 1. Nadie puede decir 0 %: el mínimo es 1 %.
   ronda anterior. `veredicto verify` lo recalcula todo.
 - Un pronóstico sellado no se puede reescribir ni añadir tarde: el código lo impide y los tests lo comprueban.
 - El commit y el push se hacen **antes** del primer partido. La fecha que muestra GitHub es el notario.
+- El 24 de diciembre de 2026 se reescribió la autoría de los commits de `main`; los ficheros y las fechas no cambian.
+  El historial original, con el commit sellado de la jornada 17, sigue en la rama
+  [`sellos-originales`](https://github.com/juanrde/veredicto/tree/sellos-originales).
 
 ## Los modelos
 
