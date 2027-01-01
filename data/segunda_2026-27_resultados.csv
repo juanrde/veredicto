@@ -1,0 +1,210 @@
+league,date,round,home,away,hg,ag,source
+SP2,2026-08-14,1,Sociedad B,Castellon,0,1,laliga.com
+SP2,2026-08-15,1,Andorra,Ceuta,5,1,laliga.com
+SP2,2026-08-15,1,Cadiz,Celta B,0,0,laliga.com
+SP2,2026-08-15,1,Mallorca,Valladolid,2,0,laliga.com
+SP2,2026-08-15,1,Oviedo,Granada,0,0,laliga.com
+SP2,2026-08-16,1,Burgos,Cordoba,3,2,laliga.com
+SP2,2026-08-16,1,Eibar,Tenerife,1,3,laliga.com
+SP2,2026-08-16,1,Girona,Leganes,1,1,laliga.com
+SP2,2026-08-16,1,Las Palmas,Albacete,2,1,laliga.com
+SP2,2026-08-17,1,Almeria,Eldense,3,0,laliga.com
+SP2,2026-08-17,1,Sp Gijon,Sabadell,0,0,laliga.com
+SP2,2026-08-21,2,Cordoba,Girona,2,1,laliga.com
+SP2,2026-08-22,2,Albacete,Sociedad B,1,2,laliga.com
+SP2,2026-08-22,2,Ceuta,Las Palmas,0,2,laliga.com
+SP2,2026-08-22,2,Eldense,Cadiz,2,2,laliga.com
+SP2,2026-08-22,2,Oviedo,Leganes,0,1,laliga.com
+SP2,2026-08-23,2,Castellon,Sabadell,0,0,laliga.com
+SP2,2026-08-23,2,Eibar,Valladolid,1,0,laliga.com
+SP2,2026-08-23,2,Sp Gijon,Burgos,1,0,laliga.com
+SP2,2026-08-23,2,Tenerife,Almeria,1,0,laliga.com
+SP2,2026-08-24,2,Celta B,Andorra,4,2,laliga.com
+SP2,2026-08-24,2,Granada,Mallorca,2,0,laliga.com
+SP2,2026-08-28,3,Tenerife,Sp Gijon,0,1,laliga.com
+SP2,2026-08-29,3,Albacete,Oviedo,0,1,laliga.com
+SP2,2026-08-29,3,Girona,Las Palmas,5,2,laliga.com
+SP2,2026-08-29,3,Leganes,Eldense,1,0,laliga.com
+SP2,2026-08-29,3,Sabadell,Almeria,1,0,laliga.com
+SP2,2026-08-30,3,Andorra,Eibar,0,1,laliga.com
+SP2,2026-08-30,3,Cadiz,Valladolid,1,1,laliga.com
+SP2,2026-08-30,3,Cordoba,Granada,1,3,laliga.com
+SP2,2026-08-30,3,Mallorca,Ceuta,3,0,laliga.com
+SP2,2026-08-31,3,Burgos,Sociedad B,2,2,laliga.com
+SP2,2026-08-31,3,Celta B,Castellon,1,2,laliga.com
+SP2,2026-09-04,4,Las Palmas,Leganes,0,0,laliga.com
+SP2,2026-09-05,4,Ceuta,Celta B,0,2,laliga.com
+SP2,2026-09-05,4,Eldense,Mallorca,0,0,laliga.com
+SP2,2026-09-05,4,Sociedad B,Tenerife,1,1,laliga.com
+SP2,2026-09-05,4,Sp Gijon,Girona,0,2,laliga.com
+SP2,2026-09-05,4,Valladolid,Andorra,1,0,laliga.com
+SP2,2026-09-06,4,Almeria,Cadiz,3,2,laliga.com
+SP2,2026-09-06,4,Castellon,Albacete,2,0,laliga.com
+SP2,2026-09-06,4,Eibar,Granada,3,0,laliga.com
+SP2,2026-09-06,4,Oviedo,Burgos,0,0,laliga.com
+SP2,2026-09-07,4,Sabadell,Cordoba,3,2,laliga.com
+SP2,2026-09-11,5,Burgos,Ceuta,3,1,laliga.com
+SP2,2026-09-12,5,Andorra,Sociedad B,1,3,laliga.com
+SP2,2026-09-12,5,Cadiz,Las Palmas,0,1,laliga.com
+SP2,2026-09-12,5,Cordoba,Almeria,0,2,laliga.com
+SP2,2026-09-12,5,Girona,Castellon,1,2,laliga.com
+SP2,2026-09-12,5,Granada,Albacete,1,1,laliga.com
+SP2,2026-09-13,5,Mallorca,Sabadell,2,0,laliga.com
+SP2,2026-09-13,5,Sp Gijon,Eldense,0,1,laliga.com
+SP2,2026-09-13,5,Tenerife,Leganes,2,0,laliga.com
+SP2,2026-09-13,5,Valladolid,Oviedo,0,3,laliga.com
+SP2,2026-09-14,5,Celta B,Eibar,0,4,laliga.com
+SP2,2026-09-18,6,Albacete,Cordoba,1,2,laliga.com
+SP2,2026-09-19,6,Andorra,Sp Gijon,1,3,laliga.com
+SP2,2026-09-19,6,Cadiz,Girona,1,2,laliga.com
+SP2,2026-09-19,6,Castellon,Tenerife,5,0,laliga.com
+SP2,2026-09-19,6,Eldense,Eibar,1,2,laliga.com
+SP2,2026-09-19,6,Sociedad B,Mallorca,0,1,laliga.com
+SP2,2026-09-20,6,Almeria,Celta B,2,0,laliga.com
+SP2,2026-09-20,6,Ceuta,Valladolid,1,1,laliga.com
+SP2,2026-09-20,6,Las Palmas,Burgos,1,2,laliga.com
+SP2,2026-09-20,6,Leganes,Granada,3,2,laliga.com
+SP2,2026-09-20,6,Sabadell,Oviedo,3,1,laliga.com
+SP2,2026-09-25,7,Girona,Albacete,2,0,laliga.com
+SP2,2026-09-26,7,Celta B,Sabadell,1,1,laliga.com
+SP2,2026-09-26,7,Ceuta,Sociedad B,3,1,laliga.com
+SP2,2026-09-26,7,Granada,Andorra,2,3,laliga.com
+SP2,2026-09-26,7,Tenerife,Cadiz,1,1,laliga.com
+SP2,2026-09-27,7,Burgos,Eldense,1,0,laliga.com
+SP2,2026-09-27,7,Eibar,Las Palmas,3,2,laliga.com
+SP2,2026-09-27,7,Mallorca,Almeria,0,1,laliga.com
+SP2,2026-09-27,7,Oviedo,Sp Gijon,2,0,laliga.com
+SP2,2026-09-27,7,Valladolid,Cordoba,3,1,laliga.com
+SP2,2026-09-28,7,Leganes,Castellon,0,2,laliga.com
+SP2,2026-10-02,8,Eldense,Oviedo,4,1,laliga.com
+SP2,2026-10-03,8,Albacete,Eibar,1,3,laliga.com
+SP2,2026-10-03,8,Almeria,Burgos,2,1,laliga.com
+SP2,2026-10-03,8,Cadiz,Leganes,4,0,laliga.com
+SP2,2026-10-04,8,Castellon,Ceuta,1,1,laliga.com
+SP2,2026-10-04,8,Girona,Mallorca,0,0,laliga.com
+SP2,2026-10-04,8,Las Palmas,Valladolid,2,2,laliga.com
+SP2,2026-10-04,8,Sabadell,Andorra,0,0,laliga.com
+SP2,2026-10-04,8,Sociedad B,Granada,2,3,laliga.com
+SP2,2026-10-04,8,Sp Gijon,Celta B,3,2,laliga.com
+SP2,2026-10-05,8,Cordoba,Tenerife,3,2,laliga.com
+SP2,2026-10-10,9,Celta B,Sociedad B,4,1,laliga.com
+SP2,2026-10-10,9,Ceuta,Sabadell,1,2,laliga.com
+SP2,2026-10-10,9,Eldense,Cordoba,2,1,laliga.com
+SP2,2026-10-11,9,Almeria,Leganes,3,0,laliga.com
+SP2,2026-10-11,9,Andorra,Castellon,1,0,laliga.com
+SP2,2026-10-11,9,Cadiz,Sp Gijon,0,1,laliga.com
+SP2,2026-10-11,9,Mallorca,Las Palmas,3,1,laliga.com
+SP2,2026-10-12,9,Burgos,Granada,0,1,laliga.com
+SP2,2026-10-12,9,Oviedo,Eibar,3,1,laliga.com
+SP2,2026-10-12,9,Tenerife,Girona,1,1,laliga.com
+SP2,2026-10-12,9,Valladolid,Albacete,5,0,laliga.com
+SP2,2026-10-16,10,Leganes,Cordoba,0,1,laliga.com
+SP2,2026-10-17,10,Eibar,Mallorca,1,1,laliga.com
+SP2,2026-10-17,10,Las Palmas,Castellon,0,3,laliga.com
+SP2,2026-10-17,10,Sociedad B,Almeria,2,4,laliga.com
+SP2,2026-10-17,10,Sp Gijon,Albacete,2,1,laliga.com
+SP2,2026-10-18,10,Burgos,Sabadell,1,0,laliga.com
+SP2,2026-10-18,10,Ceuta,Oviedo,1,2,laliga.com
+SP2,2026-10-18,10,Girona,Andorra,2,0,laliga.com
+SP2,2026-10-18,10,Granada,Cadiz,2,0,laliga.com
+SP2,2026-10-18,10,Valladolid,Eldense,2,3,laliga.com
+SP2,2026-10-19,10,Celta B,Tenerife,1,1,laliga.com
+SP2,2026-10-23,11,Granada,Valladolid,2,1,laliga.com
+SP2,2026-10-24,11,Almeria,Oviedo,2,2,laliga.com
+SP2,2026-10-24,11,Cordoba,Eibar,2,0,laliga.com
+SP2,2026-10-24,11,Girona,Celta B,5,1,laliga.com
+SP2,2026-10-24,11,Las Palmas,Sociedad B,1,0,laliga.com
+SP2,2026-10-24,11,Leganes,Mallorca,1,1,laliga.com
+SP2,2026-10-25,11,Albacete,Eldense,2,0,laliga.com
+SP2,2026-10-25,11,Cadiz,Ceuta,3,1,laliga.com
+SP2,2026-10-25,11,Castellon,Sp Gijon,4,0,laliga.com
+SP2,2026-10-25,11,Sabadell,Tenerife,1,1,laliga.com
+SP2,2026-10-26,11,Andorra,Burgos,2,3,laliga.com
+SP2,2026-10-31,12,Albacete,Sabadell,2,1,laliga.com
+SP2,2026-10-31,12,Celta B,Cordoba,2,2,laliga.com
+SP2,2026-10-31,12,Eibar,Almeria,1,1,laliga.com
+SP2,2026-10-31,12,Sociedad B,Girona,1,0,laliga.com
+SP2,2026-11-01,12,Burgos,Castellon,1,1,laliga.com
+SP2,2026-11-01,12,Ceuta,Sp Gijon,0,2,laliga.com
+SP2,2026-11-01,12,Eldense,Granada,0,2,laliga.com
+SP2,2026-11-02,12,Mallorca,Cadiz,2,1,laliga.com
+SP2,2026-11-02,12,Oviedo,Las Palmas,2,3,laliga.com
+SP2,2026-11-02,12,Tenerife,Andorra,2,2,laliga.com
+SP2,2026-11-02,12,Valladolid,Leganes,4,3,laliga.com
+SP2,2026-11-07,13,Burgos,Celta B,2,1,laliga.com
+SP2,2026-11-07,13,Cadiz,Oviedo,1,2,laliga.com
+SP2,2026-11-07,13,Cordoba,Ceuta,3,0,laliga.com
+SP2,2026-11-07,13,Leganes,Albacete,1,3,laliga.com
+SP2,2026-11-08,13,Girona,Almeria,0,1,laliga.com
+SP2,2026-11-08,13,Sp Gijon,Valladolid,1,2,laliga.com
+SP2,2026-11-09,13,Las Palmas,Eldense,2,0,laliga.com
+SP2,2026-11-09,13,Sabadell,Sociedad B,0,0,laliga.com
+SP2,2026-11-13,14,Leganes,Burgos,3,1,laliga.com
+SP2,2026-11-14,14,Almeria,Andorra,2,1,laliga.com
+SP2,2026-11-14,14,Mallorca,Cordoba,3,3,laliga.com
+SP2,2026-11-14,14,Oviedo,Girona,1,2,laliga.com
+SP2,2026-11-14,14,Sociedad B,Sp Gijon,2,2,laliga.com
+SP2,2026-11-14,14,Valladolid,Castellon,0,1,laliga.com
+SP2,2026-11-15,14,Eibar,Cadiz,1,1,laliga.com
+SP2,2026-11-15,14,Eldense,Sabadell,2,0,laliga.com
+SP2,2026-11-15,14,Granada,Las Palmas,1,0,laliga.com
+SP2,2026-11-15,14,Tenerife,Ceuta,2,0,laliga.com
+SP2,2026-11-16,14,Albacete,Celta B,1,0,laliga.com
+SP2,2026-11-20,15,Andorra,Leganes,1,3,laliga.com
+SP2,2026-11-21,15,Castellon,Eldense,2,0,laliga.com
+SP2,2026-11-21,15,Sabadell,Granada,1,1,laliga.com
+SP2,2026-11-21,15,Sociedad B,Cadiz,0,3,laliga.com
+SP2,2026-11-21,15,Tenerife,Mallorca,0,0,laliga.com
+SP2,2026-11-22,15,Burgos,Albacete,1,0,laliga.com
+SP2,2026-11-22,15,Celta B,Valladolid,1,1,laliga.com
+SP2,2026-11-22,15,Cordoba,Oviedo,3,0,laliga.com
+SP2,2026-11-22,15,Girona,Eibar,2,1,laliga.com
+SP2,2026-11-22,15,Sp Gijon,Las Palmas,0,2,laliga.com
+SP2,2026-11-23,15,Ceuta,Almeria,2,3,laliga.com
+SP2,2026-11-27,16,Leganes,Sabadell,0,0,laliga.com
+SP2,2026-11-28,16,Albacete,Tenerife,4,0,laliga.com
+SP2,2026-11-28,16,Eibar,Burgos,3,0,laliga.com
+SP2,2026-11-28,16,Eldense,Girona,3,2,laliga.com
+SP2,2026-11-28,16,Las Palmas,Andorra,4,1,laliga.com
+SP2,2026-11-28,16,Valladolid,Sociedad B,3,1,laliga.com
+SP2,2026-11-29,16,Almeria,Sp Gijon,1,0,laliga.com
+SP2,2026-11-29,16,Cadiz,Cordoba,1,3,laliga.com
+SP2,2026-11-29,16,Granada,Ceuta,3,1,laliga.com
+SP2,2026-11-29,16,Mallorca,Castellon,0,0,laliga.com
+SP2,2026-11-30,16,Oviedo,Celta B,2,2,laliga.com
+SP2,2026-12-05,17,Andorra,Oviedo,1,0,laliga.com
+SP2,2026-12-05,17,Sabadell,Eibar,0,0,laliga.com
+SP2,2026-12-05,17,Sociedad B,Leganes,2,0,laliga.com
+SP2,2026-12-05,17,Tenerife,Eldense,1,1,laliga.com
+SP2,2026-12-06,17,Castellon,Almeria,2,0,laliga.com
+SP2,2026-12-06,17,Celta B,Mallorca,0,1,laliga.com
+SP2,2026-12-06,17,Ceuta,Albacete,0,0,laliga.com
+SP2,2026-12-06,17,Girona,Valladolid,2,0,laliga.com
+SP2,2026-12-06,17,Sp Gijon,Granada,0,0,laliga.com
+SP2,2026-12-07,17,Burgos,Cadiz,4,3,laliga.com
+SP2,2026-12-07,17,Cordoba,Las Palmas,4,1,laliga.com
+SP2,2026-12-09,13,Andorra,Mallorca,1,0,laliga.com
+SP2,2026-12-09,13,Castellon,Eibar,2,0,laliga.com
+SP2,2026-12-09,13,Granada,Tenerife,0,2,laliga.com
+SP2,2026-12-11,18,Almeria,Albacete,3,3,laliga.com
+SP2,2026-12-12,18,Cadiz,Sabadell,2,2,laliga.com
+SP2,2026-12-12,18,Las Palmas,Celta B,1,1,laliga.com
+SP2,2026-12-12,18,Leganes,Ceuta,3,3,laliga.com
+SP2,2026-12-12,18,Oviedo,Sociedad B,2,1,laliga.com
+SP2,2026-12-13,18,Cordoba,Castellon,1,4,laliga.com
+SP2,2026-12-13,18,Eibar,Sp Gijon,0,0,laliga.com
+SP2,2026-12-13,18,Granada,Girona,0,0,laliga.com
+SP2,2026-12-13,18,Mallorca,Burgos,1,0,laliga.com
+SP2,2026-12-13,18,Valladolid,Tenerife,2,1,laliga.com
+SP2,2026-12-14,18,Eldense,Andorra,1,2,laliga.com
+SP2,2026-12-19,19,Almeria,Valladolid,1,3,laliga.com
+SP2,2026-12-19,19,Burgos,Girona,3,1,laliga.com
+SP2,2026-12-19,19,Ceuta,Eibar,0,2,laliga.com
+SP2,2026-12-19,19,Sabadell,Las Palmas,2,1,laliga.com
+SP2,2026-12-19,19,Sociedad B,Cordoba,2,2,laliga.com
+SP2,2026-12-20,19,Albacete,Mallorca,1,1,laliga.com
+SP2,2026-12-20,19,Andorra,Cadiz,1,0,laliga.com
+SP2,2026-12-20,19,Castellon,Granada,1,0,laliga.com
+SP2,2026-12-20,19,Sp Gijon,Leganes,3,0,laliga.com
+SP2,2026-12-20,19,Tenerife,Oviedo,0,0,laliga.com
+SP2,2026-12-21,19,Celta B,Eldense,1,3,laliga.com

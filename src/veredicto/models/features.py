@@ -11,7 +11,7 @@ from collections import defaultdict, deque
 import numpy as np
 import pandas as pd
 
-from ..config import HYPER, Hyper
+from ..config import HYPER, UPPER, Hyper
 
 FEATURES = ["elo_diff", "ppg_diff", "gf_home", "ga_home", "gf_away", "ga_away"]
 FEATURE_LABELS = {
@@ -45,9 +45,13 @@ def build_features(df: pd.DataFrame, hyper: Hyper = HYPER) -> pd.DataFrame:
 
     `df` debe venir ordenado por fecha. Los partidos sin resultado (hg NaN)
     reciben sus variables pero no actualizan nada.
+
+    Si `df` trae una segunda división junto a su primera (ver `config.UPPER`), un equipo que
+    jugó arriba la temporada anterior entra en la segunda como recién descendido: 1500 + gap.
     """
     ratings: dict[str, dict[str, float]] = defaultdict(dict)
     first_season: dict[str, int] = {}
+    last_seen: dict[str, tuple[str, int]] = {}   # equipo -> (liga, temporada) de su último partido
     pts = defaultdict(lambda: deque(maxlen=hyper.form_short))
     gf = defaultdict(lambda: deque(maxlen=hyper.form_long))
     ga = defaultdict(lambda: deque(maxlen=hyper.form_long))
@@ -60,10 +64,14 @@ def build_features(df: pd.DataFrame, hyper: Hyper = HYPER) -> pd.DataFrame:
     for i, (lg, season, h, a, hg, ag) in enumerate(rows):
         table = ratings[lg]
         first_season.setdefault(lg, season)
+        upper = UPPER.get(lg)
         for t in (h, a):
-            if t not in table:
+            if upper is not None and last_seen.get(t) == (upper, season - 1):
+                table[t] = 1500.0 + hyper.elo_relegated_gap   # acaba de bajar de la liga de arriba
+            elif t not in table:
                 # en la primera temporada con datos todos parten de 1500; después, un equipo nuevo es un ascendido
                 table[t] = 1500.0 if season == first_season[lg] else 1500.0 - hyper.elo_promoted_gap
+            last_seen[t] = (lg, season)
         rh, ra = table[h], table[a]
         kh, ka = (lg, h), (lg, a)
         out[i] = (

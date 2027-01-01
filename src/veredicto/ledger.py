@@ -6,6 +6,9 @@ Cada ronda es una carpeta `ledger/<id>/` con:
     seal.json                el SHA-256 de cada fichero y un hash encadenado con la ronda anterior
     verdict.json / .md       la puntuación, cuando ya hay resultados
 
+Una ronda de La Quiniela (`kind: "quiniela"`) mezcla Primera y Segunda: cada partido lleva su
+liga y su número en el boleto, y el pleno al 15 va aparte porque no es un 1X2 sino un marcador.
+
 La prueba de que nadie tocó los pronósticos después del partido es doble:
 el hash guardado en `seal.json` y la fecha del commit en GitHub, que es anterior
 al primer partido. Un pronosticador solo puede añadirse a una ronda mientras
@@ -60,12 +63,25 @@ def _read_json(path: Path):
 
 
 def round_dirs(ledger: Path = LEDGER) -> list[Path]:
-    return sorted(p for p in ledger.iterdir() if (p / "round.json").exists()) if ledger.exists() else []
+    """Las rondas, en el orden en que se crearon: así la cadena de hashes no depende del nombre."""
+    if not ledger.exists():
+        return []
+    dirs = [p for p in ledger.iterdir() if (p / "round.json").exists()]
+    return sorted(dirs, key=lambda p: (_read_json(p / "round.json").get("created_at", ""), p.name))
+
+
+def is_quiniela(info: dict) -> bool:
+    return info.get("kind") == "quiniela"
 
 
 # --------------------------------------------------------------------------- sellar
-def create_round(round_id: str, league: str, title: str, fixtures: pd.DataFrame, ledger: Path = LEDGER) -> Path:
-    """Crea la ronda con sus partidos. `fixtures` necesita home, away y kickoff_utc."""
+def create_round(round_id: str, league: str, title: str, fixtures: pd.DataFrame, ledger: Path = LEDGER,
+                 extra: dict | None = None, now: datetime | None = None) -> Path:
+    """Crea la ronda con sus partidos. `fixtures` necesita home, away y kickoff_utc.
+
+    Si `fixtures` trae la columna `n` (posición en el boleto de La Quiniela), cada partido guarda
+    también su liga y su número, y se ordenan por él. `extra` añade campos a la ronda.
+    """
     path = ledger / round_id
     if (path / "round.json").exists():
         raise FileExistsError(f"La ronda {round_id} ya existe: un sello no se reescribe.")
@@ -73,9 +89,14 @@ def create_round(round_id: str, league: str, title: str, fixtures: pd.DataFrame,
         raise ValueError("Todos los partidos necesitan hora de inicio (kickoff_utc) para poder sellar.")
     matches = [{"id": match_id(h, a), "home": h, "away": a, "kickoff_utc": ko}
                for h, a, ko in zip(fixtures.home, fixtures.away, fixtures.kickoff_utc)]
-    matches.sort(key=lambda m: (m["kickoff_utc"], m["home"]))
+    if "n" in fixtures.columns:
+        for m, lg, n in zip(matches, fixtures.league, fixtures.n):
+            m["league"], m["n"] = lg, int(n)
+        matches.sort(key=lambda m: m["n"])
+    else:
+        matches.sort(key=lambda m: (m["kickoff_utc"], m["home"]))
     _write_json(path / "round.json", {"id": round_id, "league": league, "title": title,
-                                      "created_at": _iso(now_utc()), "matches": matches})
+                                      "created_at": _iso(now or now_utc()), "matches": matches, **(extra or {})})
     return path
 
 
@@ -124,7 +145,8 @@ def _reseal(path: Path, ledger: Path, now: datetime) -> None:
     files = {"round.json": sha256_file(path / "round.json")}
     for f in sorted((path / "forecasts").glob("*.json")):
         files[f"forecasts/{f.name}"] = sha256_file(f)
-    previous = [p for p in round_dirs(ledger) if p.name < path.name and (p / "seal.json").exists()]
+    order = round_dirs(ledger)
+    previous = [p for p in order[:order.index(path)] if (p / "seal.json").exists()]
     prev_hash = _read_json(previous[-1] / "seal.json")["chain_hash"] if previous else "0" * 64
     body = json.dumps(files, sort_keys=True) + prev_hash
     _write_json(path / "seal.json", {"files": files, "previous_chain_hash": prev_hash,
@@ -177,14 +199,18 @@ def score_round(round_id: str, matches: pd.DataFrame, ledger: Path = LEDGER) -> 
     info = load_round(round_id, ledger)
     # el mismo cruce se repite cada temporada: solo valen los resultados de la temporada de la ronda
     season = season_of(info["matches"][0]["kickoff_utc"][:10])
-    lg = matches[(matches.league == info["league"]) & (matches.season == season) & matches.hg.notna()]
-    results = {match_id(h, a): (int(x), int(y)) for h, a, x, y in zip(lg.home, lg.away, lg.hg, lg.ag)}
-    done = [m for m in info["matches"] if m["id"] in results]
+    lg = matches[(matches.season == season) & matches.hg.notna()]
+    results = {(l, match_id(h, a)): (int(x), int(y)) for l, h, a, x, y in zip(lg.league, lg.home, lg.away, lg.hg, lg.ag)}
+
+    def key(m):  # en La Quiniela cada partido lleva su liga; en una ronda normal, la de la ronda
+        return (m.get("league", info["league"]), m["id"])
+
+    done = [m for m in info["matches"] if key(m) in results]
     if not done:
         return None
     ids = [m["id"] for m in done]
-    hg = np.array([results[i][0] for i in ids])
-    ag = np.array([results[i][1] for i in ids])
+    hg = np.array([results[key(m)][0] for m in done])
+    ag = np.array([results[key(m)][1] for m in done])
     y = outcome(hg, ag)
     board = []
     for name, fc in info["forecasts"].items():
@@ -211,6 +237,9 @@ def score_round(round_id: str, matches: pd.DataFrame, ledger: Path = LEDGER) -> 
                             "inside": bool(ex[k]["p05"] <= v <= ex[k]["p95"])} for k, v in actual.items()]
     if bands:
         verdict["bands"] = bands
+    if is_quiniela(info):
+        from .quiniela import score_quiniela
+        verdict["quiniela"] = score_quiniela(info, verdict, results)
     path = ledger / round_id
     _write_json(path / "verdict.json", verdict)
     with open(path / "verdict.md", "w", encoding="utf-8", newline="\n") as fh:
@@ -227,6 +256,16 @@ def verdict_markdown(info: dict, verdict: dict) -> str:
                      f"{r['rps']:.4f} | {r['hits']}/{r['n']} |")
     lines += ["", "Menos es mejor en log-loss, Brier y RPS. Con tan pocos partidos el orden es sobre todo azar: "
               "lo que cuenta es la clasificación acumulada.", ""]
+    q = verdict.get("quiniela")
+    if q:
+        lines += ["## La Quiniela: aciertos de la columna de cada uno", "",
+                  "| Pronosticador | Columna | Aciertos | Pleno al 15 | Categoría |", "|---|---|---|---|---|"]
+        for r in q["board"]:
+            pleno = "–" if r.get("pleno_pick") is None else f"{r['pleno_pick']} ({'sí' if r.get('pleno_hit') else 'no'})"
+            lines.append(f"| {r['forecaster']} | {r['column']} | {r['hits']}/{r['n']} | {pleno} | {r['category']} |")
+        if q.get("pleno_result"):
+            lines += ["", f"Pleno al 15: {q['pleno_result']}."]
+        lines.append("")
     for name, rows in (verdict.get("bands") or {}).items():
         inside = sum(r["inside"] for r in rows)
         lines += [f"## Bandas del 90 % de {name}: {inside} de {len(rows)} dentro", "",
@@ -237,12 +276,16 @@ def verdict_markdown(info: dict, verdict: dict) -> str:
     return "\n".join(lines)
 
 
-def cumulative_leaderboard(ledger: Path = LEDGER) -> list[dict]:
-    """Suma todas las rondas puntuadas: media ponderada por nº de partidos."""
+def cumulative_leaderboard(ledger: Path = LEDGER, quiniela: bool = False) -> list[dict]:
+    """Suma todas las rondas puntuadas: media ponderada por nº de partidos.
+
+    Las rondas de La Quiniela repiten partidos de las rondas de liga, así que llevan su propia
+    clasificación (`quiniela=True`) y no entran en la general.
+    """
     acc: dict[str, dict] = {}
     for path in round_dirs(ledger):
         vp = path / "verdict.json"
-        if not vp.exists():
+        if not vp.exists() or is_quiniela(_read_json(path / "round.json")) != quiniela:
             continue
         for r in _read_json(vp)["leaderboard"]:
             a = acc.setdefault(r["forecaster"], {"forecaster": r["forecaster"], "kind": r["kind"], "n": 0,

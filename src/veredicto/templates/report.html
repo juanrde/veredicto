@@ -116,6 +116,26 @@ h1{font-size:clamp(34px,6vw,88px);font-stretch:112%;margin:0 0 14px}
 </section>
 
 <style>
+.qrow{display:grid;grid-template-columns:26px minmax(0,1.2fr) minmax(0,1.3fr) 116px;gap:4px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.qrow .n{color:var(--mute);font-variant-numeric:tabular-nums}.qrow .t{font-weight:600}
+.box{display:flex;gap:5px;justify-content:flex-end}.box i{font-style:normal;font-weight:800;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--axis);border-radius:6px;color:var(--mute)}
+.box i.on{background:var(--ink);color:#0b0b0b;border-color:var(--ink)}.box i.ok2{background:var(--red);border-color:var(--red);color:#0b0b0b}
+@media(max-width:760px){.qrow{grid-template-columns:22px minmax(0,1fr) auto}.qrow .seg{grid-column:1/-1;grid-row:2}.qrow.pl>:nth-child(3){grid-column:2;grid-row:2}.qrow.pl>:nth-child(4){grid-column:3;grid-row:1;white-space:nowrap}}
+</style>
+<section class="band" id="quiniela">
+ <div class="wrap">
+  <h2 id="qT"></h2>
+  <p class="lede" id="qL"></p>
+  <div class="bar"><label for="qF" hidden>Pronosticador</label><select id="qF"></select><div class="key"><span><i style="background:var(--g1)"></i>1</span><span><i style="background:var(--g2)"></i>X</span><span><i style="background:var(--g3)"></i>2</span></div></div>
+  <div class="two"><div id="qM"></div><div>
+   <div id="qB"></div>
+   <h3>Cuánto cuesta llegar a 12</h3>
+   <p class="lede" style="margin-bottom:12px">Probabilidad de que al menos una columna tenga 12 o más aciertos, con las columnas que elige el optimizador.</p>
+   <div class="scroll" id="qC"></div><p class="lede" id="qN" style="margin-top:14px"></p></div></div>
+ </div>
+</section>
+
+<style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 .rng{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) minmax(84px,auto);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
@@ -259,9 +279,9 @@ const nm=t=>D.names[t]||t;
 const num=(x,d=0)=>Number(x).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pc=p=>num(p*100,0)+' %';
 const sg=(x,d)=>(x<0?'−':'+')+num(Math.abs(x),d);
-const FL={base:'Frecuencias históricas',elo:'Elo',forma:'Logit de forma',dixon_coles:'Dixon-Coles',media:'Media de los tres',mercado:'Casas de apuestas',sportradar:'SportRadar (referencia)'};
+const FL={base:'Frecuencias históricas',elo:'Elo',forma:'Logit de forma',dixon_coles:'Dixon-Coles',media:'Media de los tres',mercado:'Casas de apuestas',sportradar:'SportRadar (referencia)',cuant:'Cuant (cuotas recalibradas)',lae:'Los quinielistas'};
 const fl=k=>FL[k]||k;
-const R=D.rounds[D.rounds.length-1];
+const QR=D.rounds.filter(r=>r.kind==='quiniela').pop(),R=D.rounds.filter(r=>r.kind!=='quiniela').pop();
 const V=R.verdict,DC=R.forecasts.dixon_coles,PM=(DC&&DC.extras&&DC.extras.per_match)||{};
 const when=(iso,o)=>new Date(iso).toLocaleString('es-ES',o||{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const tip=$('tip');
@@ -297,6 +317,18 @@ function drawMatches(){const k=$('selF').value,F=R.forecasts[k],other=k==='sport
     <div class="col3"><div class="seg">${seg}</div><div class="alt">${esc(fl(other))}: <b>${q.map(v=>num(v*100,0)).join(' · ')}</b></div></div>
     <div class="res">${r?`${r.hg}-${r.ag}<small>resultado</small>`:'<small>por jugar</small>'}</div></div>`}).join('');bindTips($('matches'))}
 $('selF').addEventListener('change',drawMatches);drawMatches();
+
+// ---------- quiniela
+if(QR){const F=QR.forecasts,ks=['cuant','media','dixon_coles','elo','forma','mercado','lae','base'].filter(k=>F[k]),q=QR.verdict,qq=q&&q.quiniela,out={};if(q)q.results.forEach(r=>out[r.id]=r);
+ $('qT').textContent=QR.title;$('qL').textContent=`14 partidos de Primera y Segunda más el pleno al 15 (goles de cada equipo; M es 3 o más), sellados el ${when(QR.seal.sealed_at)}.`;
+ $('qF').innerHTML=ks.map(k=>`<option value="${k}">${esc(fl(k))}</option>`).join('');
+ const box=(a,on,r)=>`<div class="box">${a.map(x=>`<i class="${x===on?(r&&r===x?'ok2':'on'):''}">${x}</i>`).join('')}</div>`;
+ const dr=()=>{const f=F[$('qF').value],e=f.extras.quiniela;$('qM').innerHTML=QR.matches.map((m,i)=>{const p=f.probs[m.id],r=out[m.id];return `<div class="qrow"><span class="n">${m.n}</span><span class="t">${esc(nm(m.home))} – ${esc(nm(m.away))}${r?` <span style="color:var(--mute)">${r.hg}-${r.ag}</span>`:''}</span><div class="seg">${p.map((v,j)=>`<span class="${['o1','ox','o2'][j]}" style="flex:${v}">${v>=.14?num(v*100):''}</span>`).join('')}</div>${box(['1','X','2'],e.column[i],r&&r.outcome)}</div>`}).join('')+(e.pleno15?`<div class="qrow pl"><span class="n">15</span><span class="t">${esc(nm(QR.pleno15.home))} – ${esc(nm(QR.pleno15.away))}</span><span style="color:var(--mute);font-size:14px">pleno al 15 · ${pc(e.pleno15.p_pick)}</span><div style="text-align:right;font-weight:800;font-size:20px">${e.pleno15.pick}</div></div>`:'')+`<p class="lede" style="margin-top:14px">Aciertos esperados con esta columna: ${num(e.hits.expected,1)} de 14.</p>`};
+ $('qF').addEventListener('change',dr);dr();
+ if(qq)$('qB').innerHTML=`<h3>Aciertos</h3><div class="scroll"><table class="lb" style="margin-bottom:28px"><thead><tr><th>#</th><th>Pronosticador</th><th>Aciertos</th></tr></thead><tbody>${qq.board.map((r,i)=>`<tr><td class="pos">${i+1}</td><td>${esc(fl(r.forecaster))}</td><td>${r.hits}/${r.n}</td></tr>`).join('')}</tbody></table></div>`;
+ const C=F.cuant&&F.cuant.extras.cobertura,bt=D.cobertura_bt;if(C){$('qC').innerHTML=`<table class="lb"><thead><tr><th>Columnas</th><th style="text-align:right">Coste</th><th>Hoy</th>${bt?'<th>Pasó en el histórico</th>':''}</tr></thead><tbody>`+[1,2,8,32,100,300,1000].map(n=>`<tr><td style="text-align:right">${num(n)}</td><td style="text-align:right">${num(n*.75,2)} €</td><td>${num(C.p12[n-1]*100,1)} %</td>${bt?`<td>${num(bt.hitos[n].real*100,1)} %</td>`:''}</tr>`).join('')+'</tbody></table>';
+  $('qN').textContent=(bt?`Histórico: ${bt.n} boletos simulados con partidos reales de 2019-20 a 2025-26. `:'')+'Doce aciertos suelen pagar poco: 12,76 € por apuesta en la jornada 14. A premios va el 55 % de lo recaudado, así que de media se pierde dinero.'+(qq&&qq.cobertura?` Resultado: la mejor de las ${num(C.columnas.length)} columnas acertó ${qq.cobertura.mejor}.`:'')}}
+else $('quiniela').hidden=true;
 
 // ---------- clasificación y bandas
 function boardTable(rows,withRounds){return `<div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Pronosticador</th><th>Log-loss</th><th>Brier</th><th>RPS</th><th>Aciertos</th>${withRounds?'<th>Partidos</th>':''}</tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="pos">${i+1}</td><td>${esc(fl(r.forecaster))}</td><td>${num(r.log_loss,3)}</td><td>${num(r.brier,3)}</td><td>${num(r.rps,3)}</td><td>${r.hits}/${r.n}</td>${withRounds?`<td>${r.n}</td>`:''}</tr>`).join('')}</tbody></table></div>`}

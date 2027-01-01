@@ -49,8 +49,13 @@ class DixonColes:
         self.cov = None  # covarianza aproximada de (mu, home, att, dfn), para simular con incertidumbre
 
     # ------------------------------------------------------------------ ajuste
-    def fit(self, df: pd.DataFrame, asof, warm: "DixonColes | None" = None, with_cov: bool = False) -> "DixonColes":
-        """Ajusta con los partidos jugados de UNA liga anteriores a `asof`."""
+    def fit(self, df: pd.DataFrame, asof, warm: "DixonColes | None" = None, with_cov: bool = False,
+            relegated=frozenset()) -> "DixonColes":
+        """Ajusta con los partidos jugados de UNA liga anteriores a `asof`.
+
+        `relegated`: equipos que la temporada pasada jugaron en la liga de arriba. Solo importa en
+        una segunda división: si son nuevos aquí, parten de +dc_relegated en vez de -dc_promoted.
+        """
         hp = self.hyper
         asof = pd.Timestamp(asof)
         d = df[(df.date < asof) & (df.date >= asof - pd.Timedelta(days=hp.dc_window_days)) & df.hg.notna()]
@@ -67,7 +72,8 @@ class DixonColes:
         season_start = pd.Timestamp(year=season_of(asof), month=7, day=1)
         before = d[d.date < season_start]
         veterans = set(before.home) | set(before.away)
-        prior = np.array([0.0 if t in veterans else -hp.dc_promoted for t in self.teams])
+        prior = np.array([0.0 if t in veterans else (hp.dc_relegated if t in relegated else -hp.dc_promoted)
+                          for t in self.teams])
 
         theta0 = np.zeros(2 + 2 * n)
         theta0[0] = np.log(max((w * (x + y)).sum() / (2 * w.sum()), 0.1))

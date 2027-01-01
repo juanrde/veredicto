@@ -23,7 +23,7 @@ class LogitForecaster:
     def __init__(self, name: str):
         self.name = name
         self.features = MODEL_FEATURES[name]
-        self.pipe = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, max_iter=500))
+        self.pipe = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500))
 
     def fit(self, X: pd.DataFrame, y: np.ndarray) -> "LogitForecaster":
         self.pipe.fit(X[self.features].values, y)

@@ -112,6 +112,31 @@ Bandas del 90 % del modelo de goles para la jornada: **21–39 goles** en total,
 Diez partidos son muy poca muestra: en una sola jornada el orden entre pronosticadores es sobre todo azar.
 La respuesta sale de acumular jornadas, y por eso el libro encadena una ronda con la siguiente.
 
+## La Quiniela
+
+14 partidos de Primera y Segunda a 1, X o 2, más el pleno al 15. Mismo método: se sella antes y se puntúa después.
+
+```
+python run.py quiniela quinielas/2027-01-03_j33.json   # modelos propios, mercado y quinielistas
+python run.py cuant 2027-01-03_quiniela_j33            # modelo de cuotas + 1.000 columnas (necesita g++)
+```
+
+- **Segunda** (`reports/backtest_sp2.json`): 3.234 partidos; media 1,0543 de log-loss, mercado 1,0410, frecuencias 1,0728.
+- **Cuant** (`scripts/laboratorio_cuant.py`): once formas de usar las cuotas, probadas en 5.865 partidos españoles. Cuotas normales 1,0089; la elegida 1,0078; boosting 1,0092. Todas rondan los 7 aciertos de 14: ese es el techo de una sola columna. El laboratorio prueba también variantes con Elo y forma algo mejores (1,0073), descartadas porque ese Elo no está actualizado en la fuente.
+- **Cobertura** (`cpp/cobertura.cpp`): elige columnas para maximizar la probabilidad de que alguna llegue a 12. En 224 boletos simulados con partidos reales:
+
+| Columnas | Coste | Prometido | Pasó |
+|---|---|---|---|
+| 1 | 0.75 € | 0,6 % | 1,3 % |
+| 2 | 1.50 € | 1,0 % | 1,3 % |
+| 8 | 6 € | 2,7 % | 3,1 % |
+| 32 | 24 € | 6,9 % | 8,9 % |
+| 100 | 75 € | 13,9 % | 14,7 % |
+| 300 | 225 € | 25,4 % | 24,6 % |
+| 1000 | 750 € | 44,8 % | 47,3 % |
+
+Cubrir más no hace rentable el juego: a premios va el 55 % de lo recaudado.
+
 ## Cómo usarlo
 
 Con PyCharm: abre la carpeta, deja que cree el entorno virtual con `requirements.txt` y usa las

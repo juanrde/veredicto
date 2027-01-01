@@ -1,0 +1,128 @@
+{
+ "league": "SP2",
+ "validation_seasons": [
+  2015,
+  2016,
+  2017,
+  2018
+ ],
+ "chosen": {
+  "elo_k": 15.0,
+  "elo_home": 40.0,
+  "elo_promoted_gap": 100.0,
+  "elo_relegated_gap": 50.0,
+  "dc_xi": 0.002,
+  "dc_ridge": 8.0,
+  "dc_promoted": 0.1,
+  "dc_relegated": 0.2,
+  "dc_window_days": 1280,
+  "form_short": 5,
+  "form_long": 10
+ },
+ "trace": [
+  {
+   "param": "elo_relegated_gap",
+   "tried": [
+    {
+     "value": 0.0,
+     "log_loss": 1.0437199699513526
+    },
+    {
+     "value": 50.0,
+     "log_loss": 1.0435243694642466
+    },
+    {
+     "value": 100.0,
+     "log_loss": 1.0439052580575683
+    },
+    {
+     "value": 150.0,
+     "log_loss": 1.0445580307598799
+    }
+   ],
+   "chosen": 50.0
+  },
+  {
+   "param": "dc_ridge",
+   "tried": [
+    {
+     "value": 2.0,
+     "log_loss": 1.0469371810914045
+    },
+    {
+     "value": 4.0,
+     "log_loss": 1.045509541972289
+    },
+    {
+     "value": 8.0,
+     "log_loss": 1.045007557731937
+    },
+    {
+     "value": 12.0,
+     "log_loss": 1.0453946145871837
+    },
+    {
+     "value": 16.0,
+     "log_loss": 1.0460184959650456
+    }
+   ],
+   "chosen": 8.0
+  },
+  {
+   "param": "dc_promoted",
+   "tried": [
+    {
+     "value": 0.0,
+     "log_loss": 1.044948877001731
+    },
+    {
+     "value": 0.1,
+     "log_loss": 1.0443902877868498
+    },
+    {
+     "value": 0.2,
+     "log_loss": 1.045007557731937
+    },
+    {
+     "value": 0.3,
+     "log_loss": 1.046791305169615
+    }
+   ],
+   "chosen": 0.1
+  },
+  {
+   "param": "dc_relegated",
+   "tried": [
+    {
+     "value": 0.0,
+     "log_loss": 1.0455699918767327
+    },
+    {
+     "value": 0.1,
+     "log_loss": 1.0446723375040368
+    },
+    {
+     "value": 0.2,
+     "log_loss": 1.0443902877868498
+    },
+    {
+     "value": 0.3,
+     "log_loss": 1.0447220651973868
+    },
+    {
+     "value": 0.4,
+     "log_loss": 1.0456552265272208
+    }
+   ],
+   "chosen": 0.2
+  }
+ ],
+ "frozen_start": {
+  "dc_loss": 1.0469371810914045,
+  "elo_loss": 1.0435243694642466
+ },
+ "final": {
+  "dc_loss": 1.0443902877868498,
+  "elo_loss": 1.0435243694642466
+ }
+}

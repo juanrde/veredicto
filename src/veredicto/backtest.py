@@ -15,8 +15,8 @@ import numpy as np
 import pandas as pd
 
 from . import scoring
-from .config import HYPER, LEAGUES, TEST_SEASONS, TRAIN_LOOKBACK_SEASONS, VALIDATION_SEASONS, Hyper
-from .data import outcome
+from .config import ALL_LEAGUES, HYPER, TEST_SEASONS, TRAIN_LOOKBACK_SEASONS, VALIDATION_SEASONS, Hyper
+from .data import outcome, relegated_teams, season_of
 from .models.dixon_coles import DixonColes
 from .models.features import FEATURE_LABELS, build_features
 from .models.logit import LogitForecaster
@@ -56,28 +56,37 @@ def logit_and_base_predictions(df: pd.DataFrame, feats: pd.DataFrame, seasons, w
     return out, importance
 
 
-def dixon_coles_predictions(df: pd.DataFrame, seasons, hyper: Hyper = HYPER) -> np.ndarray:
+def dixon_coles_predictions(df: pd.DataFrame, seasons, hyper: Hyper = HYPER, leagues=None) -> np.ndarray:
     out = np.full((len(df), 3), np.nan)
     pos = {idx: i for i, idx in enumerate(df.index)}
-    for lg in df.league.unique():
+    for lg in (leagues if leagues is not None else df.league.unique()):
         league = df[df.league == lg]
         todo = league[league.season.isin(seasons)]
         model, last_fit = None, None
         for date, block in todo.groupby("date", sort=True):
             if last_fit is None or (date - last_fit).days >= REFIT_EVERY_DAYS:
-                model = DixonColes(hyper).fit(league, asof=date, warm=model)
+                model = DixonColes(hyper).fit(league, asof=date, warm=model,
+                                              relegated=relegated_teams(df, lg, season_of(date)))
                 last_fit = date
             for idx, h, a in zip(block.index, block.home, block.away):
                 out[pos[idx]] = model.predict(h, a)
     return out
 
 
-def predict_all(df: pd.DataFrame, seasons, hyper: Hyper = HYPER, with_importance=False):
-    """DataFrame con una fila por partido y las probabilidades de cada modelo."""
+def predict_all(df: pd.DataFrame, seasons, hyper: Hyper = HYPER, with_importance=False, only: str | None = None):
+    """DataFrame con una fila por partido y las probabilidades de cada modelo.
+
+    `only`: evalúa una sola liga (p. ej. "SP2"). El Elo y los descendidos se calculan con todo
+    `df` (hace falta la liga de arriba), pero los modelos logísticos se entrenan solo con esa liga.
+    """
     df = df.sort_values(["date", "league", "home"]).reset_index(drop=True)
     feats = build_features(df, hyper)
+    dc = dixon_coles_predictions(df, seasons, hyper, leagues=[only] if only else None)
+    if only:
+        keep = (df.league == only).values
+        df, feats, dc = df[keep].reset_index(drop=True), feats[keep].reset_index(drop=True), dc[keep]
     preds, importance = logit_and_base_predictions(df, feats, seasons, with_importance)
-    preds["dixon_coles"] = dixon_coles_predictions(df, seasons, hyper)
+    preds["dixon_coles"] = dc
     preds["media"] = np.mean([preds[m] for m in COMPONENTS], axis=0)
     odds = df[["odds_h", "odds_d", "odds_a"]].values
     preds["mercado"] = scoring.devig(odds)
@@ -95,7 +104,7 @@ def evaluate(preds: pd.DataFrame, importance=None) -> dict:
     res = {
         "n_matches": int(len(preds)),
         "seasons": sorted(int(s) for s in preds.season.unique()),
-        "leagues": {lg: LEAGUES[lg] for lg in sorted(preds.league.unique())},
+        "leagues": {lg: ALL_LEAGUES[lg] for lg in sorted(preds.league.unique())},
         "labels": LABELS,
         "outcome_freq": [float(v) for v in np.bincount(y, minlength=3) / len(y)],
         "overall": {m: scoring.summary(P[m], y) for m in MODELS},
@@ -124,8 +133,8 @@ def evaluate(preds: pd.DataFrame, importance=None) -> dict:
     return res
 
 
-def run(df: pd.DataFrame, seasons=TEST_SEASONS, hyper: Hyper = HYPER):
-    preds, importance = predict_all(df, seasons, hyper, with_importance=True)
+def run(df: pd.DataFrame, seasons=TEST_SEASONS, hyper: Hyper = HYPER, only: str | None = None):
+    preds, importance = predict_all(df, seasons, hyper, with_importance=True, only=only)
     result = evaluate(preds, importance)
     result["hyper"] = asdict(hyper)
     return preds, result
@@ -172,3 +181,47 @@ def tune(df: pd.DataFrame, seasons=VALIDATION_SEASONS, base: Hyper = HYPER, log=
         trace.append({"param": name, "tried": scores, "chosen": chosen})
         log(f"-> {name} = {chosen}")
     return {"validation_seasons": list(seasons), "chosen": asdict(best), "trace": trace}
+
+
+def tune_tier(df: pd.DataFrame, league: str, seasons=VALIDATION_SEASONS, base: Hyper = HYPER, log=print) -> dict:
+    """Lo mismo que `tune`, para una segunda división y solo con lo que allí cambia.
+
+    `df` debe traer la segunda y su liga de arriba. Se parte de los valores congelados de las
+    grandes ligas y se prueban el trato a los descendidos y cuánto encoger el modelo de goles.
+    """
+    df = df.sort_values(["date", "league", "home"]).reset_index(drop=True)
+    keep = (df.league == league).values
+    sub = df[keep].reset_index(drop=True)
+    y_all = outcome(df.hg.fillna(0), df.ag.fillna(0))
+    scored = keep & (df.season.isin(seasons) & df.hg.notna()).values
+    scored_sub = (sub.season.isin(seasons) & sub.hg.notna()).values
+
+    def elo_loss(h: Hyper) -> float:
+        feats = build_features(df, h)[keep].reset_index(drop=True)
+        preds, _ = logit_and_base_predictions(sub, feats, seasons)
+        return float(scoring.log_loss_each(preds["elo"][scored_sub], y_all[keep][scored_sub]).mean())
+
+    def dc_loss(h: Hyper) -> float:
+        P = dixon_coles_predictions(df, seasons, h, leagues=[league])
+        return float(scoring.log_loss_each(P[scored], y_all[scored]).mean())
+
+    grid = [
+        ("elo_relegated_gap", [0.0, 50.0, 100.0, 150.0], elo_loss),
+        ("dc_ridge", [2.0, 4.0, 8.0, 12.0, 16.0], dc_loss),
+        ("dc_promoted", [0.0, 0.1, 0.2, 0.3], dc_loss),
+        ("dc_relegated", [0.0, 0.1, 0.2, 0.3, 0.4], dc_loss),
+    ]
+    best, trace = base, []
+    for name, values, loss_fn in grid:
+        scores = []
+        for v in values:
+            loss = loss_fn(replace(best, **{name: v}))
+            scores.append({"value": v, "log_loss": loss})
+            log(f"  {name}={v:<7} log-loss {loss:.5f}")
+        chosen = min(scores, key=lambda r: r["log_loss"])["value"]
+        best = replace(best, **{name: chosen})
+        trace.append({"param": name, "tried": scores, "chosen": chosen})
+        log(f"-> {name} = {chosen}")
+    return {"league": league, "validation_seasons": list(seasons), "chosen": asdict(best), "trace": trace,
+            "frozen_start": {"dc_loss": dc_loss(base), "elo_loss": elo_loss(base)},
+            "final": {"dc_loss": dc_loss(best), "elo_loss": elo_loss(best)}}

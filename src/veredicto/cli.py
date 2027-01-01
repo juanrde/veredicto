@@ -5,6 +5,8 @@
     tune       elige hiperparámetros en las temporadas de validación (lento)
     backtest   prueba histórica contra las casas de apuestas
     seal       sella los pronósticos de los próximos partidos
+    quiniela   sella una jornada de La Quiniela a partir de su boleto (quinielas/*.json)
+    cuant      añade a la quiniela el modelo de cuotas y las columnas optimizadas en C++
     prompt     escribe el encargo para que un LLM (Astra, Claude...) pronostique la ronda
     add        añade a una ronda el pronóstico de un LLM o de una persona
     verify     comprueba que ningún pronóstico sellado ha sido modificado
@@ -22,7 +24,7 @@ import pandas as pd
 
 from . import backtest as bt
 from . import data, ledger
-from .config import DATA, HYPER, LEAGUES, LEDGER, REPORTS, display
+from .config import ALL_LEAGUES, DATA, HYPER, LEAGUES, LEDGER, REPORTS, SECOND_TIERS, UPPER, display, hyper_for
 
 
 def _save_json(path: Path, obj) -> None:
@@ -50,18 +52,35 @@ def cmd_result(args) -> None:
     print(f"apuntado: {args.home} {args.hg}-{args.ag} {args.away} ({args.date})")
 
 
+def _tier_matches(league: str) -> pd.DataFrame:
+    """Partidos jugados de una segunda división y de su liga de arriba."""
+    df = data.played(data.load_matches(ALL_LEAGUES))
+    return df[df.league.isin([league, UPPER[league]])]
+
+
 def cmd_tune(args) -> None:
+    if args.league:
+        res = bt.tune_tier(_tier_matches(args.league), args.league)
+        _save_json(REPORTS / f"tuning_{args.league.lower()}.json", res)
+        print("Elegidos:", {k: res["chosen"][k] for k in ("elo_relegated_gap", "dc_ridge", "dc_promoted", "dc_relegated")},
+              "\nCópialos a HYPER_BY_LEAGUE en src/veredicto/config.py si cambian.")
+        return
     res = bt.tune(data.played(data.load_matches()))
     _save_json(REPORTS / "tuning.json", res)
     print("Elegidos:", res["chosen"], "\nCópialos a src/veredicto/config.py (clase Hyper) si cambian.")
 
 
 def cmd_backtest(args) -> None:
-    preds, res = bt.run(data.played(data.load_matches()))
-    _save_json(REPORTS / "backtest.json", res)
+    if args.league:
+        preds, res = bt.run(_tier_matches(args.league), hyper=hyper_for(args.league), only=args.league)
+        suffix = f"_{args.league.lower()}"
+    else:
+        preds, res = bt.run(data.played(data.load_matches()))
+        suffix = ""
+    _save_json(REPORTS / f"backtest{suffix}.json", res)
     num = preds.select_dtypes("number").columns
     preds.assign(**{c: preds[c].round(4) for c in num}).to_csv(
-        REPORTS / "backtest_predicciones.csv.gz", index=False, compression="gzip")
+        REPORTS / f"backtest{suffix}_predicciones.csv.gz", index=False, compression="gzip")
     print(f"{res['n_matches']} partidos, temporadas {res['seasons'][0]}-{res['seasons'][-1] + 1}")
     print(f"{'modelo':<24}{'log-loss':>9}{'Brier':>8}{'RPS':>8}{'acierto':>9}")
     for m, v in sorted(res["overall"].items(), key=lambda kv: kv[1]["log_loss"]):
@@ -95,6 +114,36 @@ def cmd_seal(args) -> None:
         p = forecasts["media"]["probs"][m["id"]]
         print(f"  {m['kickoff_utc']}  {display(m['home']):>14} - {display(m['away']):<14} {p[0]:5.0%} {p[1]:5.0%} {p[2]:5.0%}")
     print("Haz commit y push ANTES del primer partido: la fecha del commit es la prueba.")
+
+
+def cmd_quiniela(args) -> None:
+    from . import quiniela
+    round_id = quiniela.seal(args.boleto)
+    info = ledger.load_round(round_id)
+    F = info["forecasts"]
+    refs = [k for k in ("mercado", "lae") if k in F]
+    print(f"Sellada {info['title']} ({round_id}): 14 partidos + pleno al 15, {len(F)} pronosticadores.")
+    print(f"{'':>3} {'partido':<32}{'media 1 / X / 2':>19}  signo" + "".join(f"{k:>14}" for k in refs))
+    col = F["media"]["extras"]["quiniela"]["column"]
+    for m, sign in zip(info["matches"], col):
+        p = F["media"]["probs"][m["id"]]
+        line = f"{m['n']:>3} {display(m['home']) + ' - ' + display(m['away']):<32}{p[0]:6.0%}{p[1]:6.0%}{p[2]:6.0%}  {sign:^5}"
+        print(line + "".join("{:>14}".format("/".join(f"{v * 100:.0f}" for v in F[k]["probs"][m["id"]])) for k in refs))
+    pl, q = info["pleno15"], F["media"]["extras"]["quiniela"]
+    print(f" 15 {display(pl['home']) + ' - ' + display(pl['away']):<32}pleno al 15: {q['pleno15']['pick']} ({q['pleno15']['p_pick']:.0%})")
+    h = q["hits"]
+    print(f"Columna de la media: {col} · aciertos esperados {h['expected']:.1f} de 14 · "
+          f"10 o más: {h['p_10_or_more']:.1%} · los 14: 1 entre {1 / h['p_all']:,.0f}".replace(",", "."))
+    print("Haz commit y push ANTES del primer partido: la fecha del commit es la prueba.")
+
+
+def cmd_cuant(args) -> None:
+    from . import quiniela
+    cov = quiniela.add_cuant(args.round, args.columnas)
+    print(f"Sellado cuant en {args.round} con {len(cov['columnas'])} columnas. Probabilidad de que alguna llegue a 12:")
+    for n in (1, 2, 8, 32, 100, 300, 1000):
+        if n <= len(cov["p12"]):
+            print(f"  {n:>5} columnas ({n * quiniela.PRICE:.2f} €): {cov['p12'][n - 1]:.1%}")
 
 
 def cmd_prompt(args) -> None:
@@ -132,7 +181,7 @@ def cmd_verify(args) -> None:
 
 
 def cmd_score(args) -> None:
-    df = data.load_matches()
+    df = data.load_matches(ALL_LEAGUES)   # con Segunda: hace falta para las rondas de La Quiniela
     any_scored = False
     for path in ledger.round_dirs():
         verdict = ledger.score_round(path.name, df)
@@ -144,6 +193,8 @@ def cmd_score(args) -> None:
         print(f"\n{path.name} · {state}")
         for k, r in enumerate(verdict["leaderboard"], 1):
             print(f"  {k}. {r['forecaster']:<14} log-loss {r['log_loss']:.4f}  Brier {r['brier']:.4f}  aciertos {r['hits']}/{r['n']}")
+        for r in (verdict.get("quiniela") or {}).get("board", []):
+            print(f"     quiniela · {r['forecaster']:<12} {r['column']}  {r['hits']}/{r['n']}  {r['category']}")
     if any_scored:
         board = ledger.cumulative_leaderboard()
         _save_json(LEDGER / "leaderboard.json", board)
@@ -166,11 +217,17 @@ def main(argv=None) -> None:
     for name, typ in (("league", str), ("date", str), ("home", str), ("away", str), ("hg", int), ("ag", int)):
         p.add_argument(name, type=typ)
     p.set_defaults(fn=cmd_result)
-    sub.add_parser("tune").set_defaults(fn=cmd_tune)
-    sub.add_parser("backtest").set_defaults(fn=cmd_backtest)
+    for name, fn in (("tune", cmd_tune), ("backtest", cmd_backtest)):
+        p = sub.add_parser(name)
+        p.add_argument("--league", choices=list(SECOND_TIERS), help="segunda división (por defecto, las cinco grandes ligas)")
+        p.set_defaults(fn=fn)
     p = sub.add_parser("seal")
     p.add_argument("--league", default="SP1", choices=list(LEAGUES)); p.add_argument("--days", type=int, default=7)
     p.add_argument("--id"); p.add_argument("--title"); p.set_defaults(fn=cmd_seal)
+    p = sub.add_parser("quiniela"); p.add_argument("boleto", help="fichero del boleto, p. ej. quinielas/2027-01-03_j33.json")
+    p.set_defaults(fn=cmd_quiniela)
+    p = sub.add_parser("cuant"); p.add_argument("round"); p.add_argument("--columnas", type=int, default=1000)
+    p.set_defaults(fn=cmd_cuant)
     p = sub.add_parser("prompt"); p.add_argument("round"); p.set_defaults(fn=cmd_prompt)
     p = sub.add_parser("add")
     p.add_argument("round"); p.add_argument("file"); p.add_argument("--name", required=True)

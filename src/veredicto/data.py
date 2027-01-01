@@ -9,6 +9,9 @@ Fuentes, de menor a mayor prioridad cuando un partido aparece en varias:
     1. data/historico_top5.csv.gz        foto del dataset abierto de xgabora (resultados + cuotas)
     2. data/fd/*.csv                     descargas de football-data.co.uk (`veredicto update`)
     3. data/laliga_2026-27_resultados.csv  resultados recopilados y verificados a mano
+
+La Segunda División (data/historico_sp2.csv.gz y data/segunda_2026-27_resultados.csv) solo se
+carga si se pide con `load_matches(leagues=ALL_LEAGUES)`: la usa La Quiniela y nada más.
 """
 from __future__ import annotations
 
@@ -19,7 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .config import DATA, LEAGUES
+from .config import ALL_LEAGUES, DATA, LEAGUES, UPPER
 
 CANON = ["league", "date", "home", "away", "hg", "ag", "odds_h", "odds_d", "odds_a"]
 FD_URL = "https://www.football-data.co.uk/mmz4281/{season}/{div}.csv"
@@ -57,7 +60,7 @@ def _canon(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def parse_football_data(source) -> pd.DataFrame:
+def parse_football_data(source, leagues=LEAGUES) -> pd.DataFrame:
     """Convierte un CSV de football-data.co.uk (temporada o fixtures.csv) al formato canónico.
 
     Cuotas: se usa la media del mercado (AvgH/AvgD/AvgA) y, si falta, Bet365.
@@ -74,7 +77,7 @@ def parse_football_data(source) -> pd.DataFrame:
         text = raw.decode("latin-1")
     df = pd.read_csv(io.StringIO(text))
     df = df.dropna(subset=["HomeTeam", "AwayTeam"])
-    df = df[df["Div"].isin(LEAGUES)]
+    df = df[df["Div"].isin(leagues)]
     out = pd.DataFrame({
         "league": df["Div"],
         "date": pd.to_datetime(df["Date"], dayfirst=True, format="mixed"),
@@ -97,7 +100,7 @@ def parse_football_data(source) -> pd.DataFrame:
     return _canon(out)
 
 
-def download_football_data(seasons: list[int], leagues=tuple(LEAGUES), timeout=30) -> list[Path]:
+def download_football_data(seasons: list[int], leagues=tuple(ALL_LEAGUES), timeout=30) -> list[Path]:
     """Descarga las temporadas pedidas y el fichero de próximos partidos a data/fd/."""
     out_dir = DATA / "fd"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -116,20 +119,25 @@ def download_football_data(seasons: list[int], leagues=tuple(LEAGUES), timeout=3
     return written
 
 
-def load_matches() -> pd.DataFrame:
-    """Todos los partidos conocidos (jugados o no), sin duplicados, ordenados por fecha."""
+def load_matches(leagues=LEAGUES) -> pd.DataFrame:
+    """Todos los partidos conocidos (jugados o no), sin duplicados, ordenados por fecha.
+
+    Por defecto, solo las cinco grandes ligas. Con `leagues=ALL_LEAGUES` se añade la Segunda.
+    """
+    leagues = set(leagues)
     frames = []  # en orden de prioridad creciente
     for path in sorted(DATA.glob("*_calendario.csv")):
         cal = pd.read_csv(path)
         cal["source"] = "calendario"
         frames.append(_canon(cal))
-    snap = pd.read_csv(DATA / "historico_top5.csv.gz")
-    snap["source"] = "xgabora"
-    frames.append(_canon(snap))
+    for path in sorted(DATA.glob("historico_*.csv.gz")):
+        snap = pd.read_csv(path)
+        snap["source"] = "xgabora"
+        frames.append(_canon(snap))
     fd_dir = DATA / "fd"
     if fd_dir.exists():
         for path in sorted(fd_dir.glob("*.csv")):
-            fd = parse_football_data(path)
+            fd = parse_football_data(path, leagues)
             fd["source"] = "football-data.co.uk"
             frames.append(fd)
     for path in sorted(DATA.glob("*_resultados.csv")):
@@ -138,6 +146,7 @@ def load_matches() -> pd.DataFrame:
             manual["source"] = "manual"
         frames.append(_canon(manual))
     df = pd.concat(frames, ignore_index=True)
+    df = df[df.league.isin(leagues)]
     for c in ("round", "kickoff_utc"):
         if c not in df:
             df[c] = np.nan
@@ -159,6 +168,15 @@ def fixtures(df: pd.DataFrame, league: str, start, end) -> pd.DataFrame:
     """Partidos sin jugar de una liga entre dos fechas (ambas incluidas)."""
     sel = (df.league == league) & df.hg.isna() & (df.date >= pd.Timestamp(start)) & (df.date <= pd.Timestamp(end))
     return df[sel].sort_values(["date", "kickoff_utc", "home"]).copy()
+
+
+def relegated_teams(df: pd.DataFrame, league: str, season: int) -> frozenset:
+    """Equipos que la temporada anterior jugaron en la liga de arriba de `league` (vacío si no tiene)."""
+    upper = UPPER.get(league)
+    if upper is None:
+        return frozenset()
+    prev = df[(df.league == upper) & (df.season == season - 1)]
+    return frozenset(prev.home) | frozenset(prev.away)
 
 
 def outcome(hg, ag) -> np.ndarray:

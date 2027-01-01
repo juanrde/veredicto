@@ -15,10 +15,15 @@ INK, MUTED, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 SERIES = {"media": "#257de0", "mercado": "#f47230"}
 
 
+def _json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
 def collect() -> dict:
     rounds = [ledger.load_round(p.name) for p in ledger.round_dirs()]
     backtest_path = REPORTS / "backtest.json"
     teams = {t for r in rounds for m in r["matches"] for t in (m["home"], m["away"])}
+    teams |= {r["pleno15"][k] for r in rounds if ledger.is_quiniela(r) for k in ("home", "away")}
     for r in rounds:
         season = ((r["forecasts"].get("dixon_coles") or {}).get("extras") or {}).get("season") or []
         teams |= {row["team"] for row in season}
@@ -28,6 +33,7 @@ def collect() -> dict:
         "names": {t: DISPLAY.get(t, t) for t in sorted(teams)},
         "verify": ledger.verify(),
         "leaderboard": ledger.cumulative_leaderboard(),
+        "cobertura_bt": _json(REPORTS / "cobertura_backtest.json"),
         "backtest": json.loads(backtest_path.read_text(encoding="utf-8")) if backtest_path.exists() else None,
     }
 

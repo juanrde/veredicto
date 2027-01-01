@@ -1,0 +1,170 @@
+{
+ "extras": {
+  "elo": {
+   "Alaves": 1481.6,
+   "Almeria": 1577.3,
+   "Ath Bilbao": 1545.3,
+   "Ath Madrid": 1670.1,
+   "Barcelona": 1847.8,
+   "Betis": 1590.4,
+   "Burgos": 1534.6,
+   "Castellon": 1630.5,
+   "Celta": 1480.3,
+   "Elche": 1410.4,
+   "Espanol": 1463.3,
+   "Getafe": 1434.5,
+   "Girona": 1556.8,
+   "Granada": 1494.7,
+   "La Coruna": 1394.6,
+   "Las Palmas": 1528.7,
+   "Levante": 1426.8,
+   "Malaga": 1311.0,
+   "Osasuna": 1444.3,
+   "Oviedo": 1515.1,
+   "Real Madrid": 1779.1,
+   "Sabadell": 1440.1,
+   "Santander": 1384.6,
+   "Sevilla": 1496.4,
+   "Sociedad": 1489.8,
+   "Tenerife": 1435.2,
+   "Valencia": 1486.5,
+   "Valladolid": 1477.0,
+   "Vallecano": 1480.2,
+   "Villarreal": 1621.1
+  },
+  "quiniela": {
+   "column": "21111221111112",
+   "hits": {
+    "dist": [
+     4.8e-05,
+     0.000752,
+     0.005304,
+     0.022419,
+     0.063693,
+     0.128994,
+     0.1924,
+     0.214984,
+     0.18102,
+     0.114389,
+     0.053433,
+     0.0179,
+     0.004067,
+     0.000561,
+     3.6e-05
+    ],
+    "expected": 6.903,
+    "p_10_or_more": 0.076,
+    "p_all": 3.551e-05
+   },
+   "hits_if_market_right": {
+    "dist": [
+     2.2e-05,
+     0.000429,
+     0.00349,
+     0.016477,
+     0.051315,
+     0.112606,
+     0.180642,
+     0.216042,
+     0.194082,
+     0.130567,
+     0.064835,
+     0.023065,
+     0.005561,
+     0.000814,
+     5.5e-05
+    ],
+    "expected": 7.129,
+    "p_10_or_more": 0.09433,
+    "p_all": 5.453e-05
+   },
+   "most_open": [
+    2,
+    12,
+    14,
+    6
+   ],
+   "pleno_1x2": [
+    0.090771,
+    0.201981,
+    0.707248
+   ]
+  }
+ },
+ "forecaster": "elo",
+ "kind": "modelo",
+ "note": "Regresión logística sobre la diferencia de Elo",
+ "probs": {
+  "Betis__Alaves": [
+   0.557863,
+   0.251216,
+   0.19092
+  ],
+  "Celta__La Coruna": [
+   0.531513,
+   0.257933,
+   0.210554
+  ],
+  "Girona__Sabadell": [
+   0.574418,
+   0.269057,
+   0.156525
+  ],
+  "Granada__Almeria": [
+   0.352255,
+   0.313326,
+   0.334419
+  ],
+  "Las Palmas__Tenerife": [
+   0.549529,
+   0.277333,
+   0.173139
+  ],
+  "Levante__Valencia": [
+   0.360664,
+   0.280321,
+   0.359015
+  ],
+  "Malaga__Elche": [
+   0.316029,
+   0.279355,
+   0.404616
+  ],
+  "Oviedo__Castellon": [
+   0.316988,
+   0.313375,
+   0.369637
+  ],
+  "Real Madrid__Getafe": [
+   0.777143,
+   0.163114,
+   0.059743
+  ],
+  "Santander__Ath Bilbao": [
+   0.252219,
+   0.271844,
+   0.475936
+  ],
+  "Sociedad__Osasuna": [
+   0.484471,
+   0.267848,
+   0.247681
+  ],
+  "Valladolid__Burgos": [
+   0.379855,
+   0.311769,
+   0.308376
+  ],
+  "Vallecano__Ath Madrid": [
+   0.224436,
+   0.265913,
+   0.509651
+  ],
+  "Villarreal__Sevilla": [
+   0.575592,
+   0.246234,
+   0.178173
+  ]
+ },
+ "sealed_at": "2027-01-01T19:32:59Z"
+}

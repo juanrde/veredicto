@@ -1,0 +1,42 @@
+{
+ "jornada": 33,
+ "fecha": "2027-01-03",
+ "cierre_utc": "2027-01-02T13:00:00Z",
+ "bote": 1100000,
+ "partidos": [
+  ["SP1", "Vallecano", "Ath Madrid"],
+  ["SP1", "Levante", "Valencia"],
+  ["SP1", "Sociedad", "Osasuna"],
+  ["SP1", "Villarreal", "Sevilla"],
+  ["SP1", "Real Madrid", "Getafe"],
+  ["SP1", "Malaga", "Elche"],
+  ["SP1", "Santander", "Ath Bilbao"],
+  ["SP1", "Celta", "La Coruna"],
+  ["SP1", "Betis", "Alaves"],
+  ["SP2", "Girona", "Sabadell"],
+  ["SP2", "Valladolid", "Burgos"],
+  ["SP2", "Granada", "Almeria"],
+  ["SP2", "Las Palmas", "Tenerife"],
+  ["SP2", "Oviedo", "Castellon"]
+ ],
+ "pleno15": ["SP1", "Espanol", "Barcelona"],
+ "fuentes": {
+  "boleto": "quiniela15.com y pronosticos-quiniela.es, consultadas el 1-ene-2027 (coinciden en los 15 partidos y en el cierre)",
+  "porcentajes": "laranadetrespatas.com/smart-quiniela, actualizado el 1-ene-2027 a las 15:34 (hora de Madrid)"
+ },
+ "referencias": {
+  "mercado": {
+   "nota": "Cuotas medias de las casas de apuestas sin su margen (football-data.co.uk, descarga del 1-ene-2027)",
+   "pleno15": {"home": [52, 34, 11, 3], "away": [8, 20, 25, 47]}
+  },
+  "lae": {
+   "nota": "Porcentaje de apuestas de los quinielistas en Loterías y Apuestas del Estado (1-ene-2027, 15:34)",
+   "signos": {
+    "1": [10, 15, 75], "2": [26, 34, 40], "3": [76, 16, 8], "4": [57, 26, 17], "5": [92, 5, 3],
+    "6": [37, 33, 30], "7": [20, 27, 53], "8": [44, 35, 21], "9": [83, 11, 6], "10": [73, 19, 8],
+    "11": [46, 31, 23], "12": [29, 34, 37], "13": [58, 30, 12], "14": [18, 21, 61]
+   },
+   "pleno15": {"home": [26, 56, 14, 4], "away": [4, 10, 21, 65]}
+  }
+ }
+}

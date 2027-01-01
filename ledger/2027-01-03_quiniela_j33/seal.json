@@ -1,0 +1,16 @@
+{
+ "chain_hash": "a3d04aff9c29e9466f4ca2ae61be9ae89f135fb7e486904ac8dffe95cdefc617",
+ "files": {
+  "forecasts/base.json": "38212e4a2745845d5d55c4d366060404fd0810959fb252116520e28d310fe9cb",
+  "forecasts/cuant.json": "933fdd552407ba812ec21a35b90247f614ff090c847ecf3cdb32b5cbd6912e24",
+  "forecasts/dixon_coles.json": "e52710ada047e71e4d80032de5708a8dafd2e7dd24d583b8796071bd083d16f6",
+  "forecasts/elo.json": "17990e9899aaac2113bbc9a0e30334f65c042a9983eb4c67a60b257f628a8b47",
+  "forecasts/forma.json": "15f77bddb1da943f09690741fd9ec6b9d9d8eaa6b14d30df4065435a091c9b99",
+  "forecasts/lae.json": "685ba07f87469fc90a76e30efe95fb15f55a83ea55c544dd2fd1c15a8c602f95",
+  "forecasts/media.json": "a765443b07a6b06b406ad28c719cda7e94595f66c4bb54b2f641ec437fe0a40f",
+  "forecasts/mercado.json": "1b7b3cbb697784b621a277c21b5ac0a4e55d34cb8a197fd5ac8b768cc1e04ea8",
+  "round.json": "254118d8abc75dc16e375a4fcf7d265cfd57ce5479e53578566b8f4fe0d9aa70"
+ },
+ "previous_chain_hash": "1cfd60c93d2e6ff806d673239bedf08ce7ab6a57e19ec465c200e5dc79330e2e",
+ "sealed_at": "2027-01-01T19:38:46Z"
+}
