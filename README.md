@@ -135,6 +135,8 @@ python run.py cuant 2027-01-03_quiniela_j33            # modelo de cuotas + 1.00
 | 300 | 225 € | 25,4 % | 24,6 % |
 | 1000 | 750 € | 44,8 % | 47,3 % |
 
+**Pleno al 15** (`src/veredicto/valor.py`, `scripts/pleno_j33.py`): cálculo exacto sobre las 3^14 quinielas de dos cosas distintas, la columna más probable y la de más valor esperado (probabilidad por premio, según lo que juega la gente). El reparto se contrastó con los acertantes reales de cinco jornadas: suele errar hasta el doble, más cuando hay muy pocos acertantes; por eso se optimiza el peor de cuatro escenarios con el doble de rivales. Aun así, elegir la mejor entre millones infla el valor: es una estimación, no una ganancia.
+
 Cubrir más no hace rentable el juego: a premios va el 55 % de lo recaudado.
 
 ## Cómo usarlo

@@ -1,0 +1,172 @@
+{
+ "jornada": 33,
+ "calculado": "2027-01-01T19:55:16Z",
+ "supuestos": {
+  "recaudacion": 3200000.0,
+  "bote_prudente": 348000.0,
+  "rivales": 2,
+  "escenarios": [
+   "cuant",
+   "cuant+propios",
+   "cuant+gente",
+   "mercado"
+  ]
+ },
+ "maxima_probabilidad": [
+  {
+   "columna": "21111121111112",
+   "pleno15": "0-M",
+   "pleno_1_entre": 51014,
+   "catorce_1_entre": 12468,
+   "valor_esperado": 0.22,
+   "valor_peor_caso": 0.16,
+   "cobro_pleno_neto": 2400.0
+  },
+  {
+   "columna": "21111121111212",
+   "pleno15": "0-M",
+   "pleno_1_entre": 51873,
+   "catorce_1_entre": 12678,
+   "valor_esperado": 0.18,
+   "valor_peor_caso": 0.13,
+   "cobro_pleno_neto": 1900.0
+  },
+  {
+   "columna": "22111121111112",
+   "pleno15": "0-M",
+   "pleno_1_entre": 52927,
+   "catorce_1_entre": 12935,
+   "valor_esperado": 0.15,
+   "valor_peor_caso": 0.11,
+   "cobro_pleno_neto": 1600.0
+  },
+  {
+   "columna": "22111121111212",
+   "pleno15": "0-M",
+   "pleno_1_entre": 53819,
+   "catorce_1_entre": 13153,
+   "valor_esperado": 0.13,
+   "valor_peor_caso": 0.09,
+   "cobro_pleno_neto": 1200.0
+  },
+  {
+   "columna": "21111221111112",
+   "pleno15": "0-M",
+   "pleno_1_entre": 54470,
+   "catorce_1_entre": 13312,
+   "valor_esperado": 0.24,
+   "valor_peor_caso": 0.2,
+   "cobro_pleno_neto": 3000.0
+  },
+  {
+   "columna": "21111221111212",
+   "pleno15": "0-M",
+   "pleno_1_entre": 55388,
+   "catorce_1_entre": 13537,
+   "valor_esperado": 0.2,
+   "valor_peor_caso": 0.16,
+   "cobro_pleno_neto": 2400.0
+  },
+  {
+   "columna": "22111221111112",
+   "pleno15": "0-M",
+   "pleno_1_entre": 56512,
+   "catorce_1_entre": 13812,
+   "valor_esperado": 0.17,
+   "valor_peor_caso": 0.14,
+   "cobro_pleno_neto": 2000.0
+  },
+  {
+   "columna": "22111221111212",
+   "pleno15": "0-M",
+   "pleno_1_entre": 57465,
+   "catorce_1_entre": 14044,
+   "valor_esperado": 0.14,
+   "valor_peor_caso": 0.11,
+   "cobro_pleno_neto": 1500.0
+  }
+ ],
+ "mejor_valor_robusto": [
+  {
+   "columna": "21111221221122",
+   "pleno15": "0-M",
+   "pleno_1_entre": 726053,
+   "catorce_1_entre": 177447,
+   "valor_esperado": 2.28,
+   "valor_peor_caso": 1.21,
+   "cobro_pleno_neto": 576600.0
+  },
+  {
+   "columna": "21111221X21122",
+   "pleno15": "0-M",
+   "pleno_1_entre": 577161,
+   "catorce_1_entre": 141058,
+   "valor_esperado": 2.04,
+   "valor_peor_caso": 1.14,
+   "cobro_pleno_neto": 459100.0
+  },
+  {
+   "columna": "21111221221222",
+   "pleno15": "0-M",
+   "pleno_1_entre": 738289,
+   "catorce_1_entre": 180438,
+   "valor_esperado": 1.95,
+   "valor_peor_caso": 1.11,
+   "cobro_pleno_neto": 529900.0
+  },
+  {
+   "columna": "21111221221122",
+   "pleno15": "0-2",
+   "pleno_1_entre": 1364979,
+   "catorce_1_entre": 177447,
+   "valor_esperado": 2.05,
+   "valor_peor_caso": 1.09,
+   "cobro_pleno_neto": 626500.0
+  },
+  {
+   "columna": "21111221221122",
+   "pleno15": "1-M",
+   "pleno_1_entre": 1110434,
+   "catorce_1_entre": 177447,
+   "valor_esperado": 2.02,
+   "valor_peor_caso": 1.07,
+   "cobro_pleno_neto": 507900.0
+  },
+  {
+   "columna": "21111221221122",
+   "pleno15": "0-1",
+   "pleno_1_entre": 1706224,
+   "catorce_1_entre": 177447,
+   "valor_esperado": 2.0,
+   "valor_peor_caso": 1.06,
+   "cobro_pleno_neto": 640300.0
+  },
+  {
+   "columna": "21111121221122",
+   "pleno15": "0-M",
+   "pleno_1_entre": 679988,
+   "catorce_1_entre": 166189,
+   "valor_esperado": 2.14,
+   "valor_peor_caso": 1.04,
+   "cobro_pleno_neto": 536500.0
+  },
+  {
+   "columna": "21111221X2112X",
+   "pleno15": "0-M",
+   "pleno_1_entre": 1088536,
+   "catorce_1_entre": 266038,
+   "valor_esperado": 2.09,
+   "valor_peor_caso": 1.04,
+   "cobro_pleno_neto": 658600.0
+  }
+ ],
+ "pleno_con_n_columnas": {
+  "2": 25720,
+  "8": 6763,
+  "32": 2110,
+  "100": 857,
+  "1000": 148,
+  "10000": 30
+ },
+ "columnas_con_valor_robusto_mayor_que_precio": 846
+}
