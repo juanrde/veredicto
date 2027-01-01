@@ -1,0 +1,13 @@
+{
+ "chain_hash": "1cfd60c93d2e6ff806d673239bedf08ce7ab6a57e19ec465c200e5dc79330e2e",
+ "files": {
+  "forecasts/base.json": "9f596c82ebebdbef4004c89b16635018693b74b4f222134e77964432e5c14d2f",
+  "forecasts/dixon_coles.json": "2592d3b5c4d818f459abea50e5a9218abfd27faa287ac7f095209dbdea9e6ffa",
+  "forecasts/elo.json": "cb553ca6ac7e1ab6ff784f6d20d616f8203a1d98b06601b7d95b76de66d440a2",
+  "forecasts/forma.json": "0ac125ed43944a1d2a5ded78c75b38e0a311db3e2325ec8cf1862b332a139990",
+  "forecasts/media.json": "0d397c47e8d5b393a5ac3dcd59aa1576a798c6dc4c808b93969e58084bad9b79",
+  "round.json": "abe0c7e8f02daaed9fc66f43d8400b8c44883f5c8483c3a18ea82f84a0631ee7"
+ },
+ "previous_chain_hash": "d0efad1020a7d9c659d65bb116e2d9b592ad712a87525f0e37751c4822fdc973",
+ "sealed_at": "2027-01-01T17:12:08Z"
+}

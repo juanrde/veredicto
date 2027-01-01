@@ -1,0 +1,82 @@
+{
+ "extras": {
+  "elo": {
+   "Alaves": 1481.6,
+   "Ath Bilbao": 1545.3,
+   "Ath Madrid": 1670.1,
+   "Barcelona": 1847.8,
+   "Betis": 1590.4,
+   "Celta": 1480.3,
+   "Elche": 1410.4,
+   "Espanol": 1463.3,
+   "Getafe": 1434.5,
+   "La Coruna": 1394.6,
+   "Levante": 1426.8,
+   "Malaga": 1311.0,
+   "Osasuna": 1444.3,
+   "Real Madrid": 1779.1,
+   "Santander": 1384.6,
+   "Sevilla": 1496.4,
+   "Sociedad": 1489.8,
+   "Valencia": 1486.5,
+   "Vallecano": 1480.2,
+   "Villarreal": 1621.1
+  }
+ },
+ "forecaster": "elo",
+ "kind": "modelo",
+ "note": "Regresión logística sobre la diferencia de Elo",
+ "probs": {
+  "Betis__Alaves": [
+   0.557863,
+   0.251216,
+   0.19092
+  ],
+  "Celta__La Coruna": [
+   0.531513,
+   0.257933,
+   0.210554
+  ],
+  "Espanol__Barcelona": [
+   0.090771,
+   0.201981,
+   0.707248
+  ],
+  "Levante__Valencia": [
+   0.360664,
+   0.280321,
+   0.359015
+  ],
+  "Malaga__Elche": [
+   0.316029,
+   0.279355,
+   0.404616
+  ],
+  "Real Madrid__Getafe": [
+   0.777143,
+   0.163114,
+   0.059743
+  ],
+  "Santander__Ath Bilbao": [
+   0.252219,
+   0.271844,
+   0.475936
+  ],
+  "Sociedad__Osasuna": [
+   0.484471,
+   0.267848,
+   0.247681
+  ],
+  "Vallecano__Ath Madrid": [
+   0.224436,
+   0.265913,
+   0.509651
+  ],
+  "Villarreal__Sevilla": [
+   0.575592,
+   0.246234,
+   0.178173
+  ]
+ },
+ "sealed_at": "2027-01-01T17:12:08Z"
+}
